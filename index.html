@@ -1,763 +1,550 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="해보고 싶은 일을 현실에서 직접 해 보고, 동료와 다음 한 걸음을 정하는 위닝 펠로우십 3기.">
-  <meta property="og:title" content="위닝 펠로우십 3기 | 해보고 싶은 일을 현실에서 직접 해보는 3개월">
-  <meta property="og:description" content="아직 못 해 본 일, 또는 AI로 더 잘해 보고 싶은 일을 현실에서 직접 해 보고 다음 한 걸음을 정합니다.">
-  <meta property="og:image" content="https://finito-corp.github.io/fellowship-landing/assets/winning-fellowship-3-og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <title>위닝 펠로우십 3기 | 해보고 싶은 일을 현실에서 직접 해보는 3개월</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23f2bd3f'/%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>위닝 펠로우십 4기 | 해보고 싶던 일, 누구랑 시작할래?</title>
+  <meta name="description" content="12월 28일 첫 모임에서 함께 출발해 운동·AI·브랜딩 세 팀으로 6개월. 2008년생 및 이전 출생, 고연승T 수업 수강 여부 무관. 12월 11일(금) 23:59 마감.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="위닝 펠로우십 4기 | 해보고 싶던 일, 누구랑 시작할래?">
+  <meta property="og:description" content="운동·AI·브랜딩 세 팀으로 6개월. 12월 11일(금) 23:59 마감.">
+  <meta name="theme-color" content="#F3F4F1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%2315171A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2718%27 font-family=%27sans-serif%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3E4%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face { font-family: "Pretendard Variable"; font-style: normal; font-weight: 45 920; font-display: swap; src: url("assets/PretendardVariable.woff2") format("woff2-variations"); }
+    @font-face { font-family: "Pretendard Variable"; src: url("assets/PretendardVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Paperlogy"; src: url("assets/Paperlogy-7Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
     :root {
-      color-scheme: light dark;
-      --ink: #171717;
-      --paper: #f7f5ef;
-      --night-soft: #232323;
-      --gold: #f2bd3f;
-      --gold-deep: #8f5f00;
-      --text-light: #faf8f2;
-      --muted-light: #aaa79f;
-      --muted-dark: #68645d;
-      --text-subtle-light: #8c8982;
-      --text-on-gold: #241803;
-      --announcement-ink: #2a1d05;
-      --text-boundary: #8c8982;
-      --inactive-dot: #4b4b49;
-      --gold-dot: #6c4600;
-      --gold-copy: #654712;
-      --gold-meta: #654712;
-      --gold-hover: #ffd268;
-      --ink-hover: #2b2b2b;
-      --header-bg: rgba(23,23,23,.86);
-      --mobile-menu-bg: rgba(23,23,23,.98);
-      --nav-state-bg: rgba(255,255,255,.08);
-      --nav-state-border: rgba(255,255,255,.09);
-      --surface-hover: rgba(255,255,255,.07);
-      --menu-rule: rgba(255,255,255,.06);
-      --step-ring: rgba(255,255,255,.22);
-      --gold-pulse: rgba(108,70,0,.12);
-      --gold-pulse-clear: rgba(108,70,0,0);
-      --gold-shadow: rgba(242,189,63,.18);
-      --gold-ring: rgba(242,189,63,.12);
-      --mask-solid: #000;
-      --rule-dark: rgba(23,23,23,.15);
-      --rule-light: rgba(255,255,255,.13);
-      --ease: cubic-bezier(.22,1,.36,1);
-      --motion-fast: .18s;
-      --motion-fade: .22s;
-      --motion-standard: .28s;
-      --motion-reveal: .65s;
-      --space-1: .25rem;
-      --space-2: .5rem;
-      --space-3: .75rem;
-      --space-4: 1rem;
-      --space-5: 1.25rem;
-      --space-6: 1.5rem;
-      --space-8: 2rem;
-      --space-10: 3rem;
-      --space-14: 3.75rem;
-      --space-hero-top: 5rem;
-      --measure-title: 70rem;
-      --measure-section-title: 53.125rem;
-      --measure-hero-copy: 47.5rem;
-      --measure-boundary: 40.625rem;
-      --measure-story: 57.5rem;
-      --measure-wide: 62.5rem;
-      --measure-final: 56.25rem;
-      --font-hero-copy: clamp(1.04rem, 1.55vw, 1.22rem);
-      --font-fact: clamp(1.55rem, 3vw, 2.4rem);
-      --font-quote-mark: 3.6rem;
-      --font-body-strong: 1.08rem;
-      --font-body-final: 1.06rem;
-      --font-body: 1rem;
-      --font-brand: .95rem;
-      --font-nav: .82rem;
-      --font-compact: .8rem;
-      --font-meta: .78rem;
-      --font-small: .72rem;
-      --font-micro: .68rem;
-      --button-height: 3.125rem;
-      --nav-indicator-height: 2.25rem;
-      --review-card-width: 23.75rem;
-      --review-card-height: 18.75rem;
-      --faq-target-height: 5.125rem;
-      --shell-gutter: 3rem;
-      --shell-gutter-compact: 2rem;
-      --side-guide-inset: 1.5rem;
-      --rail-rule-on-gold: rgba(36,24,3,.24);
-      --rail-tick-inactive-scale: .38;
-      --font-rail-top: .6rem;
-      --tracking-rail-top: .08em;
-      --tracking-rail-label: .035em;
-      --measure-note: 54.5rem;
-      --measure-program-copy: 38.75rem;
-      --measure-core-copy: 37rem;
-      --measure-final-copy: 43rem;
-      --grid-story-index: 6.25rem;
-      --grid-story-copy-min: 13rem;
-      --grid-support-index: 3.5rem;
-      --grid-lesson-index: 11.25rem;
-      --grid-lesson-copy-min: 14.5rem;
-      --font-overline: .75rem;
-      --font-support: .9375rem;
-      --font-lesson: 1.375rem;
-      --font-icon: 1.5rem;
-      --rule-width: 1px;
-      --timeline-width: 2px;
-      --dot-small: .5rem;
-      --dot-step: .75rem;
-      --icon-line-width: 1.5rem;
-      --icon-line-height: .125rem;
-      --rule-strong-width: 3px;
-      --facts-space: clamp(4rem, 9vw, 6.25rem);
-      --measure-program-min: 17.5rem;
-      --program-gap: clamp(var(--space-14), 10vw, 8rem);
-      --program-step-height: 15.625rem;
-      --core-copy-min: 20rem;
-      --core-gap: clamp(3.25rem, 9vw, 7rem);
-      --hero-top-compact: 4.25rem;
-      --timeline-indent-compact: 2.75rem;
-      --timeline-dot-inset-compact: -2.25rem;
-      --weight-label: 800;
-      --weight-body-strong: 760;
-      --weight-cta: 880;
-      --weight-bold: 900;
-      --weight-nav: 700;
-      --motion-status: 2.2s;
-      --motion-marquee: 85s;
-      --space-md: 1rem;
-      --space-lg: 1.75rem;
-      --space-xl: 2.5rem;
-      --space-2xl: 4.5rem;
-      --content-max: 70rem;
-      --copy-max: 45rem;
-      --section-space-compact: clamp(4rem, 7vw, 6rem);
-      --section-space-standard: clamp(5.5rem, 9vw, 8rem);
-      --section-space-feature: clamp(7rem, 11vw, 9.5rem);
-      --section-space: var(--section-space-standard);
-      --measure-a2-support-title: 44rem;
-      --measure-a2-note: 34rem;
-      --measure-a2-core-title: 62rem;
-      --measure-a2-core-column-min: 17.5rem;
-      --measure-a2-core-action: 24rem;
-      --measure-a2-dossier-column-min: 20rem;
-      --grid-a2-dossier-meta: 8rem;
-      --grid-a2-schedule-date-min: 12rem;
-      --a2-evidence-row-min: 13rem;
-      --font-a2-section: clamp(1.875rem, 3.5vw, 3rem);
-      --font-a2-core: clamp(2.75rem, 6vw, 5.25rem);
-      --font-a2-index: clamp(2.25rem, 4vw, 3.5rem);
-      --font-a2-date: clamp(2rem, 4.2vw, 3.75rem);
-      --font-a2-schedule-title: clamp(1.35rem, 2.5vw, 2rem);
-      --font-a2-core-compact: clamp(2.25rem, 11vw, 2.65rem);
-      --font-a2-date-compact: 2.35rem;
-      --line-a2-core: 1.03;
-      --line-a2-core-compact: 1.08;
-      --tracking-a2-index: -.06em;
-      --tracking-a2-date: -.055em;
-      --font-display: clamp(2.75rem, 5.2vw, 4.2rem);
-      --font-section: clamp(1.95rem, 4.4vw, 3.65rem);
-      --font-heading: clamp(1.22rem, 2vw, 1.7rem);
-      --font-lead: clamp(1.05rem, 2vw, 1.28rem);
-      --font-label: .76rem;
-      --weight-display: 820;
-      --weight-section: 790;
-      --weight-heading: 760;
-      --radius-pill: 999px;
-      --radius-small: 4px;
-      --target-min: 45px;
-      --control-target: 3rem;
-      --announcement-height: 44px;
-      --nav-height: 68px;
+      --ground: #F3F4F1;
+      --platform: #E8EAE5;
+      --ink: #15171A;
+      --ink-soft: #2A2D31;
+      --muted: #565B63;
+      --rule: #D3D6D0;
+      --night: #111316;
+      --night-text: #EEF0EC;
+      --night-muted: #A9AEB4;
+      --night-rule: #2C3036;
+      --line-run: #D63A22;
+      --line-ai: #2B63D9;
+      --line-brand: #E0A100;
+      --font-display: "Paperlogy", "Pretendard Variable", sans-serif;
+      --font-body: "Pretendard Variable", "Apple SD Gothic Neo", sans-serif;
+      --step-hero: clamp(2.5rem, 4.9vw, 4.75rem);
+      --step-h2: clamp(2rem, 3.8vw, 3.25rem);
+      --step-h3: clamp(1.25rem, 1.9vw, 1.5rem);
+      --step-lead: clamp(1.05rem, 1.5vw, 1.2rem);
+      --step-body: 1rem;
+      --step-small: .875rem;
+      --shell: 84rem;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+      --space-section: clamp(5rem, 10vw, 8.5rem);
+      --track: 12px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --nav-h: 4.25rem;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--announcement-height) + var(--nav-height) + var(--space-md)); background: var(--ink); }
-    body { margin: 0; overflow-x: hidden; background: var(--ink); color: var(--text-light); font-family: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; word-break: keep-all; }
-    body.menu-open { overflow: hidden; }
-    a { color: inherit; text-underline-offset: 4px; }
-    .skip-link { position: fixed; z-index: 100; top: var(--space-2); left: var(--space-2); min-height: var(--target-min); padding: var(--space-3) var(--space-4); background: var(--paper); color: var(--ink); font-weight: var(--weight-label); transform: translateY(calc(-100% - var(--space-4))); transition: transform var(--motion-fast) var(--ease-out); }
-    .skip-link:focus { transform: translateY(0); }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button { font: inherit; }
-    :focus-visible { outline: var(--rule-strong-width) solid var(--gold); outline-offset: 4px; }
-    .shell { width: min(100% - var(--shell-gutter), var(--content-max)); margin-inline: auto; }
-    .chapter { position: relative; padding: var(--section-space) 0; overflow: clip; }
-    .chapter.light { background: var(--paper); color: var(--ink); }
-    .chapter.dark { background: var(--ink); color: var(--text-light); }
-    .chapter-label { margin: 0 0 var(--space-4); color: var(--gold-deep); font-size: var(--font-label); font-weight: var(--weight-label); letter-spacing: .14em; text-transform: uppercase; }
-    .dark .chapter-label { color: var(--gold); }
-    h1, h2, h3, p { overflow-wrap: anywhere; }
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    html { background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: 100%; line-height: 1.6; font-synthesis: none; word-break: keep-all; overflow-wrap: anywhere; scroll-padding-top: calc(var(--nav-h) + 1rem); -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body { min-height: 100vh; }
+    ::selection { background: var(--line-brand); color: var(--ink); }
+    a { color: inherit; text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid var(--line-ai); outline-offset: 3px; border-radius: 4px; }
+    img, svg { display: block; max-width: 100%; }
+    .shell { width: min(100% - 2 * var(--gutter), var(--shell)); margin-inline: auto; }
     .keep { white-space: nowrap; }
-    h1, h2, h3 { margin: 0; line-height: 1.14; }
-    h1, h2 { letter-spacing: -.035em; }
-    h3 { letter-spacing: -.025em; }
-    h1 { max-width: var(--measure-title); font-size: var(--font-display); font-weight: var(--weight-display); }
-    h2 { max-width: var(--measure-section-title); font-size: var(--font-section); font-weight: var(--weight-section); }
-    h3 { font-size: var(--font-heading); font-weight: var(--weight-heading); }
-    .lead { max-width: var(--copy-max); margin: var(--space-lg) 0 0; color: var(--muted-dark); font-size: var(--font-lead); }
-    .dark .lead { color: var(--muted-light); }
-    .announcement { position: fixed; inset: 0 0 auto; z-index: 60; height: var(--announcement-height); background: var(--gold); color: var(--announcement-ink); font-size: var(--font-label); font-weight: var(--weight-body-strong); }
-    .announcement-inner { display: flex; height: 100%; align-items: center; justify-content: center; gap: var(--space-3); text-align: center; }
-    .status-dot { width: var(--dot-small); height: var(--dot-small); border-radius: 50%; background: var(--gold-dot); box-shadow: 0 0 0 var(--space-1) var(--gold-pulse); animation: status-pulse var(--motion-status) ease-in-out infinite; }
-    .announcement[data-state="closed"] .status-dot { box-shadow: none; animation: none; opacity: .45; }
-    .announcement[data-state="closed"] .announcement-inner a { display: none; }
-    .announcement a { display: inline-flex; min-height: var(--target-min); align-items: center; font-weight: var(--weight-bold); }
-    @keyframes status-pulse { 50% { box-shadow: 0 0 0 var(--space-2) var(--gold-pulse-clear); } }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 100; background: var(--ink); color: #fff; padding: .75rem 1rem; border-radius: 6px; text-decoration: none; font-weight: 700; transition: top 180ms var(--ease); }
+    .skip-link:focus { top: 1rem; }
 
-    .site-header { position: fixed; top: var(--announcement-height); right: 0; left: 0; z-index: 50; border-bottom: var(--rule-width) solid var(--rule-light); background: var(--header-bg); backdrop-filter: blur(var(--space-md)); }
-    .main-nav { display: flex; min-height: var(--nav-height); align-items: center; justify-content: space-between; gap: var(--space-lg); }
-    .brand { position: relative; z-index: 2; display: inline-flex; min-height: var(--target-min); align-items: center; font-size: var(--font-brand); font-weight: var(--weight-bold); letter-spacing: -.035em; text-decoration: none; }
-    .brand span { color: var(--gold); }
-    .desktop-nav { position: relative; display: flex; align-items: center; gap: var(--space-1); }
-    .desktop-nav a:not(.nav-cta) { position: relative; z-index: 1; display: inline-flex; min-height: var(--target-min); padding: 0 var(--space-3); align-items: center; color: var(--muted-light); font-size: var(--font-nav); font-weight: var(--weight-nav); text-decoration: none; transition: color var(--motion-fast) ease; }
-    .desktop-nav a.is-active:not(.nav-cta), .desktop-nav a:hover:not(.nav-cta) { color: var(--text-light); }
-    .nav-indicator { position: absolute; z-index: 0; height: var(--nav-indicator-height); border: var(--rule-width) solid var(--nav-state-border); border-radius: var(--radius-pill); background: var(--nav-state-bg); opacity: 0; transform: translate3d(0,0,0); transition: width var(--motion-standard) var(--ease), transform var(--motion-standard) var(--ease), opacity var(--motion-fast) ease; pointer-events: none; }
-    .nav-cta, .button { display: inline-flex; min-height: var(--button-height); padding: 0 var(--space-6); align-items: center; justify-content: center; gap: var(--space-2); border: var(--rule-width) solid transparent; border-radius: var(--radius-pill); background: var(--gold); color: var(--text-on-gold); font-weight: var(--weight-cta); text-decoration: none; transition: transform var(--motion-fast) ease, background var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
-    .nav-cta { min-height: var(--target-min); margin-left: var(--space-2); padding-inline: var(--space-md); font-size: var(--font-compact); }
-    .nav-cta:hover, .button:hover { background: var(--gold-hover); color: var(--text-on-gold); transform: translateY(-2px); box-shadow: 0 var(--space-3) var(--space-8) var(--gold-shadow); }
-    .nav-cta:active, .button:active { transform: translateY(0) scale(.98); }
-    .menu-button { display: none; width: var(--target-min); height: var(--target-min); padding: 0; border: 0; background: transparent; color: var(--text-light); cursor: pointer; }
-    .menu-button span, .menu-button::before, .menu-button::after { display: block; width: var(--icon-line-width); height: var(--icon-line-height); margin: var(--space-1) auto; background: currentColor; content: ""; transition: transform var(--motion-standard) var(--ease), opacity var(--motion-fast) ease; }
-    .menu-button[aria-expanded="true"] span { opacity: 0; }
-    .menu-button[aria-expanded="true"]::before { transform: translateY(var(--space-2)) rotate(45deg); }
-    .menu-button[aria-expanded="true"]::after { transform: translateY(calc(-1 * var(--space-2))) rotate(-45deg); }
-    .mobile-menu { display: none; border-top: var(--rule-width) solid var(--rule-light); background: var(--mobile-menu-bg); }
-    .mobile-menu-inner { display: grid; gap: var(--space-1); padding-block: var(--space-md) var(--space-6); }
-    .mobile-menu a { display: flex; min-height: var(--space-10); align-items: center; justify-content: space-between; border-bottom: var(--rule-width) solid var(--menu-rule); color: var(--text-light); font-weight: var(--weight-body-strong); text-decoration: none; }
-    .mobile-menu a:last-child { margin-top: var(--space-3); justify-content: center; border: 0; border-radius: var(--radius-pill); background: var(--gold); color: var(--text-on-gold); }
+    /* 노선 배지 */
+    .badge-no { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-display); font-size: 1.125rem; line-height: 1; flex: none; }
+    .line-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 4.25rem; height: 2.25rem; padding: 0 1rem; border-radius: 999px; color: #fff; font-weight: 700; font-size: .9375rem; letter-spacing: 0; }
+    .line-pill.run { background: var(--line-run); }
+    .line-pill.ai { background: var(--line-ai); }
+    .line-pill.brand { background: var(--line-brand); color: var(--ink); }
 
-    .side-guide { --side-rail-foreground: var(--muted-light); --side-rail-active: var(--gold); --side-rail-line: var(--rule-light); position: fixed; top: 50%; right: var(--side-guide-inset); z-index: 40; display: grid; width: var(--target-min); justify-items: stretch; color: var(--side-rail-foreground); opacity: 0; transform: translateY(-45%); transition: opacity var(--motion-standard) ease, transform var(--motion-standard) var(--ease); pointer-events: none; }
-    .side-guide[data-tone="light"] { --side-rail-foreground: var(--muted-dark); --side-rail-active: var(--gold-deep); --side-rail-line: var(--rule-dark); }
-    .side-guide[data-tone="gold"] { --side-rail-foreground: var(--gold-copy); --side-rail-active: var(--ink); --side-rail-line: var(--rail-rule-on-gold); }
-    .side-guide.is-visible { opacity: 1; transform: translateY(-50%); pointer-events: auto; }
-    .side-top, .side-link { color: inherit; text-decoration: none; }
-    .side-top { display: grid; min-height: var(--target-min); place-items: center; font-size: var(--font-rail-top); font-weight: var(--weight-label); letter-spacing: var(--tracking-rail-top); }
-    .side-chapters { position: relative; margin: 0; padding: 0; list-style: none; }
-    .side-chapters::before, .side-chapters::after { position: absolute; z-index: 0; top: calc(var(--target-min) / 2); right: 0; bottom: calc(var(--target-min) / 2); width: var(--rule-width); content: ""; }
-    .side-chapters::before { background: var(--side-rail-line); }
-    .side-chapters::after { bottom: auto; height: calc(100% - var(--target-min)); background: var(--side-rail-active); transform: scaleY(var(--side-progress, 0)); transform-origin: top; transition: transform var(--motion-standard) var(--ease); pointer-events: none; }
-    .side-link { position: relative; z-index: 1; display: flex; width: 100%; min-height: var(--target-min); align-items: center; justify-content: flex-end; }
-    .side-link::after { width: var(--space-4); height: var(--rule-width); background: currentColor; content: ""; transform: scaleX(var(--rail-tick-inactive-scale)); transform-origin: right; transition: transform var(--motion-fast) var(--ease), color var(--motion-fast) ease; }
-    .side-label { position: absolute; right: calc(100% + var(--space-3)); padding: var(--space-1) 0; color: inherit; font-size: var(--font-micro); font-weight: var(--weight-body-strong); letter-spacing: var(--tracking-rail-label); opacity: 0; transform: translateX(var(--space-2)); transition: opacity var(--motion-fast) ease, transform var(--motion-fast) var(--ease); white-space: nowrap; }
-    .side-link:hover .side-label, .side-link:focus-visible .side-label, .side-link.is-active .side-label { opacity: 1; transform: translateX(0); }
-    .side-link:hover::after, .side-link:focus-visible::after, .side-link.is-active::after { transform: scaleX(1); }
-    .side-link.is-active { color: var(--side-rail-active); }
+    /* 상단 */
+    .site-nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--ground) 92%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--rule); }
+    .site-nav .shell { display: flex; align-items: center; justify-content: space-between; min-height: var(--nav-h); gap: 1rem; }
+    .brand-mark { display: inline-flex; align-items: center; gap: .75rem; font-weight: 700; text-decoration: none; min-height: 44px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: .25rem; list-style: none; padding: 0; }
+    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .875rem; color: var(--muted); text-decoration: none; font-size: .9375rem; font-weight: 600; border-radius: 6px; transition: color 180ms var(--ease), background-color 180ms var(--ease); }
+    .nav-links a:hover { color: var(--ink); background: var(--platform); }
+    .nav-apply { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border-radius: 6px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; font-size: .9375rem; transition: background-color 180ms var(--ease); }
+    .nav-apply:hover { background: var(--ink-soft); }
+    .menu-toggle { display: none; }
 
-    .hero { display: flex; min-height: 100svh; padding: calc(var(--announcement-height) + var(--nav-height) + var(--space-hero-top)) 0 var(--space-2xl); align-items: center; background: var(--ink); }
-    .hero .shell { position: relative; }
-    .hero-overline { display: flex; margin: 0 0 var(--space-lg); align-items: center; gap: var(--space-3); color: var(--gold); font-size: var(--font-overline); font-weight: var(--weight-label); letter-spacing: .14em; text-transform: uppercase; }
-    .hero-overline::before { width: var(--space-xl); height: 1px; background: var(--gold); content: ""; }
-    .hero h1 em { color: var(--gold); font-style: normal; }
-    .hero-copy { max-width: var(--measure-hero-copy); margin: var(--space-8) 0 0; color: var(--muted-light); font-size: var(--font-hero-copy); letter-spacing: -.012em; line-height: 1.72; }
-    .hero-copy > span { display: block; }
-    .hero-copy > span + span { margin-top: var(--space-3); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-xl); }
-    .button.secondary { border-color: var(--rule-light); background: transparent; color: var(--text-light); }
-    .button.secondary:hover { background: var(--surface-hover); color: var(--text-light); box-shadow: none; }
-    .hero-boundary { max-width: var(--measure-boundary); margin: var(--space-4) 0 0; color: var(--text-boundary); font-size: var(--font-meta); }
-    .hero-deadline { display: flex; margin: var(--space-6) 0 0; align-items: center; gap: var(--space-3); color: var(--muted-light); font-size: var(--font-label); }
-    .hero-deadline .deadline-dot { flex: none; width: var(--space-2); height: var(--space-2); border-radius: 50%; background: var(--gold); animation: deadline-pulse 2.6s var(--ease) infinite; }
-    .hero-deadline .deadline-count { color: var(--gold); font-weight: var(--weight-label); letter-spacing: .08em; }
-    .hero-decision { display: block; margin-top: var(--space-1); }
-    .hero-deadline[data-state="closed"] .deadline-dot { background: var(--muted-light); animation: none; }
-    @keyframes deadline-pulse { 0% { box-shadow: 0 0 0 0 var(--gold-shadow); } 70%, 100% { box-shadow: 0 0 0 var(--space-3) var(--gold-pulse-clear); } }
-    body[data-motion="reduced"] .hero-deadline .deadline-dot { animation: none; }
-    /* 히어로 제목 단어 등장. .word 는 JS 가 붙이며, 감축 모션에서는 아예 붙이지 않는다. */
-    .hero h1 .word { display: inline-block; }
-    body[data-motion="normal"] .hero h1 .word { opacity: 0; transform: translateY(.42em); animation: word-rise var(--motion-reveal) var(--ease) forwards; animation-delay: calc(var(--word-index) * 60ms); }
-    @keyframes word-rise { to { opacity: 1; transform: none; } }
-    .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: var(--facts-space); border-block: var(--rule-width) solid var(--rule-light); }
-    .facts-stats { grid-template-columns: repeat(2, 1fr); margin-top: var(--space-10); }
-    .stat-note { max-width: var(--measure-note); margin: var(--space-4) 0 0; color: var(--muted-light); font-size: var(--font-label); }
-    .fact { padding: var(--space-6) var(--space-5) var(--space-lg) 0; }
-    .fact + .fact { padding-left: var(--space-6); border-left: var(--rule-width) solid var(--rule-light); }
-    .fact strong { display: block; color: var(--text-light); font-size: var(--font-fact); letter-spacing: -.05em; line-height: 1; }
-    .fact-support strong { font-size: clamp(1.08rem, 1.6vw, 1.45rem); line-height: 1.22; letter-spacing: -.035em; }
-    .fact-support span { display: block; margin-top: var(--space-2); color: var(--muted-light); font-size: var(--font-meta); font-weight: var(--weight-body-strong); line-height: 1.45; }
-    .fact > span { display: block; margin-top: var(--space-2); color: var(--muted-light); font-size: var(--font-label); }
+    /* 첫 화면 */
+    .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem); border-bottom: 1px solid var(--rule); }
+    @media (min-width: 861px) { .hero { min-height: calc(100svh - var(--nav-h)); display: grid; align-items: center; } }
+    .hero .shell { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+    .hero h1 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-hero); line-height: 1.14; letter-spacing: -0.02em; text-wrap: balance; }
+    .hero h1 span { display: block; white-space: nowrap; }
+    .hero .lede { margin-top: 1.5rem; font-size: var(--step-lead); line-height: 1.65; color: var(--muted); max-width: 30em; }
+    .ticket { margin-top: 2rem; display: inline-flex; align-items: stretch; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; text-decoration: none; color: var(--ink); background: #fff; transition: transform 180ms var(--ease), box-shadow 180ms var(--ease); }
+    .ticket b { white-space: nowrap; display: flex; align-items: center; gap: .5rem; padding: 1rem 1.5rem; font-size: 1.1875rem; background: var(--ink); color: #fff; }
+    .ticket span { display: flex; align-items: center; padding: 1rem 1.25rem; font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .ticket:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(21, 23, 26, .55); }
+    .ticket svg { width: 1.125rem; height: 1.125rem; }
+    .hero .who { margin-top: 1rem; font-size: var(--step-small); color: var(--muted); }
+    .route-map { width: 100%; }
+    .route-map .st { font-family: var(--font-body); font-weight: 700; font-size: 17px; fill: var(--ink); }
+    .route-map .sd { font-family: var(--font-body); font-weight: 500; font-size: 15px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+    .route-map .big { font-family: var(--font-display); font-size: 25px; fill: var(--ink); }
+    .route-map .ln { font-family: var(--font-body); font-weight: 700; font-size: 16px; fill: #fff; }
+    .route-map .ln.dark { fill: var(--ink); }
+    .route-map.vertical, .map-note { display: none; }
+    .draw { stroke-dasharray: 100; stroke-dashoffset: 0; }
+    body[data-motion="normal"] .hero .draw { animation: draw 1400ms var(--ease) both; }
+    body[data-motion="normal"] .hero .draw.d2 { animation-delay: 500ms; }
+    body[data-motion="normal"] .hero .draw.d3 { animation-delay: 650ms; }
+    body[data-motion="normal"] .hero .draw.d4 { animation-delay: 800ms; }
+    @keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 
-    .story-list { max-width: var(--measure-story); margin-top: var(--space-2xl); border-top: var(--rule-width) solid var(--rule-dark); }
-    .story-row { display: grid; grid-template-columns: var(--grid-story-index) minmax(var(--grid-story-copy-min),.8fr) minmax(0,1.2fr); gap: var(--space-lg); padding: var(--target-min) 0; border-bottom: var(--rule-width) solid var(--rule-dark); align-items: start; }
-    .story-index { color: var(--gold-deep); font-size: var(--font-meta); font-weight: var(--weight-bold); letter-spacing: .14em; }
-    .story-row p { margin: 0; color: var(--muted-dark); }
-    .plain-note { max-width: var(--measure-note); margin-top: var(--space-10); padding: var(--space-lg) 0 0; border-top: var(--rule-strong-width) solid var(--ink); color: var(--muted-dark); }
-    .plain-note strong { color: var(--ink); }
-    .history-transition { max-width: var(--measure-note); margin-top: var(--space-10); padding: var(--space-lg); border-left: var(--rule-strong-width) solid var(--gold); background: var(--nav-state-bg); color: var(--muted-light); }
-    .history-transition strong { color: var(--text-light); }
-    .history-transition-line { display: block; }
-    .philosophy-note { max-width: var(--measure-note); margin-top: var(--space-10); padding: var(--space-xl) 0 0; border-top: var(--rule-strong-width) solid var(--gold); color: var(--muted-dark); font-size: var(--font-lead); }
-    .philosophy-note strong { color: var(--ink); }
+    /* 공통 구역 */
+    .section { padding-block: var(--space-section); }
+    .section-head { max-width: 44rem; }
+    .section-head h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-h2); line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
+    .section-head p { margin-top: 1.25rem; font-size: var(--step-lead); color: var(--muted); line-height: 1.7; }
+    .platform { background: var(--platform); }
+    .night { background: var(--night); color: var(--night-text); }
+    .night .section-head p { color: var(--night-muted); }
 
-    .program-layout { display: grid; grid-template-columns: minmax(var(--measure-program-min),.74fr) minmax(0,1.26fr); gap: var(--program-gap); align-items: start; }
-    .sticky-copy { position: sticky; top: calc(var(--announcement-height) + var(--nav-height) + var(--space-xl)); }
-    .program-steps { position: relative; padding-left: var(--grid-support-index); }
-    .program-line { position: absolute; top: var(--space-2); bottom: var(--space-2); left: var(--space-3); width: var(--timeline-width); background: var(--rule-light); }
-    .program-progress { width: 100%; height: 0; background: var(--gold); transform-origin: top; }
-    .program-step { position: relative; min-height: var(--program-step-height); padding: 0 0 var(--space-2xl); }
-    .program-step:last-child { min-height: 0; padding-bottom: 0; }
-    .program-step::before { position: absolute; top: var(--space-2); left: calc(-1 * var(--space-10)); width: var(--dot-step); height: var(--dot-step); border: var(--space-1) solid var(--ink); border-radius: 50%; background: var(--inactive-dot); box-shadow: 0 0 0 1px var(--step-ring); content: ""; transition: background var(--motion-standard) ease, box-shadow var(--motion-standard) ease; }
-    .program-step.is-active::before { background: var(--gold); box-shadow: 0 0 0 var(--space-1) var(--gold-ring); }
-    .step-meta { margin: 0 0 var(--space-4); color: var(--gold); font-size: var(--font-label); font-weight: var(--weight-label); letter-spacing: .12em; }
-    .program-step p { max-width: var(--measure-program-copy); margin: var(--space-4) 0 0; color: var(--muted-light); }
-    .process-sequence { display: grid; margin: var(--space-10) 0 0; padding: 0; border-block: var(--rule-width) solid var(--rule-dark); list-style: none; }
-    .process-sequence li { display: grid; grid-template-columns: var(--grid-support-index) 1fr; gap: var(--space-3); padding: var(--space-4) 0; align-items: baseline; }
-    .process-sequence li + li { border-top: var(--rule-width) solid var(--rule-dark); }
-    .process-sequence b { color: var(--gold-deep); font-size: var(--font-label); letter-spacing: .1em; }
-    .process-sequence span { font-weight: var(--weight-body-strong); }
+    /* 세 노선 */
+    .lines { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 0; border-top: 1px solid var(--rule); }
+    .line-row { position: relative; display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 3rem); padding: clamp(1.75rem, 3.5vw, 2.75rem) 0; border-bottom: 1px solid var(--rule); }
+    .line-row::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 4px; background: var(--c); transform-origin: left; }
+    .line-row.run { --c: var(--line-run); }
+    .line-row.ai { --c: var(--line-ai); }
+    .line-row.brand { --c: var(--line-brand); }
+    .line-row h3, .station h3 { font-family: var(--font-display); }
+    .line-row h3 { font-size: var(--step-h3); line-height: 1.4; font-weight: 700; text-wrap: balance; }
+    .line-row .ask { margin-top: .75rem; color: var(--muted); }
+    .line-row .ask b { color: var(--ink); font-weight: 700; }
+    .line-row .past { font-size: var(--step-body); line-height: 1.7; }
+    .line-row .past strong { display: block; font-size: var(--step-small); color: var(--muted); font-weight: 700; margin-bottom: .375rem; }
+    body[data-motion="normal"] .line-row::before { transform: scaleX(0); transition: transform 900ms var(--ease); }
+    body[data-motion="normal"] .line-row.is-lit::before { transform: scaleX(1); }
 
-    .core-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(var(--core-copy-min),.95fr); gap: var(--core-gap); margin-top: var(--space-2xl); }
-    .core-statement { align-self: end; }
-    .core-statement p { max-width: var(--measure-core-copy); margin: var(--space-lg) 0 0; color: var(--muted-dark); font-size: var(--font-body-strong); }
-    .support-list { border-top: var(--rule-width) solid var(--rule-dark); }
-    .support-item { display: grid; grid-template-columns: var(--grid-support-index) 1fr; gap: var(--space-md); padding: var(--space-lg) 0; border-bottom: var(--rule-width) solid var(--rule-dark); }
-    .support-item b { color: var(--gold-deep); font-size: var(--font-label); letter-spacing: .1em; }
-    .support-item p { margin: var(--space-2) 0 0; color: var(--muted-dark); font-size: var(--font-support); }
-    .boundary-box { margin-top: var(--target-min); padding: var(--space-lg) 0; border-block: var(--rule-width) solid var(--rule-dark); color: var(--muted-dark); }
-    .boundary-box strong { color: var(--ink); }
+    /* 운행 안내 */
+    .route-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+    .route-layout .section-head { position: sticky; top: calc(var(--nav-h) + 2rem); }
+    .facts-plate { margin-top: 2rem; border: 2px solid var(--ink); border-radius: 8px; background: #fff; }
+    .facts-plate div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 1rem 1.25rem; border-top: 1px solid var(--rule); font-size: .9375rem; line-height: 1.6; }
+    .facts-plate div:first-child { border-top: 0; }
+    .facts-plate dt { font-weight: 700; }
+    .stations { position: relative; list-style: none; padding: 0 0 0 3.25rem; }
+    .stations::before, .stations::after { content: ""; position: absolute; left: calc(1rem - var(--track) / 2); top: .75rem; bottom: .75rem; width: var(--track); border-radius: var(--track); background: var(--rule); }
+    .stations::after { background: var(--ink); bottom: auto; height: calc(var(--p, 1) * (100% - 1.5rem)); }
+    .station { position: relative; padding-bottom: 2.25rem; }
+    .station:last-child { padding-bottom: 0; }
+    .station::before { content: ""; position: absolute; left: calc(-3.25rem + 1rem - 11px); top: .375rem; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 5px solid var(--ink); box-sizing: border-box; }
+    .station.transfer::before { left: calc(-3.25rem + 1rem - 17px); top: .125rem; width: 34px; height: 34px; border-width: 6px; }
+    .station time, .station .when { display: block; font-weight: 700; font-variant-numeric: tabular-nums; font-size: var(--step-small); color: var(--muted); }
+    body[data-motion="normal"] .station:not(.is-passed)::before { border-color: var(--rule); }
+    body[data-motion="normal"] .station:not(.is-passed) h3 { color: var(--muted); }
+    body[data-motion="normal"] .station:not(.is-passed) .line-pill { opacity: .45; }
+    .station::before, .station h3, .station .line-pill { transition: border-color 240ms var(--ease), color 240ms var(--ease), opacity 240ms var(--ease); }
+    .station h3 { font-size: var(--step-h3); line-height: 1.4; font-weight: 700; margin-top: .125rem; }
+    .station p { margin-top: .375rem; color: var(--muted); max-width: 34em; }
+    .station .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .route-note { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: var(--step-small); color: var(--muted); }
 
-    .lesson-rows { max-width: var(--measure-wide); margin-top: var(--space-2xl); }
-    .lesson-row { display: grid; grid-template-columns: var(--grid-lesson-index) minmax(var(--grid-lesson-copy-min),.8fr) minmax(0,1.2fr); gap: var(--space-8); padding: var(--space-xl) 0; border-top: var(--rule-width) solid var(--rule-light); }
-    .lesson-row:last-child { border-bottom: var(--rule-width) solid var(--rule-light); }
-    .lesson-row .from { color: var(--text-subtle-light); font-size: var(--font-meta); font-weight: var(--weight-body-strong); }
-    .lesson-row h3 { font-size: var(--font-lesson); }
-    .lesson-row p { margin: 0; color: var(--muted-light); }
+    /* 지난 노선 */
+    .history { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: var(--track) solid var(--night-rule); position: relative; }
+    .history article { position: relative; padding: 2rem clamp(1rem, 2vw, 2rem) 0 0; }
+    .history article::before { content: ""; position: absolute; top: calc(-1 * var(--track) / 2 - 11px); left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--night); border: 5px solid var(--night-text); box-sizing: border-box; }
+    .history h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; }
+    .history p { margin-top: .75rem; color: var(--night-muted); line-height: 1.7; }
+    .history .now::before { border-color: var(--line-brand); }
+    .reviews-head { margin-top: clamp(4rem, 8vw, 6rem); }
+    .review-marquee { margin-top: 2rem; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+    .review-track { display: flex; gap: 1.25rem; width: max-content; padding-block: .5rem; animation: marquee 90s linear infinite; }
+    .review-track.is-paused,
+    .review-track:hover, .review-track:focus-within, .review-track:focus { animation-play-state: paused; }
+    .review-card { width: min(78vw, 22rem); flex: none; padding: 1.5rem; border: 1px solid var(--night-rule); border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
+    .review-card blockquote { font-size: 1rem; line-height: 1.75; color: var(--night-text); }
+    .review-card footer { font-size: var(--step-small); color: var(--night-muted); font-weight: 600; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .reviews-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; max-width: none; }
+    .review-pause { min-height: 44px; padding: 0 1.125rem; border: 1px solid var(--night-muted); border-radius: 6px; background: transparent; color: var(--night-text); font: inherit; font-weight: 600; font-size: .9375rem; cursor: pointer; transition: background-color 180ms var(--ease); }
+    .review-pause:hover { background: var(--night-rule); }
+    .review-note { margin-top: 1rem; font-size: var(--step-small); color: var(--night-muted); }
 
-    .review-marquee { width: 100%; margin-top: var(--space-2xl); overflow: hidden; mask-image: linear-gradient(90deg, transparent, var(--mask-solid) 6%, var(--mask-solid) 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, var(--mask-solid) 6%, var(--mask-solid) 94%, transparent); }
-    .review-track { display: flex; width: max-content; gap: var(--space-md); animation: marquee var(--motion-marquee) linear infinite; }
-    .review-track:hover, .review-track:focus-within { animation-play-state: paused; }
-    @keyframes marquee { to { transform: translateX(calc(-50% - 9px)); } }
-    .review-card { width: min(var(--review-card-width), calc(100vw - var(--shell-gutter))); min-height: var(--review-card-height); padding: var(--space-lg); border: var(--rule-width) solid var(--rule-light); background: var(--night-soft); color: var(--text-light); }
-    .review-mark { color: var(--gold); font-family: Georgia, serif; font-size: var(--font-quote-mark); line-height: .75; }
-    .review-card blockquote { margin: var(--space-lg) 0 0; font-size: var(--font-body); letter-spacing: -.025em; }
-    .review-card footer { margin-top: var(--space-lg); color: var(--gold); font-size: var(--font-small); font-weight: var(--weight-label); letter-spacing: .05em; }
-    .review-note { width: min(100% - var(--shell-gutter), var(--content-max)); margin: var(--space-lg) auto 0; color: var(--muted-dark); font-size: var(--font-label); }
-    .reviews-continuation { padding-top: 0; }
-    .dark .review-note { color: var(--muted-light); }
-    .support-contact { max-width: var(--measure-note); margin: var(--space-10) 0 0; padding-top: var(--space-lg); border-top: var(--rule-width) solid var(--rule-light); color: var(--muted-light); }
-    .support-contact a { display: inline-flex; min-height: var(--target-min); align-items: center; color: var(--gold); font-weight: var(--weight-body-strong); text-underline-offset: .18em; overflow-wrap: anywhere; }
-    .light .support-contact { border-color: var(--rule-dark); color: var(--muted-dark); }
-    .light .support-contact a { color: var(--gold-deep); }
-
-    .schedule { max-width: var(--measure-final); margin-top: var(--space-2xl); border-top: var(--rule-width) solid var(--rule-dark); }
-    .schedule-item { display: grid; grid-template-columns: var(--grid-lesson-index) 1fr; gap: var(--space-8); padding: var(--space-xl) 0; border-bottom: var(--rule-width) solid var(--rule-dark); }
-    .schedule-item time { color: var(--gold-deep); font-weight: var(--weight-label); }
-    .schedule-item p { margin: var(--space-2) 0 0; color: var(--muted-dark); }
-    .dark .schedule { border-color: var(--rule-light); }
-    .dark .schedule-item { border-color: var(--rule-light); }
-    .dark .schedule-item time { color: var(--gold); }
-    .dark .schedule-item p { color: var(--muted-light); }
-
-    .faq-list { max-width: var(--measure-final); margin-top: var(--space-2xl); border-top: var(--rule-width) solid var(--rule-light); }
-    .faq-item { border-bottom: var(--rule-width) solid var(--rule-light); }
-    .faq-question { display: flex; width: 100%; min-height: var(--faq-target-height); padding: var(--space-md) 0; align-items: center; justify-content: space-between; gap: var(--space-6); border: 0; background: transparent; color: var(--text-light); text-align: left; cursor: pointer; font-weight: var(--weight-body-strong); }
-    .faq-icon { flex: 0 0 auto; color: var(--gold); font-size: var(--font-icon); transition: transform var(--motion-standard) var(--ease); }
-    .faq-question[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
-    .faq-answer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--motion-standard) var(--ease), opacity var(--motion-fade) ease; }
+    /* 자주 묻는 질문 */
+    .faq-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+    .faq-list { border-top: 1px solid var(--rule); }
+    .faq-item { border-bottom: 1px solid var(--rule); }
+    .faq-question { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.75rem; padding: 1rem 0; background: none; border: 0; text-align: left; font: inherit; font-weight: 700; font-size: 1.0625rem; color: var(--ink); cursor: pointer; }
+    .faq-icon { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 2px solid var(--ink); position: relative; transition: background-color 180ms var(--ease); }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: .625rem; height: 2px; background: var(--ink); transform: translate(-50%, -50%); transition: transform 280ms var(--ease); }
+    .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-question[aria-expanded="true"] .faq-icon { background: var(--ink); }
+    .faq-question[aria-expanded="true"] .faq-icon::before, .faq-question[aria-expanded="true"] .faq-icon::after { background: #fff; transform: translate(-50%, -50%) rotate(0deg); }
+    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms var(--ease); }
     .faq-answer > div { overflow: hidden; }
-    .faq-answer p { max-width: var(--copy-max); margin: 0 0 var(--space-lg); color: var(--muted-light); }
-    .faq-question[aria-expanded="true"] + .faq-answer { grid-template-rows: 1fr; opacity: 1; }
-    .light .faq-list, .light .faq-item { border-color: var(--rule-dark); }
-    .light .faq-question { color: var(--ink); }
-    .light .faq-icon { color: var(--gold-deep); }
-    .light .faq-answer p { color: var(--muted-dark); }
+    .faq-answer[aria-hidden="false"] { grid-template-rows: 1fr; }
+    .faq-answer p { padding-bottom: 1.25rem; color: var(--muted); max-width: 40em; }
+    .contact { margin-top: 2rem; font-size: .9375rem; color: var(--muted); }
+    .contact a { color: var(--ink); font-weight: 600; }
 
-    .final { min-height: 84svh; display: flex; align-items: center; background: var(--gold); color: var(--text-on-gold); }
-    .final h2 { max-width: var(--measure-final); }
-    .final p { max-width: var(--measure-final-copy); margin: var(--space-lg) 0 0; color: var(--gold-copy); font-size: var(--font-body-final); }
-    .final .button { margin-top: var(--space-xl); background: var(--ink); color: var(--text-light); }
-    .final .button:hover { background: var(--ink-hover); color: var(--text-light); }
-    .final small { display: block; margin-top: var(--space-4); color: var(--gold-meta); }
-    .site-footer { padding: var(--space-8) 0; border-top: var(--rule-width) solid var(--rule-light); background: var(--ink); color: var(--text-subtle-light); font-size: var(--font-compact); }
-    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
-    .footer-links { display: flex; gap: var(--space-md); }
-    .footer-links a { display: inline-flex; min-height: var(--target-min); align-items: center; }
+    /* 마지막 승차 */
+    .final { background: var(--ink); color: #fff; padding-block: clamp(5rem, 10vw, 8rem); position: relative; overflow: hidden; }
+    .final .shell { position: relative; }
+    .final h2 { font-family: var(--font-display); font-size: var(--step-h2); line-height: 1.3; max-width: 16em; }
+    .final p { margin-top: 1.25rem; color: var(--night-muted); font-size: var(--step-lead); max-width: 32em; }
+    .final .ticket { background: var(--ink); border-color: #fff; color: #fff; }
+    .final .ticket b { background: #fff; color: var(--ink); }
+    .final-lines { position: absolute; right: 0; top: 50%; width: min(46vw, 34rem); transform: translateY(-50%); opacity: .9; pointer-events: none; }
+    footer.site-foot { padding-block: 2rem; font-size: var(--step-small); color: var(--muted); }
+    footer.site-foot .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
 
-    /* Selected A2: stronger evidence and pacing, translated into product tokens. */
-    h1, h2, h3 { text-wrap: balance; }
-    p, blockquote { text-wrap: pretty; }
-    .chapter, .hero, .final { scroll-margin-top: calc(var(--announcement-height) + var(--nav-height)); }
-    .chapter { padding-block: var(--section-space-standard); }
-    #about, #fit, #origin, #history, #faq { padding-block: var(--section-space-compact); }
-    #core, .final { padding-block: var(--section-space-feature); }
-    #reviews { padding-top: 0; padding-bottom: var(--section-space-compact); }
-    #about h2, #fit h2, #origin h2, #history h2, #reviews h2 { max-width: var(--measure-a2-support-title); font-size: var(--font-a2-section); }
-    #about .plain-note { max-width: var(--measure-a2-note); margin-top: var(--space-10); padding: var(--space-5) 0 0; }
-    #fit .story-list { margin-top: var(--space-10); }
-    #fit .story-row { padding-block: var(--space-8); }
-
-    #core h2 { max-width: var(--measure-a2-core-title); font-size: var(--font-a2-core); line-height: var(--line-a2-core); }
-    #core .core-grid { grid-template-columns: minmax(var(--measure-a2-core-column-min), .72fr) minmax(0, 1.28fr); gap: clamp(var(--space-14), 8vw, 6rem); margin-top: var(--space-14); }
-    #core .core-statement { align-self: start; }
-    #core .core-statement p, #core .support-item p, #core .boundary-box { color: var(--muted-light); }
-    #core .boundary-box { padding-block: var(--space-5); border-color: var(--rule-light); border-top-width: var(--rule-strong-width); }
-    #core .support-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-color: var(--rule-light); border-bottom: var(--rule-width) solid var(--rule-light); }
-    #core .support-item { grid-template-columns: 1fr; min-height: var(--a2-evidence-row-min); padding: var(--space-lg); align-content: space-between; border-color: var(--rule-light); }
-    #core .support-item:nth-child(odd) { padding-left: 0; border-right: var(--rule-width) solid var(--rule-light); }
-    #core .support-item:nth-child(even) { padding-right: 0; padding-left: var(--space-lg); }
-    #core .support-item b { color: var(--gold); font-size: var(--font-a2-index); font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-a2-index); line-height: 1; }
-    #core .support-item p { max-width: var(--measure-a2-core-action); }
-
-    #beta { padding-block: var(--section-space-feature) var(--section-space-standard); }
-    #beta .program-layout { grid-template-columns: minmax(var(--measure-a2-dossier-column-min), .8fr) minmax(0, 1.2fr); gap: clamp(var(--space-14), 8vw, 6rem); }
-    #beta .process-sequence { margin-top: var(--space-8); border-top-width: var(--rule-strong-width); }
-    #beta .program-steps { padding-left: 0; border-top: var(--rule-strong-width) solid var(--ink); }
-    #beta .program-line { display: none; }
-    #beta .program-step { display: grid; grid-template-columns: var(--grid-a2-dossier-meta) 1fr; min-height: 0; padding: var(--space-lg) 0; border-bottom: var(--rule-width) solid var(--rule-dark); column-gap: var(--space-lg); }
-    #beta .program-step::before { display: none; }
-    #beta .step-meta { grid-row: 1 / span 2; grid-column: 1; margin: 0; color: var(--gold-deep); }
-    #beta .program-step h3, #beta .program-step p { grid-column: 2; }
-    #beta .program-step p { margin-top: var(--space-3); color: var(--muted-dark); }
-
-    #schedule { padding-block: var(--section-space-feature); }
-    #schedule .schedule { max-width: none; margin-top: var(--space-14); border-top-width: var(--rule-strong-width); }
-    #schedule .schedule-item { grid-template-columns: minmax(var(--grid-a2-schedule-date-min), .48fr) minmax(0, 1.52fr); padding-block: var(--space-lg); align-items: baseline; }
-    #schedule .schedule-item time { font-size: var(--font-a2-date); font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-a2-date); line-height: 1; }
-    #schedule .schedule-item h3 { font-size: var(--font-a2-schedule-title); }
-
-    #origin .story-list { margin-top: var(--space-10); }
-    #origin .story-row { padding-block: var(--space-8); }
-    #history .facts-stats, #history .lesson-rows { margin-top: var(--space-10); }
-    #history .lesson-row { padding-block: var(--space-lg); }
-    #reviews .review-marquee { margin-top: var(--space-10); }
-    #reviews .review-card { flex: 0 0 auto; background: transparent; }
-    #reviews .history-transition { margin-top: var(--space-8); }
-
-    @media (min-width: 761px) and (max-height: 700px) {
-      .hero { min-height: 0; padding-top: calc(var(--announcement-height) + var(--nav-height) + var(--space-6)); padding-bottom: var(--space-8); }
-      .hero-overline { margin-bottom: var(--space-4); }
-      .hero-copy { margin-top: var(--space-4); line-height: 1.52; }
-      .hero-copy > span + span { margin-top: var(--space-1); }
-      .hero-actions { margin-top: var(--space-4); }
+    @media (max-width: 960px) {
+      .line-row { grid-template-columns: 1fr; gap: .75rem; }
+      .history { grid-template-columns: 1fr; border-top: 0; border-left: var(--track) solid var(--night-rule); margin-left: 11px; }
+      .history article { padding: 0 0 2.25rem 2rem; }
+      .history article::before { top: .25rem; left: calc(-1 * var(--track) / 2 - 11px); }
+      .final-lines { display: none; }
     }
-    @media (max-width: 1100px) { .side-guide { display: none; } }
-    @media (max-width: 900px) {
-      .program-layout, .core-grid { grid-template-columns: 1fr; }
-      .sticky-copy { position: static; }
-      .program-steps { margin-top: var(--space-14); }
-      .lesson-row { grid-template-columns: 7rem 1fr; }
-      .lesson-row p { grid-column: 2; }
-      #core .core-grid, #beta .program-layout { grid-template-columns: 1fr; }
-      #core .support-list { margin-top: var(--space-10); }
-      #beta .program-steps { margin-top: var(--space-10); }
+    @media (max-width: 860px) {
+      .hero .shell, .route-layout, .faq-layout { grid-template-columns: 1fr; }
+      .route-layout .section-head { position: static; }
+      .route-map.horizontal { display: none; }
+      .route-map.vertical { display: block; max-width: 26rem; }
+      .map-note { display: block; margin-top: -.5rem; }
     }
     @media (max-width: 760px) {
-      :root { --announcement-height: 44px; --nav-height: 62px; --section-space-compact: 4rem; --section-space-standard: 5.5rem; --section-space-feature: 6.5rem; }
-      .shell { width: min(100% - var(--shell-gutter-compact), var(--content-max)); }
-      .announcement-inner { gap: var(--space-2); font-size: var(--font-small); white-space: nowrap; }
-      .announcement-copy { font-size: 0; }
-      /* 좁은 화면 문구는 data-short 에서 읽는다. 마감 상태를 JS 가 갈아끼울 수 있어야 한다. */
-      .announcement-copy::after { font-size: var(--font-small); content: attr(data-short); }
-      .announcement a { flex: 0 0 auto; }
-      .desktop-nav { display: none; }
-      .menu-button { display: block; }
-      .mobile-menu[data-open="true"] { display: block; min-height: calc(100dvh - var(--announcement-height) - var(--nav-height)); }
-      .hero { padding-top: calc(var(--announcement-height) + var(--nav-height) + var(--hero-top-compact)); }
-      .facts { grid-template-columns: 1fr 1fr; }
-      .fact:nth-child(3) { border-left: 0; }
-      .fact:nth-child(n+3) { border-top: var(--rule-width) solid var(--rule-light); }
-      .story-row { grid-template-columns: var(--grid-support-index) 1fr; gap: var(--space-md); }
-      .story-row p { grid-column: 2; }
-      .lesson-row { grid-template-columns: 1fr; gap: var(--space-3); }
-      .lesson-row p { grid-column: auto; }
-      .schedule-item { grid-template-columns: 1fr; gap: var(--space-2); }
-      .review-marquee { mask-image: none; -webkit-mask-image: none; }
-      .review-note { display: none; }
-      #core h2 { font-size: var(--font-a2-core-compact); line-height: var(--line-a2-core-compact); }
-      #core .support-list { grid-template-columns: 1fr; }
-      #core .support-item { min-height: 0; padding: var(--space-6) 0; }
-      #core .support-item:nth-child(odd) { border-right: 0; }
-      #core .support-item:nth-child(even) { padding-left: 0; }
-      #beta .program-step { grid-template-columns: 1fr; gap: var(--space-2); }
-      #beta .step-meta, #beta .program-step h3, #beta .program-step p { grid-row: auto; grid-column: 1; }
-      #schedule .schedule-item { grid-template-columns: 1fr; gap: var(--space-3); }
-      #schedule .schedule-item time { font-size: var(--font-a2-date-compact); }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--ground); border-bottom: 1px solid var(--rule); padding: .5rem var(--gutter) 1rem; }
+      .nav-links[data-open="true"] { display: flex; }
+      .nav-links a { min-height: 48px; font-size: 1rem; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--rule); background: #fff; border-radius: 6px; cursor: pointer; }
+      .menu-toggle svg { width: 1.25rem; height: 1.25rem; }
+      .nav-right { display: flex; gap: .5rem; align-items: center; }
     }
+    @media (max-width: 360px) { .hero h1 span { white-space: normal; } }
     @media (max-width: 520px) {
-      /* P2의 긴 공개 문구도 320px에서 안전하게 줄바꿈한다. */
-      .keep { white-space: normal; }
-      .hero h1 { font-size: 2.6rem; line-height: 1.08; }
-      .hero-copy { margin-top: var(--space-6); font-size: 1rem; line-height: 1.6; }
-      .hero-copy > span + span { margin-top: var(--space-3); }
-      .hero-actions { margin-top: var(--space-6); }
-      .hero-actions { flex-direction: column; }
-      .hero-actions .button, .final .button { width: 100%; }
-      .hero-deadline { margin-top: var(--space-4); align-items: flex-start; }
-      .hero-deadline .deadline-count { display: none; }
-      .fact { padding-right: var(--space-3); }
-      .fact + .fact { padding-left: var(--space-3); }
-      .program-steps { padding-left: var(--timeline-indent-compact); }
-      .program-step::before { left: var(--timeline-dot-inset-compact); }
-      .support-item { grid-template-columns: var(--target-min) 1fr; }
-      .footer-row { align-items: flex-start; flex-direction: column; }
+      .ticket { display: flex; flex-direction: column; width: 100%; }
+      .ticket b { justify-content: center; }
+      .ticket span { justify-content: center; padding: .75rem 1rem; }
+      .nav-apply { padding: 0 .875rem; }
+      .facts-plate div { grid-template-columns: 4.5rem 1fr; }
     }
-    @media (max-width: 340px) {
-      .mobile-block { display: block; }
-      #fit .lead { font-size: 1rem; }
+    @media (max-width: 360px) {
+      .brand-mark .badge-no { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .review-track { width: auto; overflow-x: auto; animation: none; }
-      .review-card[aria-hidden="true"] { display: none; }
-      .review-marquee { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
-      .review-track { width: max-content; }
+      .review-track { animation: none; overflow-x: auto; width: auto; }
+      .review-track [aria-hidden="true"] { display: none; }
+      .review-marquee { mask-image: none; }
+      *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
     }
   </style>
 </head>
-<body data-collection-state="server-verified" data-opening-state="open">
-  <a class="skip-link" href="#main-content">본문 바로가기</a>
-  <div id="top"></div>
-  <div class="announcement">
-    <div class="shell announcement-inner" aria-label="위닝 펠로우십 3기 · 지원 안내"><span class="status-dot" aria-hidden="true"></span><span class="announcement-copy" data-short="3기 · 지원 안내" aria-hidden="true">위닝 펠로우십 3기 · 지원 안내</span><a href="apply/">3기 지원하기 ↗</a></div>
-  </div>
+<body data-motion="normal">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-  <header class="site-header">
-    <nav class="shell main-nav" aria-label="주요 메뉴">
-      <a class="brand" href="#top">Winning <span>Fellowship</span></a>
-      <div class="desktop-nav" aria-label="페이지 안내">
-        <span class="nav-indicator" aria-hidden="true"></span>
-        <a href="#about" data-nav="about">소개</a><a href="#fit" data-nav="fit">이런 분께</a><a href="#core" data-nav="core">본과정</a><a href="#beta" data-nav="beta">2주 사전과정</a><a href="#schedule" data-nav="schedule">여정</a><a href="#history" data-nav="history">걸어온 길</a><a href="#faq" data-nav="faq">FAQ</a>
-        <a class="nav-cta" href="apply/">3기 지원하기</a>
+  <header class="site-nav">
+    <div class="shell">
+      <a class="brand-mark" href="#top" aria-label="위닝 펠로우십 4기 처음으로"><span class="badge-no" aria-hidden="true">4</span>위닝 펠로우십 4기</a>
+      <nav aria-label="페이지 안내">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#lines">세 노선</a></li>
+          <li><a href="#route">운행 안내</a></li>
+          <li><a href="#history">지난 기수</a></li>
+          <li><a href="#faq">질문</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-apply" href="https://forms.gle/R5JN2NwmLp9Yz1Kc9" target="_blank" rel="noopener">지원하기</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="메뉴 열기">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 14h14"/></svg>
+        </button>
       </div>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span></span></button>
-    </nav>
-    <div class="mobile-menu" id="mobile-menu" data-open="false">
-      <nav class="shell mobile-menu-inner" aria-label="모바일 메뉴"><a href="#about">소개 <span>01</span></a><a href="#fit">이런 분께 <span>02</span></a><a href="#core">3개월 본과정 <span>03</span></a><a href="#beta">2주 사전과정 <span>04</span></a><a href="#schedule">여정 <span>05</span></a><a href="#history">걸어온 길 <span>06</span></a><a href="#faq">FAQ <span>07</span></a><a href="apply/">3기 지원하기 ↗</a></nav>
     </div>
   </header>
 
-  <nav class="side-guide" data-tone="light" aria-label="페이지 섹션" aria-hidden="true" inert>
-    <a class="side-top" href="#top" aria-label="맨 위로">↑ TOP</a>
-    <ol class="side-chapters">
-      <li><a class="side-link" href="#about" data-target="about"><span class="side-label">01 / 소개</span></a></li>
-      <li><a class="side-link" href="#fit" data-target="fit"><span class="side-label">02 / 대상</span></a></li>
-      <li><a class="side-link" href="#core" data-target="core"><span class="side-label">03 / 본과정</span></a></li>
-      <li><a class="side-link" href="#beta" data-target="beta"><span class="side-label">04 / 사전과정</span></a></li>
-      <li><a class="side-link" href="#schedule" data-target="schedule"><span class="side-label">05 / 일정</span></a></li>
-      <li><a class="side-link" href="#history" data-target="history"><span class="side-label">06 / 여정</span></a></li>
-      <li><a class="side-link" href="#faq" data-target="faq"><span class="side-label">07 / FAQ</span></a></li>
-      <li><a class="side-link" href="#apply" data-target="apply"><span class="side-label">08 / 지원</span></a></li>
-    </ol>
-  </nav>
-
-  <main id="main-content">
-    <section class="hero" aria-labelledby="hero-title" data-program-focus="core" data-core-window="2026-08-31/2026-11-22" data-entry-gate="precourse-selection" data-core-admission="not-guaranteed">
+  <main id="main">
+    <div id="top"></div>
+    <section class="hero" aria-labelledby="hero-title">
       <div class="shell">
-        <p class="hero-overline reveal">20살 이상 성인 · 대학 여부 무관 · 2주 사전과정 + 3개월 본과정</p>
-        <h1 class="reveal" id="hero-title">계속 뭔가 <span class="keep">하고 있는데,</span> <br><em>내 길은 아직 <span class="keep">보이지 않는다면.</span></em></h1>
-        <p class="hero-copy reveal"><span><strong>AI를 안 쓰면 뒤처질 것 같습니다.</strong></span><span>그런데 막상 내 삶에 써보려 하면, 무엇부터 해야 할지 모르겠습니다.</span><span>취업은 막막하고, 해보고 싶은 일은 자꾸 미뤄집니다. 남들이 하는 준비를 따라가지만 나는 왜 이 길을 가는지도 흐릿하다면.</span><span><strong>그래서 정답부터 찾지 않습니다. 해보고 싶은 일 하나를 현실에서 직접 해봅니다.</strong></span></p>
-        <div class="hero-actions reveal"><a class="button" href="apply/">3기 지원하기 <span aria-hidden="true">↗</span></a><a class="button secondary" href="#core">3개월 동안 무엇을 하나요?</a></div>
-        <p class="hero-deadline reveal"><span class="deadline-dot" aria-hidden="true"></span><span class="deadline-date"><span class="keep">2주 사전과정 후 본과정 합류 결정</span><span class="hero-decision">모집 일정은 확정 안내에서 확인합니다.</span></span></p>
-        <p class="hero-boundary reveal">아직 못 해 본 일, 또는 이미 하고 있지만 AI로 더 잘해 보고 싶은 일 하나를 나만의 도전으로 직접 해봅니다. 여러 번의 실제 시도와 현실 반응, 동료 리뷰를 거쳐 나에게 맞는 다음 한 걸음을 정합니다.</p>
-        <div class="facts reveal" aria-label="3기 핵심 정보"><div class="fact"><strong>대상</strong><span>20살 이상 · 대학 여부 무관</span></div><div class="fact"><strong>여정</strong><span>2주 사전과정 + 3개월 본과정</span></div><div class="fact"><strong>본과정</strong><span>최소 5명 · 최대 10명 · 격주 90분</span></div><div class="fact fact-support"><strong aria-label="전액 고연승T 연구실 지원">전액 고연승T<br>연구실 지원</strong><span>시작 영상·실습 · CLI 구독료 · AI 작업 세션</span></div></div></div></section>
-
-    <section class="chapter light" id="about" aria-labelledby="about-title"><div class="shell"><p class="chapter-label reveal">이번 3기가 하는 일</p><h2 class="reveal" id="about-title">정답을 찾기보다,<br><span class="keep">해보고 싶은 일을 현실에 꺼내 봅니다.</span></h2><p class="lead reveal">아직 못 해 본 일, 또는 이미 하고 있지만 AI로 더 잘해 보고 싶은 일을 나만의 도전으로 정합니다. 여러 번의 실제 시도 뒤 돌아온 현실 반응과 동료 리뷰를 바탕으로, 나에게 맞는 다음 한 걸음을 정합니다.</p><p class="plain-note reveal"><strong>AI는 조사·제작·시험·수정을 돕는 도구이고, 동료는 막힌 지점과 다음 행동을 함께 보는 리뷰 환경입니다.</strong></p></div></section>
-
-    <section class="chapter light" id="fit" aria-labelledby="fit-title"><div class="shell"><p class="chapter-label reveal">이런 분께</p><h2 class="reveal" id="fit-title">아직 완성되지 않아도,<br><span class="keep">지금 해보고 싶은 한 가지가 있다면.</span></h2><p class="lead reveal">AI를 처음 쓰든 이미 쓰고 있든 상관없습니다. 중요한 것은 혼자 오래 생각하는 대신, 내 삶에서 실제로 해 볼 첫 행동을 정하고 반응을 읽어 보려는 마음입니다.</p><div class="story-list"><article class="story-row reveal"><span class="story-index">01</span><h3>해보고 싶은데 아직 못 해 본 일이 있다</h3><p>거대한 계획보다, 지금 한 번 현실에 꺼내 볼 작은 첫 접점이 필요합니다.</p></article><article class="story-row reveal"><span class="story-index">02</span><h3>이미 하는 일을 AI로 더 잘해 보고 싶다</h3><p>AI를 답이나 경쟁이 아니라 조사·제작·시험·수정의 도구로 써 보고 싶습니다.</p></article><article class="story-row reveal"><span class="story-index">03</span><h3>혼자 결론내리지 않고 다음을 정하고 싶다</h3><p>현실의 반응과 동료의 질문을 바탕으로 더 해볼지, 바꿔볼지, 멈출지 정하고 싶습니다.</p></article></div></div></section>
-
-    <section class="chapter dark" id="core" aria-labelledby="core-title"><div class="shell"><p class="chapter-label reveal">3개월 본과정</p><h2 class="reveal" id="core-title">각자 다른 일을 해도,<br><span class="keep">같은 질문으로 다음 한 걸음을 고칩니다.</span></h2><div class="core-grid"><div class="core-statement reveal"><h3>완성된 결과보다, 현실에서 얻은 판단 근거를 남깁니다.</h3><p>최소 5명에서 최대 10명이 각자의 나만의 도전을 이어 갑니다. 격주 90분 공식 모임에서 시도와 반응, 막힌 지점과 다음 행동을 돌아봅니다.</p><div class="boundary-box"><strong>AI는 삶의 답을 정하지 않습니다.</strong><br>AI는 조사·제작·시험·수정을 돕고, 동료는 해 본 것과 돌아온 반응을 더 현실적으로 읽게 합니다.</div></div><div class="support-list reveal"><article class="support-item"><b>01</b><div><h3>나만의 도전 정하기</h3><p>해보고 싶은 일 하나와 현실에서 만날 첫 장면을 정합니다.</p></div></article><article class="support-item"><b>02</b><div><h3>여러 번 실제로 시도하기</h3><p>완성이 아니라 사람·사용·시간·비용 같은 현실과 만나는 행동을 합니다.</p></div></article><article class="support-item"><b>03</b><div><h3>반응과 동료 리뷰 보기</h3><p>잘된 것뿐 아니라 거절·무응답·제약도 읽고, 동료와 막힌 지점을 돌아봅니다.</p></div></article><article class="support-item"><b>04</b><div><h3>다음 한 걸음 남기기</h3><p>더 해볼지, 바꿔볼지, 멈출지 정한 근거와 개인 변화 기록을 남깁니다.</p></div></article></div></div></div></section>
-
-    <section class="chapter light" id="beta" aria-labelledby="beta-title"><div class="shell program-layout"><div class="sticky-copy reveal"><p class="chapter-label">2주 사전과정</p><h2 id="beta-title">2주 동안 먼저 직접 해 봅니다.</h2><p class="lead">나만의 도전의 첫 행동을 하고, 현실에서 돌아온 반응과 동료 리듬을 경험합니다. 그 뒤 서로 3개월을 함께할지 확인합니다. 사전과정 참여가 본과정 합류를 뜻하지는 않습니다.</p><ol class="process-sequence" aria-label="사전과정 흐름"><li><b>01</b><span>해보고 싶은 일 하나 정하기</span></li><li><b>02</b><span>현실에서 첫 행동 하기</span></li><li><b>03</b><span>반응과 다음 한 걸음 돌아보기</span></li></ol></div><div class="program-steps" id="beta-timeline"><div class="program-line" aria-hidden="true"><div class="program-progress"></div></div><article class="program-step reveal"><p class="step-meta">WEEK 01</p><h3>첫 행동을 현실에 꺼내 봅니다.</h3><p>누구에게, 어디에서, 어떤 제약 안에서 해 볼지 정하고 작은 첫 접점을 만듭니다.</p></article><article class="program-step reveal"><p class="step-meta">WEEK 02</p><h3>반응을 읽고 다음 행동을 고칩니다.</h3><p>무엇이 돌아왔고 어디에서 막혔는지 본 뒤, 동료와 다음으로 가장 작게 해 볼 행동을 정합니다.</p></article><article class="program-step reveal"><p class="step-meta">NEXT</p><h3>본과정 합류를 함께 결정합니다.</h3><p>실제 시도·현실 반응·수정 가능성·3개월의 참여 리듬을 함께 확인합니다. 자동 합류는 아닙니다.</p></article></div></div></section>
-
-    <section class="chapter dark" id="schedule" aria-labelledby="schedule-title"><div class="shell"><p class="chapter-label reveal">전체 여정</p><h2 class="reveal" id="schedule-title">지원부터 끝까지,<br><span class="keep">실제 시도로 다음을 정합니다.</span></h2><div class="schedule"><article class="schedule-item reveal"><time>01</time><div><h3>지원</h3><p>해보고 싶은 일, 첫 행동, 보고 싶은 현실 반응과 참여 계획을 적습니다.</p></div></article><article class="schedule-item reveal"><time>02</time><div><h3>2주 사전과정</h3><p>먼저 직접 해 보고 현실 반응과 동료 리듬을 경험합니다.</p></div></article><article class="schedule-item reveal"><time>03</time><div><h3>본과정 합류 결정</h3><p>사전과정 후 서로 3개월을 함께할지 확인합니다. 자동 합류는 아닙니다.</p></div></article><article class="schedule-item reveal"><time>04</time><div><h3>3개월 본과정</h3><p>실제 시도 → 현실 반응 → 동료 리뷰 → 나에게 맞는 다음 한 걸음을 반복합니다.</p></div></article></div></div></section>
-
-    <section class="chapter light" id="origin" aria-labelledby="origin-title">
-      <div class="shell">
-        <p class="chapter-label reveal">시작한 이유</p><h2 class="reveal" id="origin-title">수능 다음에서 시작한 질문은,<br>이제 20대의 선택으로 이어집니다.</h2><p class="lead reveal">위닝 펠로우십은 AI 프로그램으로 시작하지 않았습니다. 입시라는 큰 목표가 사라진 뒤에도 삶을 혼자 흘려보내지 않고, 동료와 함께 자기 방향을 찾도록 돕기 위해 시작했습니다.</p>
-        <div class="story-list">
-          <article class="story-row reveal"><span class="story-index">01</span><h3>정해진 목표 다음의 삶</h3><p>수능이 끝나면 모두에게 같은 정답은 사라집니다. 전공, 진로, 관계, 생활에서 무엇에 시간을 쓸지 스스로 선택해야 합니다.</p></article>
-          <article class="story-row reveal"><span class="story-index">02</span><h3>혼자 찾지 않는 방향</h3><p>단순한 강의나 수업이 아니라, 함께 움직이는 동료를 만나고 자기 삶의 방향을 실제 경험 속에서 찾아가는 여정을 만들었습니다.</p></article>
-          <article class="story-row reveal"><span class="story-index">03</span><h3>지금 더 구체적인 선택</h3><p>대학에 들어선 순간부터 선택의 결과가 삶에 쌓이기 시작합니다. 무엇을 준비하고 어디에 시간을 걸지, 이제 내 다음 장면을 직접 정할 때입니다.</p></article>
+        <div>
+          <h1 id="hero-title"><span>해보고 싶던 일,</span><span>누구랑 시작할래?</span></h1>
+          <p class="lede">12월 28일 첫 모임에서 함께 출발해 <span class="keep">운동·AI·브랜딩,</span> 세 노선으로 갈라져 6개월을 달려요. 참가비는 고연승T 연구실이 전액 지원해요.</p>
+          <a class="ticket" href="https://forms.gle/R5JN2NwmLp9Yz1Kc9" target="_blank" rel="noopener">
+            <b>4기 지원하기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></b>
+            <span>12.11(금) 23:59 마감</span>
+          </a>
+          <p class="who">2008년생 및 이전 출생 · 고연승T 수업 수강 여부 무관</p>
         </div>
-        <p class="plain-note reveal"><strong>Ride Your Own Waves.</strong> 하나의 파도가 지나간 뒤에도, 각자에게 오는 다음 파도를 스스로 읽고 타도록 돕는다는 출발점은 지금도 같습니다.</p>
+
+        <svg class="route-map horizontal" viewBox="0 0 760 500" role="img" aria-labelledby="map-title-h">
+          <title id="map-title-h">4기 노선도: 12월 11일 지원 마감, 14일 면접 대상자 안내, 16~18일 화상 면접, 21일 최종 발표, 28일 첫 모임 뒤 운동·AI·브랜딩 세 노선으로 6개월 뒤 수료</title>
+          <path class="draw" pathLength="100" d="M40 110 H420" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <path class="draw d2" pathLength="100" d="M420 110 H720" stroke="var(--line-ai)" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <path class="draw d3" pathLength="100" d="M420 110 C470 110 470 270 530 270 H720" stroke="var(--line-run)" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <path class="draw d4" pathLength="100" d="M420 110 C462 110 452 430 530 430 H720" stroke="var(--line-brand)" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <g fill="#fff" stroke="var(--ink)" stroke-width="5">
+            <circle cx="40" cy="110" r="11"/><circle cx="125" cy="110" r="11"/><circle cx="215" cy="110" r="11"/><circle cx="305" cy="110" r="11"/>
+          </g>
+          <text class="st" x="40" y="74" text-anchor="middle">지원 마감</text><text class="sd" x="40" y="150" text-anchor="middle">12.11(금)</text>
+          <text class="st" x="125" y="74" text-anchor="middle">면접 안내</text><text class="sd" x="125" y="150" text-anchor="middle">12.14(월)</text>
+          <text class="st" x="215" y="74" text-anchor="middle">화상 면접</text><text class="sd" x="215" y="150" text-anchor="middle">12.16~18</text>
+          <text class="st" x="305" y="74" text-anchor="middle">최종 발표</text><text class="sd" x="305" y="150" text-anchor="middle">12.21(월)</text>
+          <rect x="390" y="80" width="60" height="60" rx="30" fill="#fff" stroke="var(--ink)" stroke-width="6"/>
+          <text class="big" x="420" y="56" text-anchor="middle">12.28 첫 모임</text>
+          <text class="sd" x="404" y="190" text-anchor="end">여기서 세 노선으로 환승</text>
+          <rect x="560" y="84" width="64" height="52" rx="26" fill="var(--line-ai)"/><text class="ln" x="592" y="116" text-anchor="middle">AI</text>
+          <rect x="560" y="244" width="64" height="52" rx="26" fill="var(--line-run)"/><text class="ln" x="592" y="276" text-anchor="middle">운동</text>
+          <rect x="552" y="404" width="80" height="52" rx="26" fill="var(--line-brand)"/><text class="ln dark" x="592" y="436" text-anchor="middle">브랜딩</text>
+          <g fill="#fff" stroke-width="6"><circle cx="720" cy="110" r="14" stroke="var(--line-ai)"/><circle cx="720" cy="270" r="14" stroke="var(--line-run)"/><circle cx="720" cy="430" r="14" stroke="var(--line-brand)"/></g>
+          <text class="st" x="736" y="70" text-anchor="end">6개월 뒤 수료</text>
+          <text class="sd" x="40" y="262">두 달에 1~2번 서울에서 직접 만나요(필수)</text>
+          <text class="sd" x="40" y="288">나머지는 팀별 온라인으로 달려요</text>
+        </svg>
+
+        <svg class="route-map vertical" viewBox="0 0 340 536" role="img" aria-labelledby="map-title-v">
+          <title id="map-title-v">4기 노선도: 12월 11일 지원 마감부터 28일 첫 모임까지, 그 뒤 운동·AI·브랜딩 세 노선으로 6개월</title>
+          <path class="draw" pathLength="100" d="M28 24 V236" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path class="draw d2" pathLength="100" d="M28 270 V488" stroke="var(--line-ai)" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path class="draw d3" pathLength="100" d="M28 270 C28 320 140 300 140 360 V488" stroke="var(--line-run)" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path class="draw d4" pathLength="100" d="M28 270 C28 320 252 300 252 360 V488" stroke="var(--line-brand)" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <g fill="#fff" stroke="var(--ink)" stroke-width="4.5">
+            <circle cx="28" cy="24" r="10"/><circle cx="28" cy="80" r="10"/><circle cx="28" cy="136" r="10"/><circle cx="28" cy="192" r="10"/>
+          </g>
+          <text class="st" x="54" y="30">지원 마감 <tspan class="sd">12.11(금) 23:59</tspan></text>
+          <text class="st" x="54" y="86">면접 안내 <tspan class="sd">12.14(월)</tspan></text>
+          <text class="st" x="54" y="142">화상 면접 <tspan class="sd">12.16~18</tspan></text>
+          <text class="st" x="54" y="198">최종 발표 <tspan class="sd">12.21(월)</tspan></text>
+          <rect x="2" y="226" width="52" height="52" rx="26" fill="#fff" stroke="var(--ink)" stroke-width="6"/>
+          <text class="big" x="68" y="260">12.28 첫 모임</text>
+          <rect x="0" y="372" width="56" height="40" rx="20" fill="var(--line-ai)"/><text class="ln" x="28" y="398" text-anchor="middle">AI</text>
+          <rect x="110" y="372" width="60" height="40" rx="20" fill="var(--line-run)"/><text class="ln" x="140" y="398" text-anchor="middle">운동</text>
+          <rect x="216" y="372" width="72" height="40" rx="20" fill="var(--line-brand)"/><text class="ln dark" x="252" y="398" text-anchor="middle">브랜딩</text>
+          <g fill="#fff" stroke-width="5"><circle cx="28" cy="494" r="11" stroke="var(--line-ai)"/><circle cx="140" cy="494" r="11" stroke="var(--line-run)"/><circle cx="252" cy="494" r="11" stroke="var(--line-brand)"/></g>
+          <text class="sd" x="140" y="530" text-anchor="middle">6개월 뒤 수료</text>
+        </svg>
+        <p class="who map-note">두 달에 1~2번 서울에서 직접 만나요(필수). 나머지는 팀별 온라인으로 달려요.</p>
       </div>
     </section>
 
-    <section class="chapter dark" id="history" aria-labelledby="history-title">
-      <div class="shell"><p class="chapter-label reveal">걸어온 길</p><h2 class="reveal" id="history-title">함께 가능성을 열어 본 시간에서,<br>각자의 다음 선택으로.</h2><p class="lead reveal">1·2기의 후기는 서로 다른 팀 활동 안에서 나왔습니다. 3기는 그 경험을 같은 형태로 반복하지 않고, 지금의 20대가 자기 삶에 직접 선택을 남기는 방식으로 이어갑니다.</p>
-        <div class="facts facts-stats reveal" aria-label="지난 두 기수 규모">
-          <div class="fact"><strong><span data-count-to="70">70</span>명</strong><span>1·2기를 거쳐 간 펠로우</span></div><div class="fact"><strong><span data-count-to="3">3</span>개월</strong><span>기수별 활동 기간</span></div>
+    <section class="section" id="lines" aria-labelledby="lines-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="lines-title">세 노선 가운데<br><span class="keep">하나를 골라 타요</span></h2>
+          <p>지원서에서 1지망 노선을 고르고, 원하면 2지망도 적어요. 노선마다 지원서에 답할 질문이 하나씩 있어요.</p>
         </div>
-        <p class="stat-note reveal">1기 50명, 2기 20명이 함께했습니다.</p>
-        <div class="lesson-rows">
-          <article class="lesson-row reveal"><span class="from">1기 · 발견과 시작</span><h3>여러 삶의 가능성을 함께 열었습니다.</h3><p>커리어·글로벌·라이프의 여러 팀에서 학과 브랜딩, 코딩, 투자 학습, 언어 교류, 영화·음악, 밴드, 영상 제작, 러닝과 스포츠를 직접 시도했습니다.</p></article>
-          <article class="lesson-row reveal"><span class="from">2기 · 집중과 확장</span><h3>작은 팀과 정기적인 만남으로 경험을 이어갔습니다.</h3><p>브랜딩과 코딩, 영어 회화, 운동, 취미 공유처럼 각 팀이 고른 주제를 온·오프라인 모임과 활동으로 이어갔습니다. 교육업을 희망하는 펠로우들은 한 팀을 이뤄 교육 관련 AI를 직접 만들었습니다.</p></article>
-          <article class="lesson-row reveal"><span class="from">3기 · 다음 장</span><h3>이제 각자의 가능성을 현실에서 검증합니다.</h3><p>공통 팀 결과물보다 각자의 삶에서 넓히고 싶은 가능성으로 시작합니다. AI로 선택지를 탐색하고, 작은 실행과 현실의 반응을 통해 내 방향을 검증합니다.</p></article>
+        <div class="lines">
+          <article class="line-row run">
+            <div><span class="line-pill run">운동</span></div>
+            <div>
+              <h3>혼자서는 이어지지 않던 운동을 같이 이어 가요</h3>
+              <p class="ask"><b>지원서 질문</b> 계획을 못 지키는 주에는 어떤 짧은 루틴으로 이어 가겠나요?</p>
+            </div>
+            <p class="past"><strong>지난 기수에서</strong>1·2기 펠로우들은 러닝 코스를 같이 뛰고, 겨울에는 산 정상까지 함께 올랐어요.</p>
+          </article>
+          <article class="line-row ai">
+            <div><span class="line-pill ai">AI</span></div>
+            <div>
+              <h3>AI를 처음 써 봐도 괜찮아요, 실제 문제 하나를 풀어 봐요</h3>
+              <p class="ask"><b>지원서 질문</b> 어떤 실제 문제를 풀고, 결과가 나아졌는지 무엇과 비교하겠나요?</p>
+            </div>
+            <p class="past"><strong>지난 기수에서</strong>AI를 잘 몰랐던 3기 펠로우가 직접 게임을 만들기도 했어요.</p>
+          </article>
+          <article class="line-row brand">
+            <div><span class="line-pill brand">브랜딩</span></div>
+            <div>
+              <h3>내 콘텐츠를 만들어 올리고, 돌아온 반응으로 다음 편을 바꿔요</h3>
+              <p class="ask"><b>지원서 질문</b> 누구에게 어떤 첫 콘텐츠를 보여 주고, 어떤 반응을 보면 다음 편을 바꾸겠나요?</p>
+            </div>
+            <p class="past"><strong>지난 기수에서</strong>1기 펠로우들은 학과 브랜딩과 영상 제작을 직접 해 봤어요.</p>
+          </article>
         </div>
-        <p class="history-transition reveal"><strong>여러 가능성을 열고 동료와 함께 움직여 본 경험을,</strong><br>현재 20대의 자기 선택으로 이어 가는 다음 장입니다.</p>
       </div>
     </section>
 
-    <section class="chapter dark reviews-continuation" id="reviews" aria-labelledby="reviews-title">
-      <div class="shell"><p class="chapter-label reveal">이전 기수의 동료 경험</p><h2 class="reveal" id="reviews-title">1·2기에서 확인한,<br>동료와 함께 움직이는 힘입니다.</h2></div>
+    <section class="section platform" id="route" aria-labelledby="route-title">
+      <div class="shell route-layout">
+        <div class="section-head">
+          <h2 id="route-title">언제 타고,<br><span class="keep">어떻게 달리나요?</span></h2>
+          <p>지원서를 내면 서류 검토와 화상 면접을 거쳐 12월 21일에 결과를 알려 드려요.</p>
+          <dl class="facts-plate">
+            <div><dt>대상</dt><dd>2008년생 및 이전 출생. 고연승T 수업을 듣지 않았어도 돼요.</dd></div>
+            <div><dt>기간</dt><dd>12월 28일(월) 첫 대면 모임부터 6개월</dd></div>
+            <div><dt>모임</dt><dd>두 달에 1~2번 서울에서 직접 만나요(필수). 팀에 따라 더 자주 모일 수 있고, 나머지는 팀별 온라인이에요.</dd></div>
+            <div><dt>참가비</dt><dd>고연승T 연구실이 전액 지원해요.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <ol class="stations" id="stations">
+            <li class="station"><time datetime="2026-12-11T23:59">12.11(금) 23:59</time><h3>지원 마감</h3><p>지원서에 자기소개, 지원 이유, 1지망 노선에서 해보고 싶은 일을 적어요.</p></li>
+            <li class="station"><time datetime="2026-12-14">12.14(월)</time><h3>면접 대상자 안내</h3><p>서류를 검토한 뒤 면접 대상자에게 시간을 안내해요.</p></li>
+            <li class="station"><time datetime="2026-12-16">12.16(수)~12.18(금)</time><h3>화상 면접</h3><p>지원서에서 고른 날짜 중 하루에 만나요.</p></li>
+            <li class="station"><time datetime="2026-12-21">12.21(월)</time><h3>최종 결과</h3><p>한 분씩 안내해요. 미성년자는 합격 뒤 보호자 동의를 받아요.</p></li>
+            <li class="station transfer"><time datetime="2026-12-28">12.28(월)</time><h3>첫 대면 모임 · 세 노선 출발</h3><p>서울에서 다 같이 만나 각자의 노선으로 갈라져요.</p><div class="pills"><span class="line-pill run">운동</span><span class="line-pill ai">AI</span><span class="line-pill brand">브랜딩</span></div></li>
+            <li class="station"><span class="when">6개월</span><h3>노선별로 달리기</h3><p>직접 목표를 세우고, 실제로 시도하고, 돌아온 반응을 동료와 살펴 다음 시도를 바꿔 가요.</p></li>
+            <li class="station"><span class="when">6개월 뒤</span><h3>수료식</h3><p>처음처럼 대면으로 모여 마무리해요.</p></li>
+          </ol>
+          <p class="route-note">위 일정은 운영 상황에 따라 바뀔 수 있어요. 바뀌면 지원서에 적은 연락처로 한 분씩 안내해요.</p>
+        </div>
+      </div>
+    </section>
 
-      <div class="review-marquee reveal" aria-label="먼저 합류한 펠로우 소감">
+    <section class="section night" id="history" aria-labelledby="history-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="history-title">1기부터 <span class="keep">이어 온 노선이에요</span></h2>
+          <p>위닝 펠로우십은 수능이 끝난 뒤의 시간을 혼자 흘려보내지 않고, 동료와 함께 해보고 싶던 일을 시작하자는 데서 출발했어요.</p>
+        </div>
+        <div class="history">
+          <article><h3>1기</h3><p>커리어·글로벌·라이프 팀으로 나눠 학과 브랜딩, 코딩, 언어 교류, 밴드, 영상 제작, 러닝을 직접 해 봤어요.</p></article>
+          <article><h3>2기</h3><p>작은 팀을 꾸려 정기적으로 만나며 브랜딩, 코딩, 영어 회화, 운동을 이어 갔어요.</p></article>
+          <article><h3>3기</h3><p>각자 해보고 싶은 일을 AI와 함께 현실에서 시도했어요. AI를 잘 몰랐던 펠로우가 게임을 만들기도 했어요.</p></article>
+          <article class="now"><h3>4기</h3><p>운동·AI·브랜딩 세 노선으로 12월 28일에 출발해요. 다음 역은 여기예요.</p></article>
+        </div>
+
+        <div class="section-head reviews-head">
+          <h2 id="reviews-title">먼저 달려 본 펠로우들의 말</h2>
+          <button class="review-pause" type="button" aria-pressed="false">후기 멈추기</button>
+        </div>
+      </div>
+      <div class="review-marquee" aria-labelledby="reviews-title">
         <div class="review-track" tabindex="0">
-          <article class="review-card"><span class="review-mark">“</span><blockquote>체력뿐 아니라 마음까지 단단해진 시간이었습니다. 다양한 러닝 코스를 뛰어보고 마지막에는 등산까지 해내면서, 서로 의지하며 끝까지 완주했던 과정 자체가 오래 기억에 남을 것 같아요.</blockquote><footer>김○○ · Flow Crew</footer></article>
-          <article class="review-card"><span class="review-mark">“</span><blockquote>혼자 할 때는 흥미 없고 오래 하기 힘들었던 러닝을, 펠로우들과 다 같이 뛰니 힘들어도 어떻게든 뛰게 되고 시간도 빨리 가서 매우 즐거웠습니다.</blockquote><footer>오○○ · Flow Crew</footer></article>
-          <article class="review-card"><span class="review-mark">“</span><blockquote>혼자였다면 겨울에 산 정상까지 오르는 걸 엄두도 내지 못했을 텐데, 여럿이서 으쌰으쌰 하는 분위기 덕분에 등산을 재밌게 할 수 있었어요! 운동 생활에 새로운 패러다임을 제시해준 활동이었습니다.</blockquote><footer>강○○ · Flow Crew</footer></article>
-          <article class="review-card"><span class="review-mark">“</span><blockquote>정말 좋은 언니, 오빠를 만났고 팀 분위기가 펠로우십에서도 정말 최상위권이라고 생각합니다. 계획을 하나하나 실현해보는 경험이 좋았고, 연락도 빨리 보고 의견 반영도 잘 되어서 수다디 최고였습니다!</blockquote><footer>전○○ · 수다디</footer></article>
-          <article class="review-card"><span class="review-mark">“</span><blockquote>평소에 일본어 공부를 해야겠다고 다짐만 하던 제가 어느새 한 달 연속으로 듀오링고를 해내고 있는 모습은 정말 놀라웠습니다. 팀원들이 매주 공유를 해줬기에 그 믿음을 져버릴 수 없어서 끝까지 달릴 수 있었습니다.</blockquote><footer>최○○ · 말랑말랑</footer></article>
-          <article class="review-card"><span class="review-mark">“</span><blockquote>마케팅에 대한 막연한 꿈만 가지고 있었는데, 무에서 유(팔로워 100명)를 만들어내며 성취감과 자신감을 얻었습니다. 루멘은 정말 가족 같은 분위기였고, 서로 매일 응원하며 힘을 얻었던 유일한 크루였습니다. 어떻게 표현해야 사람들의 관심을 끌 수 있는지 고민하는 시간이 되었어요.</blockquote><footer>최○○ · 루멘</footer></article>
-          <article class="review-card"><span class="review-mark">“</span><blockquote>펠로우십하길 잘했다고 생각이 들 정도로 정말 재미있게 활동했습니다. 팀원들과의 결속력이 단단했기 때문에 지금까지 달려올 수 있었다고 생각합니다. 좋은 사람들과 재미있고 다양한 콘텐츠를 만들 수 있음에 감사하고 뿌듯합니다.</blockquote><footer>김○○ · 노이즈</footer></article>
-          <article class="review-card"><span class="review-mark">“</span><blockquote>팀원들의 조언과 레퍼런스 공유를 통해 각자의 제작 능력을 강화하고, 함께 성장을 이루어낸 모습이 눈에 보이면서 너무나도 기특했습니다. 브랜딩이라는 낯선 주제에서 좋은 동료들과 PA로 활동한 것은 어디서도 쉽게 얻지 못할 소중한 기회였습니다.</blockquote><footer>김○○ · 루멘</footer></article>
-          <article class="review-card" aria-hidden="true"><span class="review-mark">“</span><blockquote>체력뿐 아니라 마음까지 단단해진 시간이었습니다. 다양한 러닝 코스를 뛰어보고 마지막에는 등산까지 해내면서, 서로 의지하며 끝까지 완주했던 과정 자체가 오래 기억에 남을 것 같아요.</blockquote><footer>김○○ · Flow Crew</footer></article>
-          <article class="review-card" aria-hidden="true"><span class="review-mark">“</span><blockquote>혼자 할 때는 흥미 없고 오래 하기 힘들었던 러닝을, 펠로우들과 다 같이 뛰니 힘들어도 어떻게든 뛰게 되고 시간도 빨리 가서 매우 즐거웠습니다.</blockquote><footer>오○○ · Flow Crew</footer></article>
-          <article class="review-card" aria-hidden="true"><span class="review-mark">“</span><blockquote>혼자였다면 겨울에 산 정상까지 오르는 걸 엄두도 내지 못했을 텐데, 여럿이서 으쌰으쌰 하는 분위기 덕분에 등산을 재밌게 할 수 있었어요! 운동 생활에 새로운 패러다임을 제시해준 활동이었습니다.</blockquote><footer>강○○ · Flow Crew</footer></article>
-          <article class="review-card" aria-hidden="true"><span class="review-mark">“</span><blockquote>정말 좋은 언니, 오빠를 만났고 팀 분위기가 펠로우십에서도 정말 최상위권이라고 생각합니다. 계획을 하나하나 실현해보는 경험이 좋았고, 연락도 빨리 보고 의견 반영도 잘 되어서 수다디 최고였습니다!</blockquote><footer>전○○ · 수다디</footer></article>
-          <article class="review-card" aria-hidden="true"><span class="review-mark">“</span><blockquote>평소에 일본어 공부를 해야겠다고 다짐만 하던 제가 어느새 한 달 연속으로 듀오링고를 해내고 있는 모습은 정말 놀라웠습니다. 팀원들이 매주 공유를 해줬기에 그 믿음을 져버릴 수 없어서 끝까지 달릴 수 있었습니다.</blockquote><footer>최○○ · 말랑말랑</footer></article>
-          <article class="review-card" aria-hidden="true"><span class="review-mark">“</span><blockquote>마케팅에 대한 막연한 꿈만 가지고 있었는데, 무에서 유(팔로워 100명)를 만들어내며 성취감과 자신감을 얻었습니다. 루멘은 정말 가족 같은 분위기였고, 서로 매일 응원하며 힘을 얻었던 유일한 크루였습니다. 어떻게 표현해야 사람들의 관심을 끌 수 있는지 고민하는 시간이 되었어요.</blockquote><footer>최○○ · 루멘</footer></article>
-          <article class="review-card" aria-hidden="true"><span class="review-mark">“</span><blockquote>펠로우십하길 잘했다고 생각이 들 정도로 정말 재미있게 활동했습니다. 팀원들과의 결속력이 단단했기 때문에 지금까지 달려올 수 있었다고 생각합니다. 좋은 사람들과 재미있고 다양한 콘텐츠를 만들 수 있음에 감사하고 뿌듯합니다.</blockquote><footer>김○○ · 노이즈</footer></article>
-          <article class="review-card" aria-hidden="true"><span class="review-mark">“</span><blockquote>팀원들의 조언과 레퍼런스 공유를 통해 각자의 제작 능력을 강화하고, 함께 성장을 이루어낸 모습이 눈에 보이면서 너무나도 기특했습니다. 브랜딩이라는 낯선 주제에서 좋은 동료들과 PA로 활동한 것은 어디서도 쉽게 얻지 못할 소중한 기회였습니다.</blockquote><footer>김○○ · 루멘</footer></article>
+          <article class="review-card"><blockquote>체력뿐 아니라 마음까지 단단해진 시간이었습니다. 다양한 러닝 코스를 뛰어보고 마지막에는 등산까지 해내면서, 서로 의지하며 끝까지 완주했던 과정 자체가 오래 기억에 남을 것 같아요.</blockquote><footer>김○○ · Flow Crew</footer></article>
+          <article class="review-card"><blockquote>혼자 할 때는 흥미 없고 오래 하기 힘들었던 러닝을, 펠로우들과 다 같이 뛰니 힘들어도 어떻게든 뛰게 되고 시간도 빨리 가서 매우 즐거웠습니다.</blockquote><footer>오○○ · Flow Crew</footer></article>
+          <article class="review-card"><blockquote>혼자였다면 겨울에 산 정상까지 오르는 걸 엄두도 내지 못했을 텐데, 여럿이서 으쌰으쌰 하는 분위기 덕분에 등산을 재밌게 할 수 있었어요! 운동 생활에 새로운 패러다임을 제시해준 활동이었습니다.</blockquote><footer>강○○ · Flow Crew</footer></article>
+          <article class="review-card"><blockquote>정말 좋은 언니, 오빠를 만났고 팀 분위기가 펠로우십에서도 정말 최상위권이라고 생각합니다. 계획을 하나하나 실현해보는 경험이 좋았고, 연락도 빨리 보고 의견 반영도 잘 되어서 수다디 최고였습니다!</blockquote><footer>전○○ · 수다디</footer></article>
+          <article class="review-card"><blockquote>평소에 일본어 공부를 해야겠다고 다짐만 하던 제가 어느새 한 달 연속으로 듀오링고를 해내고 있는 모습은 정말 놀라웠습니다. 팀원들이 매주 공유를 해줬기에 그 믿음을 져버릴 수 없어서 끝까지 달릴 수 있었습니다.</blockquote><footer>최○○ · 말랑말랑</footer></article>
+          <article class="review-card"><blockquote>마케팅에 대한 막연한 꿈만 가지고 있었는데, 무에서 유(팔로워 100명)를 만들어내며 성취감과 자신감을 얻었습니다. 루멘은 정말 가족 같은 분위기였고, 서로 매일 응원하며 힘을 얻었던 유일한 크루였습니다. 어떻게 표현해야 사람들의 관심을 끌 수 있는지 고민하는 시간이 되었어요.</blockquote><footer>최○○ · 루멘</footer></article>
+          <article class="review-card"><blockquote>펠로우십하길 잘했다고 생각이 들 정도로 정말 재미있게 활동했습니다. 팀원들과의 결속력이 단단했기 때문에 지금까지 달려올 수 있었다고 생각합니다. 좋은 사람들과 재미있고 다양한 콘텐츠를 만들 수 있음에 감사하고 뿌듯합니다.</blockquote><footer>김○○ · 노이즈</footer></article>
+          <article class="review-card"><blockquote>팀원들의 조언과 레퍼런스 공유를 통해 각자의 제작 능력을 강화하고, 함께 성장을 이루어낸 모습이 눈에 보이면서 너무나도 기특했습니다. 브랜딩이라는 낯선 주제에서 좋은 동료들과 PA로 활동한 것은 어디서도 쉽게 얻지 못할 소중한 기회였습니다.</blockquote><footer>김○○ · 루멘</footer></article>
+          <article class="review-card" aria-hidden="true"><blockquote>체력뿐 아니라 마음까지 단단해진 시간이었습니다. 다양한 러닝 코스를 뛰어보고 마지막에는 등산까지 해내면서, 서로 의지하며 끝까지 완주했던 과정 자체가 오래 기억에 남을 것 같아요.</blockquote><footer>김○○ · Flow Crew</footer></article>
+          <article class="review-card" aria-hidden="true"><blockquote>혼자 할 때는 흥미 없고 오래 하기 힘들었던 러닝을, 펠로우들과 다 같이 뛰니 힘들어도 어떻게든 뛰게 되고 시간도 빨리 가서 매우 즐거웠습니다.</blockquote><footer>오○○ · Flow Crew</footer></article>
+          <article class="review-card" aria-hidden="true"><blockquote>혼자였다면 겨울에 산 정상까지 오르는 걸 엄두도 내지 못했을 텐데, 여럿이서 으쌰으쌰 하는 분위기 덕분에 등산을 재밌게 할 수 있었어요! 운동 생활에 새로운 패러다임을 제시해준 활동이었습니다.</blockquote><footer>강○○ · Flow Crew</footer></article>
+          <article class="review-card" aria-hidden="true"><blockquote>정말 좋은 언니, 오빠를 만났고 팀 분위기가 펠로우십에서도 정말 최상위권이라고 생각합니다. 계획을 하나하나 실현해보는 경험이 좋았고, 연락도 빨리 보고 의견 반영도 잘 되어서 수다디 최고였습니다!</blockquote><footer>전○○ · 수다디</footer></article>
+          <article class="review-card" aria-hidden="true"><blockquote>평소에 일본어 공부를 해야겠다고 다짐만 하던 제가 어느새 한 달 연속으로 듀오링고를 해내고 있는 모습은 정말 놀라웠습니다. 팀원들이 매주 공유를 해줬기에 그 믿음을 져버릴 수 없어서 끝까지 달릴 수 있었습니다.</blockquote><footer>최○○ · 말랑말랑</footer></article>
+          <article class="review-card" aria-hidden="true"><blockquote>마케팅에 대한 막연한 꿈만 가지고 있었는데, 무에서 유(팔로워 100명)를 만들어내며 성취감과 자신감을 얻었습니다. 루멘은 정말 가족 같은 분위기였고, 서로 매일 응원하며 힘을 얻었던 유일한 크루였습니다. 어떻게 표현해야 사람들의 관심을 끌 수 있는지 고민하는 시간이 되었어요.</blockquote><footer>최○○ · 루멘</footer></article>
+          <article class="review-card" aria-hidden="true"><blockquote>펠로우십하길 잘했다고 생각이 들 정도로 정말 재미있게 활동했습니다. 팀원들과의 결속력이 단단했기 때문에 지금까지 달려올 수 있었다고 생각합니다. 좋은 사람들과 재미있고 다양한 콘텐츠를 만들 수 있음에 감사하고 뿌듯합니다.</blockquote><footer>김○○ · 노이즈</footer></article>
+          <article class="review-card" aria-hidden="true"><blockquote>팀원들의 조언과 레퍼런스 공유를 통해 각자의 제작 능력을 강화하고, 함께 성장을 이루어낸 모습이 눈에 보이면서 너무나도 기특했습니다. 브랜딩이라는 낯선 주제에서 좋은 동료들과 PA로 활동한 것은 어디서도 쉽게 얻지 못할 소중한 기회였습니다.</blockquote><footer>김○○ · 루멘</footer></article>
         </div>
       </div>
-      <p class="review-note">마우스를 올리거나 키보드로 초점을 두면 후기가 멈춥니다.</p>
-      <div class="shell"><p class="history-transition reveal"><strong>도구는 달라져도, 함께 해내는 방식은 같습니다.</strong><br><span class="history-transition-line">3기는 AI로 선택지를 더 넓힙니다.</span><span class="history-transition-line">직접 시도하고, 결과를 나누고, 서로의 다음 선택을 점검하는 위닝 펠로우십의 방식은 그대로입니다.</span></p></div>
+      <div class="shell"><p class="review-note">마우스를 올리거나 ‘후기 멈추기’를 누르면 멈춰요.</p></div>
     </section>
 
-    <section class="chapter light" id="faq" aria-labelledby="faq-title">
-      <div class="shell"><p class="chapter-label reveal">자주 묻는 질문</p><h2 class="reveal" id="faq-title">지원 전에,<br>이것만은 확인해주세요.</h2><div class="faq-list reveal">
-        <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1"><span>AI를 잘 다루지 못해도 지원할 수 있나요?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer" id="faq-a1" role="region" aria-hidden="true"><div><p>네. AI 숙련도나 유료 사용 여부보다, 해보고 싶은 일을 실제로 해 보고 반응을 읽어 보려는 태도를 봅니다.</p></div></div></div>
-        <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2"><span>지원하면 바로 본과정에 합류하나요?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer" id="faq-a2" role="region" aria-hidden="true"><div><p>아닙니다. 2주 사전과정에서 먼저 직접 해 보고, 서로 3개월을 함께할지 확인합니다. 자동 합류가 아닙니다.</p></div></div></div>
-        <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a3"><span>본과정에서 어떤 지원을 받나요?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer" id="faq-a3" role="region" aria-hidden="true"><div><p><strong>해보고 싶은 일을 실제로 해볼 수 있게 돕습니다.</strong> 처음부터 혼자 알아서 하라는 과정이 아닙니다. 본과정 합류 후에는 ① Claude Code를 처음 쓰는 사람을 위한 시작 영상·실습 자료, ② Claude Code·Codex 같은 고성능 CLI AI 작업 도구 구독료 지원, ③ 각자의 도전과 막힌 지점을 가져와 다음 작업을 정리하는 AI 작업 세션을 제공합니다.</p><p>그래서 AI를 처음 쓰는 사람도 설치와 첫 작업부터 시작할 수 있고, 이미 쓰고 있는 사람은 자기 프로젝트·콘텐츠·개발·자동화 작업을 더 깊게 밀어 볼 수 있습니다. 도구 지원은 조사·기획·제작·개발·자동화·수정에 실제로 써 보도록 돕는 범위입니다.</p></div></div></div>
-        <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a4"><span>3개월 동안 무엇이 남나요?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer" id="faq-a4" role="region" aria-hidden="true"><div><p>무엇을 해 봤고 어떤 반응이 있었는지, 그래서 무엇을 더 해보거나 바꾸거나 멈출지 적은 개인 변화 기록을 남깁니다.</p></div></div></div>
-        <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a5"><span>공식 모임은 어떻게 진행하나요?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer" id="faq-a5" role="region" aria-hidden="true"><div><p>본과정은 격주 90분 공식 모임으로 진행합니다. 상세 일정과 방식은 본과정 합류 전 안내합니다.</p></div></div></div>
-      </div><p class="support-contact reveal">지원 관련 추가 문의는 <a href="mailto:irs8@finito.me">irs8@finito.me</a> 또는 Instagram <a href="https://www.instagram.com/winning_fellowship/" target="_blank" rel="noopener noreferrer">@winning_fellowship</a> DM으로 보내주세요.</p></div>
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="shell faq-layout">
+        <div class="section-head">
+          <h2 id="faq-title">타기 전에<br><span class="keep">많이 묻는 것들</span></h2>
+          <p class="contact">더 궁금한 점은 <a href="mailto:irs8@finito.me">irs8@finito.me</a> 또는 인스타그램 DM <a href="https://www.instagram.com/winning_fellowship/" target="_blank" rel="noopener">@winning_fellowship</a>으로 보내 주세요.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1"><span>고연승T 수업을 안 들었어도 지원할 수 있나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a1" role="region" aria-hidden="true"><div><p>네. 2008년생 및 이전 출생이면 누구나 지원할 수 있어요. 수업을 들었는지는 선발에 반영하지 않아요.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2"><span>AI를 한 번도 안 써 봤는데 AI 노선을 골라도 되나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a2" role="region" aria-hidden="true"><div><p>네. 3기에도 AI를 잘 몰랐던 펠로우가 많았어요. 얼마나 잘 쓰는지보다, 풀고 싶은 실제 문제가 있는지를 봐요.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a3"><span>모임은 어디서, 얼마나 자주 하나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a3" role="region" aria-hidden="true"><div><p>첫 모임(12월 28일)과 수료식은 대면이에요. 그 사이에는 두 달에 1~2번 서울에서 직접 만나고(필수), 팀에 따라 더 자주 모일 수 있어요. 나머지는 팀별 온라인으로 진행해요.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a4"><span>비용이 드나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a4" role="region" aria-hidden="true"><div><p>참가비는 고연승T 연구실이 전액 지원해요.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a5"><span>미성년자도 지원할 수 있나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a5" role="region" aria-hidden="true"><div><p>2008년생이면 지원할 수 있어요. 합격하면 보호자 동의를 받아요.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a6"><span>피니토 크루 채용과 관련이 있나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a6" role="region" aria-hidden="true"><div><p>없어요. 펠로우십은 피니토 크루 채용과 별개이고, 채용 전형이나 우대 조건으로 쓰지 않아요.</p></div></div></div>
+        </div>
+      </div>
     </section>
 
-    <section class="chapter final" id="apply" aria-labelledby="apply-title">
-      <div class="shell reveal"><p class="chapter-label">3기 지원</p><h2 id="apply-title">지금의 막막함을,<br><span class="keep">해보고 싶은 일의 첫 시도로 바꿔 보고 싶다면.</span></h2><p>지원서에는 해보고 싶은 일, 2주 안에 할 첫 행동, 보고 싶은 현실 반응, 그리고 반응 뒤 다음 선택을 바꾸는 기준을 적습니다.</p><a class="button" href="apply/">3기 지원하기 <span aria-hidden="true">↗</span></a><small>20살 이상 · 대학 여부 무관 / 2주 사전과정 후 본과정 합류 결정</small></div>
+    <section class="final" id="apply" aria-labelledby="apply-title">
+      <svg class="final-lines" viewBox="0 0 540 300" aria-hidden="true">
+        <path d="M0 150 H200 C250 150 260 60 320 60 H540" stroke="var(--line-ai)" stroke-width="12" fill="none"/>
+        <path d="M0 150 H540" stroke="var(--line-run)" stroke-width="12" fill="none"/>
+        <path d="M200 150 C250 150 260 240 320 240 H540" stroke="var(--line-brand)" stroke-width="12" fill="none"/>
+        <rect x="170" y="120" width="60" height="60" rx="30" fill="var(--ink)" stroke="#fff" stroke-width="6"/>
+      </svg>
+      <div class="shell">
+        <h2 id="apply-title">12월 28일, <span class="keep">첫 역에서 만나요</span></h2>
+        <p>지원서는 12월 11일(금) 23:59까지 받아요. 2008년생 및 이전 출생이면 누구나 지원할 수 있어요.</p>
+        <a class="ticket" href="https://forms.gle/R5JN2NwmLp9Yz1Kc9" target="_blank" rel="noopener">
+          <b>4기 지원하기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></b>
+          <span>12.11(금) 23:59 마감</span>
+        </a>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-row"><span>© 2026 피니토 주식회사</span><nav class="footer-links" aria-label="안내 문서"><a href="privacy.html">개인정보 안내</a><a href="terms.html">이용 안내</a></nav></div></footer>
+  <footer class="site-foot">
+    <div class="shell">
+      <span>위닝 펠로우십 · 고연승T 연구실(피니토)</span>
+      <span>Ride Your Own Waves</span>
+    </div>
+  </footer>
 
   <script>
     (() => {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const ATTRIBUTION_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
-      const sourceParams = new URLSearchParams(window.location.search);
-      const hostedPreview = /^\/fellowship-landing\/previews\/pr-\d+\//.test(window.location.pathname);
-      document.querySelectorAll('a[href="apply/"]').forEach((link) => {
-        const values = ATTRIBUTION_KEYS
-          .map((key) => [key, sourceParams.get(key)])
-          .filter(([, value]) => value && /^[A-Za-z0-9._~-]{1,100}$/.test(value));
-        const target = new URL(link.getAttribute('href'), window.location.href);
-        values.forEach(([key, value]) => target.searchParams.set(key, value));
-        // GitHub Pages의 PR Preview는 실제 지원 endpoint에 쓰지 않는다.
-        if (hostedPreview) target.searchParams.set('preview', '1');
-        link.href = target.toString();
-      });
-      document.body.dataset.motion = reducedMotion ? 'reduced' : 'normal';
-      // 모집 일정은 실제 재오픈 시 단일 정본에서 주입한다. 이 Preview에는 마감 카운트다운을 두지 않는다.
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.body.dataset.motion = reduced ? 'reduced' : 'normal';
 
+      // 휴대폰 메뉴
+      const toggle = document.querySelector('.menu-toggle');
+      const links = document.getElementById('nav-links');
+      const setMenu = (open) => {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        links.dataset.open = String(open);
+      };
+      toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+      links.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+      window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
-      // 지난 기수 규모는 화면에 들어올 때 0부터 올라간다. 값은 마크업에 이미 적혀 있다.
-      const counters = document.querySelectorAll('[data-count-to]');
-      if (counters.length && !reducedMotion && 'IntersectionObserver' in window) {
-        const countObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          countObserver.unobserve(entry.target);
-          const target = Number(entry.target.dataset.countTo);
-          if (!Number.isFinite(target)) return;
-          const startedAt = performance.now();
-          const step = now => {
-            const progress = Math.min(1, (now - startedAt) / 900);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            entry.target.textContent = String(Math.round(target * eased));
-            if (progress < 1) requestAnimationFrame(step);
-            else entry.target.textContent = String(target);
-          };
-          entry.target.textContent = '0';
-          requestAnimationFrame(step);
-        }), { threshold: .6 });
-        counters.forEach(counter => countObserver.observe(counter));
-      }
-
-      // 히어로 제목을 단어 단위로 띄운다. 마크업의 텍스트는 그대로 두고 여기서만 감싼다.
-      const heroTitle = document.querySelector('#hero-title');
-      if (heroTitle && !reducedMotion) {
-        let wordIndex = 0;
-        const wrapWords = node => {
-          [...node.childNodes].forEach(child => {
-            if (child.nodeType === Node.ELEMENT_NODE) { wrapWords(child); return; }
-            if (child.nodeType !== Node.TEXT_NODE || !child.textContent.trim()) return;
-            const fragment = document.createDocumentFragment();
-            child.textContent.split(/(\s+)/).forEach(chunk => {
-              if (!chunk.trim()) { fragment.append(chunk); return; }
-              const word = document.createElement('span');
-              word.className = 'word';
-              word.style.setProperty('--word-index', String(wordIndex++));
-              word.textContent = chunk;
-              fragment.append(word);
-            });
-            child.replaceWith(fragment);
-          });
-        };
-        wrapWords(heroTitle);
-      }
-
-      const menuButton = document.querySelector('.menu-button');
-      const mobileMenu = document.querySelector('.mobile-menu');
-      const closeMenu = () => { menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', '메뉴 열기'); mobileMenu.dataset.open = 'false'; document.body.classList.remove('menu-open'); };
-      menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') !== 'true'; menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); mobileMenu.dataset.open = String(open); document.body.classList.toggle('menu-open', open); });
-      mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-
-      const sectionIds = ['about','fit','core','beta','schedule','history','faq','apply'];
-      const sectionMap = { about: 'about', fit: 'fit', core: 'core', beta: 'beta', schedule: 'schedule', origin: 'schedule', history: 'history', reviews: 'history', faq: 'faq', apply: 'apply' };
-      const sections = Object.keys(sectionMap).map(id => document.getElementById(id));
-      const navLinks = document.querySelectorAll('[data-nav]');
-      const sideLinks = document.querySelectorAll('.side-link');
-      const sideGuide = document.querySelector('.side-guide');
-      const indicator = document.querySelector('.nav-indicator');
-      const moveIndicator = active => { if (!active || !indicator) return; const nav = active.parentElement.getBoundingClientRect(); const rect = active.getBoundingClientRect(); indicator.style.width = `${rect.width}px`; indicator.style.transform = `translate3d(${rect.left - nav.left}px,0,0)`; indicator.style.opacity = '1'; };
-      const setActive = sectionId => {
-        const id = sectionMap[sectionId] || sectionId;
-        const activeIndex = sectionIds.indexOf(id);
-        navLinks.forEach(link => link.classList.toggle('is-active', link.dataset.nav === id));
-        sideLinks.forEach(link => {
-          const active = link.dataset.target === id;
-          link.classList.toggle('is-active', active);
-          if (active) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
+      // 자주 묻는 질문: 한 번에 하나만 열기
+      const questions = [...document.querySelectorAll('.faq-question')];
+      questions.forEach((btn) => btn.addEventListener('click', () => {
+        const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+        questions.forEach((other) => {
+          const open = other === btn && willOpen;
+          other.setAttribute('aria-expanded', String(open));
+          document.getElementById(other.getAttribute('aria-controls')).setAttribute('aria-hidden', String(!open));
         });
-        if (activeIndex >= 0) sideGuide.style.setProperty('--side-progress', String(activeIndex / (sectionIds.length - 1)));
-        const activeSection = document.getElementById(sectionId);
-        sideGuide.dataset.tone = activeSection?.classList.contains('final') ? 'gold' : activeSection?.classList.contains('light') ? 'light' : 'dark';
-        moveIndicator(document.querySelector(`[data-nav="${id}"]`));
-      };
-      const syncSideGuide = () => { const visible = window.innerWidth > 1100 && window.scrollY > window.innerHeight * .55; sideGuide.classList.toggle('is-visible', visible); sideGuide.toggleAttribute('inert', !visible); sideGuide.setAttribute('aria-hidden', String(!visible)); };
-      syncSideGuide();
-      const syncActiveFromScroll = () => {
-        const marker = window.innerHeight * .34;
-        let current = sections[0];
-        sections.forEach(section => { if (section.getBoundingClientRect().top <= marker) current = section; });
-        if (current) setActive(current.id);
-      };
-      let activeSyncTimer;
-      const scheduleActiveSync = () => {
-        window.clearTimeout(activeSyncTimer);
-        activeSyncTimer = window.setTimeout(syncActiveFromScroll, 120);
-      };
-      syncActiveFromScroll();
-      window.addEventListener('scroll', () => { syncSideGuide(); scheduleActiveSync(); }, { passive: true });
-      window.addEventListener('resize', () => { if (window.innerWidth > 760 && menuButton.getAttribute('aria-expanded') === 'true') closeMenu(); syncSideGuide(); moveIndicator(document.querySelector('.desktop-nav a.is-active')); });
+      }));
 
-      const timeline = document.getElementById('beta-timeline');
-      const timelineProgress = timeline.querySelector('.program-progress');
-      const timelineSteps = timeline.querySelectorAll('.program-step');
-      const updateTimeline = () => { const rect = timeline.getBoundingClientRect(); const viewportMarker = window.innerHeight * .58; const progress = Math.max(0, Math.min(1, (viewportMarker - rect.top) / rect.height)); timelineProgress.style.height = `${progress * 100}%`; timelineSteps.forEach(step => step.classList.toggle('is-active', step.getBoundingClientRect().top < viewportMarker)); };
-      if (!reducedMotion) { updateTimeline(); window.addEventListener('scroll', updateTimeline, { passive: true }); }
-      else { timelineProgress.style.height = '100%'; timelineSteps.forEach(step => step.classList.add('is-active')); }
+      // 후기 멈추기
+      const pause = document.querySelector('.review-pause');
+      const track = document.querySelector('.review-track');
+      if (reduced) pause.hidden = true;
+      pause.addEventListener('click', () => {
+        const paused = pause.getAttribute('aria-pressed') !== 'true';
+        pause.setAttribute('aria-pressed', String(paused));
+        pause.textContent = paused ? '후기 다시 움직이기' : '후기 멈추기';
+        track.classList.toggle('is-paused', paused);
+      });
 
-      const faqButtons = document.querySelectorAll('.faq-question');
-      faqButtons.forEach(button => button.addEventListener('click', () => { const willOpen = button.getAttribute('aria-expanded') !== 'true'; faqButtons.forEach(other => { const open = other === button && willOpen; other.setAttribute('aria-expanded', String(open)); document.getElementById(other.getAttribute('aria-controls')).setAttribute('aria-hidden', String(!open)); }); }));
+      if (reduced) return;
+
+      // 세 노선: 화면에 들어오면 노선 띠가 그어진다
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('is-lit'); io.unobserve(entry.target); }
+        }), { threshold: 0.5 });
+        document.querySelectorAll('.line-row').forEach((row) => io.observe(row));
+      } else {
+        document.querySelectorAll('.line-row').forEach((row) => row.classList.add('is-lit'));
+      }
+
+      // 운행 안내: 스크롤한 만큼 노선이 채워진다
+      const stations = document.getElementById('stations');
+      const stationItems = [...stations.querySelectorAll('.station')];
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const r = stations.getBoundingClientRect();
+        const reach = window.innerHeight * 0.6;
+        const p = Math.min(1, Math.max(0, (reach - r.top) / r.height));
+        stations.style.setProperty('--p', p.toFixed(3));
+        const filled = p * stations.offsetHeight;
+        stationItems.forEach((item) => item.classList.toggle('is-passed', item.offsetTop <= filled + 8));
+      };
+      stations.style.setProperty('--p', '0');
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
     })();
   </script>
 </body>

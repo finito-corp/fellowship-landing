@@ -8,19 +8,26 @@ from pathlib import Path
 
 from scripts.validate_static_release import validate_site
 
+ROOT = Path(__file__).resolve().parents[1]
+FORM_URL = "https://forms.gle/R5JN2NwmLp9Yz1Kc9"
+
 
 class LandingContractParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
-        self.application_hrefs: list[str] = []
+        self.form_hrefs: list[str] = []
+        self.legacy_apply_hrefs: list[str] = []
         self.faq_controls: list[str] = []
         self.faq_regions: dict[str, str | None] = {}
         self.form_count = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
-        if tag == "a" and values.get("href") == "apply/":
-            self.application_hrefs.append("apply/")
+        href = values.get("href") or ""
+        if tag == "a" and href == FORM_URL:
+            self.form_hrefs.append(href)
+        if tag == "a" and href.rstrip("/").endswith("apply"):
+            self.legacy_apply_hrefs.append(href)
         if tag == "form":
             self.form_count += 1
         classes = set((values.get("class") or "").split())
@@ -30,103 +37,103 @@ class LandingContractParser(HTMLParser):
             self.faq_regions[str(values["id"])] = values.get("aria-hidden")
 
 
+def read(path: str) -> str:
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
 class StaticReleaseValidationTests(unittest.TestCase):
     def test_static_references_are_valid(self) -> None:
-        root = Path(__file__).resolve().parents[1]
-        self.assertEqual(validate_site(root), [])
+        self.assertEqual(validate_site(ROOT), [])
         with tempfile.TemporaryDirectory() as tmp:
             malformed = Path(tmp)
             (malformed / "index.html").write_text('<a href="missing.html">missing</a>', encoding="utf-8")
             self.assertTrue(validate_site(malformed))
 
-    def test_landing_mirrors_and_uses_one_internal_application_route(self) -> None:
-        root = Path(__file__).resolve().parents[1]
-        index = (root / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(index, (root / "lime-light.html").read_text(encoding="utf-8"))
-        self.assertIn('data-collection-state="server-verified"', index)
-        self.assertNotIn("<form", index.lower())
-        self.assertNotIn("forms.fillout.com", index)
-        self.assertIn("hostedPreview", index)
-        self.assertIn("target.searchParams.set('preview', '1')", index)
+    def test_landing_mirrors_and_sends_every_application_cta_to_the_cohort_4_form(self) -> None:
+        index = read("index.html")
+        self.assertEqual(index, read("lime-light.html"))
         parsed = LandingContractParser()
         parsed.feed(index)
-        self.assertGreaterEqual(len(parsed.application_hrefs), 4)
+        # 상단·첫 화면·마지막 칸 세 곳 모두 같은 4기 구글 폼으로 간다(hyun 2026-12-07 결정).
+        self.assertGreaterEqual(len(parsed.form_hrefs), 3)
+        self.assertEqual(parsed.legacy_apply_hrefs, [])
         self.assertEqual(parsed.form_count, 0)
+        self.assertNotIn("forms.fillout.com", index)
 
-    def test_p2_message_chain_and_factual_contract_are_present(self) -> None:
-        root = Path(__file__).resolve().parents[1]
-        index = (root / "index.html").read_text(encoding="utf-8")
+    def test_cohort_4_facts_are_present_and_cohort_3_facts_are_gone(self) -> None:
+        index = read("index.html")
         required = (
-            "AI를 안 쓰면 뒤처질 것 같습니다.",
-            "해보고 싶은 일 하나를 현실에서 직접 해봅니다.",
-            "해보고 싶은데 아직 못 해 본 일이 있다",
-            "AI로 더 잘해 보고 싶은 일",
-            "나만의 도전",
-            "여러 번의 실제 시도",
-            "현실 반응",
-            "동료 리뷰",
-            "나에게 맞는 다음 한 걸음",
-            "20살 이상 · 대학 여부 무관",
-            "2주 사전과정 + 3개월 본과정",
-            "최소 5명 · 최대 10명",
-            "격주 90분",
-            "자동 합류가 아닙니다.",
-            "해보고 싶은 일을 실제로 해볼 수 있게 돕습니다.",
-            "Claude Code·Codex 같은 고성능 CLI AI 작업 도구 구독료 지원",
-            "Claude Code를 처음 쓰는 사람을 위한 시작 영상·실습 자료",
-            "AI 작업 세션",
-            "전액 고연승T",
-            "연구실 지원",
-            "시작 영상·실습 · CLI 구독료 · AI 작업 세션",
+            "위닝 펠로우십 4기",
+            "해보고 싶던 일,",
+            "누구랑 시작할래?",
+            "12.11(금) 23:59 마감",
+            "12.14(월)",
+            "12.16(수)~12.18(금)",
+            "12.21(월)",
+            "12월 28일(월) 첫 대면 모임부터 6개월",
+            "2008년생 및 이전 출생",
+            "고연승T 수업 수강 여부 무관",
+            "두 달에 1~2번 서울에서 직접 만나요(필수)",
+            "고연승T 연구실이 전액 지원해요.",
+            "피니토 크루 채용과 별개",
+            "합격하면 보호자 동의를 받아요.",
+            "irs8@finito.me",
+            "@winning_fellowship",
         )
         for phrase in required:
             self.assertIn(phrase, index)
+        for team in ("운동", "AI", "브랜딩"):
+            self.assertIn(f'class="line-pill', index)
+            self.assertIn(team, index)
         prohibited = (
-            "8/14", "8/15", "8/17", "8/30", "8/31", "11/22",
-            "구독 한 가지", "구독 1개",
-            "Codex Max", "무제한", "상시 멘토링",
+            "3기 지원하기", "20살 이상", "2주 사전과정", "3개월 본과정",
+            "최소 5명", "최대 10명", "격주 90분", "8/31", "11/22",
         )
         for phrase in prohibited:
             self.assertNotIn(phrase, index)
 
-    def test_p2_application_completion_and_guidance_are_aligned(self) -> None:
-        root = Path(__file__).resolve().parents[1]
-        application = (root / "apply/index.html").read_text(encoding="utf-8")
-        completion = (root / "apply/complete/index.html").read_text(encoding="utf-8")
-        terms = (root / "terms.html").read_text(encoding="utf-8")
-        privacy = (root / "privacy.html").read_text(encoding="utf-8")
-        for field in ("challenge_self_intro", "why_now", "precourse_rhythm_plan", "available_windows"):
-            self.assertIn(field, application)
-        for phrase in (
-            "지금 해보고 싶은 일", "첫 행동과 현실 반응", "2주 사전과정",
-            "본과정 합류가 결정될 경우", "previewMode",
-        ):
-            self.assertIn(phrase, application)
-        self.assertNotIn("도전 경험과 자기소개", application)
-        self.assertNotIn("미선정자에게는 별도 연락", application)
-        self.assertIn("본과정 합류를 뜻하지 않습니다.", completion)
-        self.assertIn("다음 과정 안내", completion)
-        self.assertIn("최소 5명·최대 10명", terms)
-        self.assertIn("해보고 싶은 일을 실제로 해볼 수 있게 돕습니다.", terms)
-        self.assertIn("다음 과정 안내", privacy)
-        for page in (terms, privacy):
-            self.assertNotIn("8월 15일", page)
-            self.assertNotIn("구독 1개", page)
+    def test_eight_approved_reviews_stay_verbatim(self) -> None:
+        index = read("index.html")
+        quotes = re.findall(r'<article class="review-card">\s*<blockquote>(.*?)</blockquote>', index, re.S)
+        self.assertEqual(len(quotes), 8)
+        self.assertIn("체력뿐 아니라 마음까지 단단해진 시간이었습니다.", quotes[0])
+        self.assertIn("무에서 유(팔로워 100명)를 만들어내며", index)
+        hidden = re.findall(r'<article class="review-card" aria-hidden="true">\s*<blockquote>(.*?)</blockquote>', index, re.S)
+        self.assertEqual(hidden, quotes)
+
+    def test_retired_cohort_3_application_routes_redirect_to_the_landing(self) -> None:
+        for path, target in (("apply/index.html", "../"), ("apply/complete/index.html", "../../")):
+            page = read(path)
+            self.assertIn(f'content="0; url={target}"', page)
+            self.assertIn('name="robots" content="noindex"', page)
+            self.assertNotIn("<form", page.lower())
+            self.assertNotIn("railway", page.lower())
 
     def test_faq_starts_collapsed_and_has_matching_regions(self) -> None:
-        root = Path(__file__).resolve().parents[1]
         parsed = LandingContractParser()
-        parsed.feed((root / "index.html").read_text(encoding="utf-8"))
-        self.assertEqual(len(parsed.faq_controls), 5)
+        parsed.feed(read("index.html"))
+        self.assertEqual(len(parsed.faq_controls), 6)
         self.assertEqual(set(parsed.faq_controls), set(parsed.faq_regions))
         self.assertTrue(all(value == "true" for value in parsed.faq_regions.values()))
 
-    def test_accent_has_light_section_contrast(self) -> None:
-        root = Path(__file__).resolve().parents[1]
-        source = (root / "index.html").read_text(encoding="utf-8")
-        tokens = dict(re.findall(r"--([a-z-]+):\s*(#[0-9a-fA-F]{6})", source))
-        self.assertEqual(tokens["gold-deep"], "#8f5f00")
-        self.assertEqual(tokens["paper"], "#f7f5ef")
+    def test_line_colors_keep_text_contrast(self) -> None:
+        source = read("index.html")
+        tokens = {k: v.lower() for k, v in re.findall(r"--([a-z-]+):\s*(#[0-9a-fA-F]{6})", source)}
+
+        def luminance(hex_color: str) -> float:
+            channels = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+        def contrast(a: str, b: str) -> float:
+            la, lb = sorted((luminance(a), luminance(b)), reverse=True)
+            return (la + 0.05) / (lb + 0.05)
+
+        # 흰 글씨를 얹는 노선 배지, 먹색 글씨를 얹는 브랜딩 배지
+        self.assertGreaterEqual(contrast(tokens["line-run"], "#ffffff"), 4.5)
+        self.assertGreaterEqual(contrast(tokens["line-ai"], "#ffffff"), 4.5)
+        self.assertGreaterEqual(contrast(tokens["line-brand"], tokens["ink"]), 4.5)
+        self.assertGreaterEqual(contrast(tokens["muted"], tokens["ground"]), 4.5)
 
 
 if __name__ == "__main__":
