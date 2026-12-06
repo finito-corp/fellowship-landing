@@ -83,7 +83,7 @@ class StaticReleaseValidationTests(unittest.TestCase):
         for phrase in required:
             self.assertIn(phrase, index)
         for team in ("운동", "AI", "브랜딩"):
-            self.assertIn(f'class="line-pill', index)
+            self.assertIn('class="chip', index)
             self.assertIn(team, index)
         prohibited = (
             "3기 지원하기", "20살 이상", "2주 사전과정", "3개월 본과정",
@@ -112,13 +112,14 @@ class StaticReleaseValidationTests(unittest.TestCase):
     def test_faq_starts_collapsed_and_has_matching_regions(self) -> None:
         parsed = LandingContractParser()
         parsed.feed(read("index.html"))
-        self.assertEqual(len(parsed.faq_controls), 6)
+        # 2026-12-07 hyun 결정: 질문은 AI 처음·크루 채용 두 개만 남긴다
+        self.assertEqual(len(parsed.faq_controls), 2)
         self.assertEqual(set(parsed.faq_controls), set(parsed.faq_regions))
         self.assertTrue(all(value == "true" for value in parsed.faq_regions.values()))
 
     def test_line_colors_keep_text_contrast(self) -> None:
         source = read("index.html")
-        tokens = {k: v.lower() for k, v in re.findall(r"--([a-z-]+):\s*(#[0-9a-fA-F]{6})", source)}
+        tokens = {k: v.lower() for k, v in re.findall(r"--([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})", source)}
 
         def luminance(hex_color: str) -> float:
             channels = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
@@ -129,11 +130,10 @@ class StaticReleaseValidationTests(unittest.TestCase):
             la, lb = sorted((luminance(a), luminance(b)), reverse=True)
             return (la + 0.05) / (lb + 0.05)
 
-        # 흰 글씨를 얹는 노선 배지, 먹색 글씨를 얹는 브랜딩 배지
-        self.assertGreaterEqual(contrast(tokens["line-run"], "#ffffff"), 4.5)
-        self.assertGreaterEqual(contrast(tokens["line-ai"], "#ffffff"), 4.5)
-        self.assertGreaterEqual(contrast(tokens["line-brand"], tokens["ink"]), 4.5)
-        self.assertGreaterEqual(contrast(tokens["muted"], tokens["ground"]), 4.5)
+        # 어두운 바탕 위의 팀 색 글씨·보조 글씨(바탕 두 가지 모두)
+        for name in ("run", "ai", "brand", "sun", "foam-dim", "foam"):
+            self.assertGreaterEqual(contrast(tokens[name], tokens["deep"]), 4.5, name)
+            self.assertGreaterEqual(contrast(tokens[name], tokens["deep-2"]), 4.5, name)
 
 
 if __name__ == "__main__":

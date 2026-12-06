@@ -8,241 +8,225 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="위닝 펠로우십 4기 | 해보고 싶던 일, 누구랑 시작할래?">
   <meta property="og:description" content="운동·AI·브랜딩 세 팀으로 6개월. 12월 11일(금) 23:59 마감.">
-  <meta name="theme-color" content="#F3F4F1">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%2315171A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2718%27 font-family=%27sans-serif%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3E4%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#070B10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%23070B10%27/%3E%3Cpath d=%27M7 19q4.5-7 9 0t9 0%27 fill=%27none%27 stroke=%27%23F5CF3E%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
   <link rel="preload" href="assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face { font-family: "Pretendard Variable"; src: url("assets/PretendardVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
     @font-face { font-family: "Paperlogy"; src: url("assets/Paperlogy-7Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-
     :root {
-      --ground: #F3F4F1;
-      --platform: #E8EAE5;
-      --ink: #15171A;
-      --ink-soft: #2A2D31;
-      --muted: #565B63;
-      --rule: #D3D6D0;
-      --night: #111316;
-      --night-text: #EEF0EC;
-      --night-muted: #A9AEB4;
-      --night-rule: #2C3036;
-      --line-run: #D63A22;
-      --line-ai: #2B63D9;
-      --line-brand: #E0A100;
-      --font-display: "Paperlogy", "Pretendard Variable", sans-serif;
-      --font-body: "Pretendard Variable", "Apple SD Gothic Neo", sans-serif;
-      --step-hero: clamp(2.5rem, 4.9vw, 4.75rem);
-      --step-h2: clamp(2rem, 3.8vw, 3.25rem);
-      --step-h3: clamp(1.25rem, 1.9vw, 1.5rem);
-      --step-lead: clamp(1.05rem, 1.5vw, 1.2rem);
-      --step-body: 1rem;
-      --step-small: .875rem;
-      --shell: 84rem;
-      --gutter: clamp(1.25rem, 4vw, 3rem);
-      --space-section: clamp(5rem, 10vw, 8.5rem);
-      --track: 12px;
+      --deep: #070B10;
+      --deep-2: #0E141B;
+      --foam: #F4F2EC;
+      --foam-dim: #B4BDC6;
+      --rule: rgba(244, 242, 236, .16);
+      --sun: #F5CF3E;
+      --run: #FF7A5C;
+      --ai: #7FA6FF;
+      --brand: #F5CF3E;
       --ease: cubic-bezier(.22, 1, .36, 1);
-      --nav-h: 4.25rem;
+      --gutter: clamp(1.25rem, 4vw, 3.5rem);
+      --shell: 84rem;
     }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    * { margin: 0; }
-    html { background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: 100%; line-height: 1.6; font-synthesis: none; word-break: keep-all; overflow-wrap: anywhere; scroll-padding-top: calc(var(--nav-h) + 1rem); -webkit-text-size-adjust: 100%; }
-    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    * { box-sizing: border-box; margin: 0; }
+    html { background: var(--deep); color: var(--foam); font-family: "Pretendard Variable", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 5rem; scrollbar-color: #3A424B var(--deep); }
     body { min-height: 100vh; }
-    ::selection { background: var(--line-brand); color: var(--ink); }
-    a { color: inherit; text-underline-offset: .2em; }
-    :focus-visible { outline: 3px solid var(--line-ai); outline-offset: 3px; border-radius: 4px; }
-    img, svg { display: block; max-width: 100%; }
-    .shell { width: min(100% - 2 * var(--gutter), var(--shell)); margin-inline: auto; }
+    ::selection { background: var(--sun); color: var(--deep); }
+    :focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; border-radius: 6px; }
+    a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    img, svg, canvas { display: block; }
     .keep { white-space: nowrap; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 100; background: var(--ink); color: #fff; padding: .75rem 1rem; border-radius: 6px; text-decoration: none; font-weight: 700; transition: top 180ms var(--ease); }
+    p, dd, blockquote, .faq-question span { text-wrap: pretty; }
+    h1, h2, h3 { text-wrap: balance; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 var(--gutter); }
+    .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 50; padding: .75rem 1rem; border-radius: 8px; background: var(--sun); color: var(--deep); font-weight: 700; }
     .skip-link:focus { top: 1rem; }
 
-    /* 노선 배지 */
-    .badge-no { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-display); font-size: 1.125rem; line-height: 1; flex: none; }
-    .line-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 4.25rem; height: 2.25rem; padding: 0 1rem; border-radius: 999px; color: #fff; font-weight: 700; font-size: .9375rem; letter-spacing: 0; }
-    .line-pill.run { background: var(--line-run); }
-    .line-pill.ai { background: var(--line-ai); }
-    .line-pill.brand { background: var(--line-brand); color: var(--ink); }
-
-    /* 상단 */
-    .site-nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--ground) 92%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--rule); }
-    .site-nav .shell { display: flex; align-items: center; justify-content: space-between; min-height: var(--nav-h); gap: 1rem; }
-    .brand-mark { display: inline-flex; align-items: center; gap: .75rem; font-weight: 700; text-decoration: none; min-height: 44px; white-space: nowrap; }
-    .nav-links { display: flex; align-items: center; gap: .25rem; list-style: none; padding: 0; }
-    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .875rem; color: var(--muted); text-decoration: none; font-size: .9375rem; font-weight: 600; border-radius: 6px; transition: color 180ms var(--ease), background-color 180ms var(--ease); }
-    .nav-links a:hover { color: var(--ink); background: var(--platform); }
-    .nav-apply { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border-radius: 6px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; font-size: .9375rem; transition: background-color 180ms var(--ease); }
-    .nav-apply:hover { background: var(--ink-soft); }
-    .menu-toggle { display: none; }
+    /* 상단 메뉴 */
+    .site-nav { position: sticky; top: 0; z-index: 20; background: rgba(7, 11, 16, .9); border-bottom: 1px solid transparent; transition: border-color 200ms; }
+    .site-nav.is-scrolled { border-bottom-color: var(--rule); }
+    .site-nav .shell { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; }
+    .brand-mark { display: flex; align-items: center; gap: .75rem; min-height: 44px; text-decoration: none; font-weight: 650; font-size: .9375rem; }
+    .brand-mark svg { width: 2rem; height: 2rem; flex: none; }
+    .brand-mark small { display: block; font-size: .6875rem; font-weight: 500; letter-spacing: .14em; color: var(--foam-dim); }
+    .nav-links { display: flex; gap: .25rem; list-style: none; padding: 0; }
+    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .875rem; border-radius: 999px; text-decoration: none; color: var(--foam-dim); font-size: .9375rem; font-weight: 550; transition: color 160ms; }
+    .nav-links a:hover { color: var(--foam); }
+    .nav-right { display: flex; align-items: center; gap: .5rem; }
+    .nav-apply { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border-radius: 999px; background: var(--sun); color: var(--deep); text-decoration: none; font-weight: 700; font-size: .9375rem; transition: transform 200ms var(--ease); }
+    .nav-apply:hover { transform: translateY(-1px); }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--foam); cursor: pointer; }
+    .menu-toggle svg { width: 20px; height: 20px; margin: auto; }
 
     /* 첫 화면 */
-    .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem); border-bottom: 1px solid var(--rule); }
-    @media (min-width: 861px) { .hero { min-height: calc(100svh - var(--nav-h)); display: grid; align-items: center; } }
-    .hero .shell { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
-    .hero h1 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-hero); line-height: 1.14; letter-spacing: -0.02em; text-wrap: balance; }
+    .hero { position: relative; min-height: calc(100svh - 4.5rem); display: grid; grid-template-rows: 1fr auto; overflow: hidden; isolation: isolate; }
+    .hero-media { position: absolute; inset: 0; z-index: -1; }
+    .hero-media canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+    .hero-stage { align-self: center; padding-top: clamp(2rem, 6vh, 4rem); padding-bottom: clamp(2rem, 5vh, 3rem); }
+    .hero-copy { max-width: 40rem; }
+    .hero h1 { font-family: "Paperlogy", sans-serif; font-weight: 700; font-size: clamp(2.625rem, 5.6vw, 5.5rem); line-height: 1.14; letter-spacing: -0.03em; }
     .hero h1 span { display: block; white-space: nowrap; }
-    .hero .lede { margin-top: 1.5rem; font-size: var(--step-lead); line-height: 1.65; color: var(--muted); max-width: 30em; }
-    .ticket { margin-top: 2rem; display: inline-flex; align-items: stretch; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; text-decoration: none; color: var(--ink); background: #fff; transition: transform 180ms var(--ease), box-shadow 180ms var(--ease); }
-    .ticket b { white-space: nowrap; display: flex; align-items: center; gap: .5rem; padding: 1rem 1.5rem; font-size: 1.1875rem; background: var(--ink); color: #fff; }
-    .ticket span { display: flex; align-items: center; padding: 1rem 1.25rem; font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .ticket:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(21, 23, 26, .55); }
-    .ticket svg { width: 1.125rem; height: 1.125rem; }
-    .hero .who { margin-top: 1rem; font-size: var(--step-small); color: var(--muted); }
-    .route-map { width: 100%; }
-    .route-map .st { font-family: var(--font-body); font-weight: 700; font-size: 17px; fill: var(--ink); }
-    .route-map .sd { font-family: var(--font-body); font-weight: 500; font-size: 15px; fill: var(--muted); font-variant-numeric: tabular-nums; }
-    .route-map .big { font-family: var(--font-display); font-size: 25px; fill: var(--ink); }
-    .route-map .ln { font-family: var(--font-body); font-weight: 700; font-size: 16px; fill: #fff; }
-    .route-map .ln.dark { fill: var(--ink); }
-    .route-map.vertical, .map-note { display: none; }
-    .draw { stroke-dasharray: 100; stroke-dashoffset: 0; }
-    body[data-motion="normal"] .hero .draw { animation: draw 1400ms var(--ease) both; }
-    body[data-motion="normal"] .hero .draw.d2 { animation-delay: 500ms; }
-    body[data-motion="normal"] .hero .draw.d3 { animation-delay: 650ms; }
-    body[data-motion="normal"] .hero .draw.d4 { animation-delay: 800ms; }
-    @keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+    .hero h1 em { font-style: normal; color: var(--sun); }
+    .lede { margin-top: 1.5rem; max-width: 30rem; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.75; color: var(--foam-dim); }
+    .lede b { color: var(--foam); font-weight: 600; }
+    .ticket { position: relative; margin-top: 2.25rem; display: inline-flex; align-items: stretch; border-radius: 999px; background: var(--sun); color: var(--deep); text-decoration: none; overflow: hidden; transition: transform 240ms var(--ease); }
+    .ticket:hover { transform: translateY(-2px); }
+    .ticket b { display: flex; align-items: center; gap: .625rem; padding: 1.125rem 1.5rem 1.125rem 1.875rem; font-size: 1.125rem; font-weight: 750; white-space: nowrap; }
+    .ticket b svg { width: 1.125rem; height: 1.125rem; transition: transform 240ms var(--ease); }
+    .ticket:hover b svg { transform: translateX(3px); }
+    .ticket > span { display: flex; align-items: center; padding: 0 1.625rem; border-left: 1px solid rgba(7, 11, 16, .18); font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ticket::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .55) 48%, transparent 66%); transform: translateX(-110%); pointer-events: none; }
+    body[data-motion="normal"] .ticket.is-riding::after { animation: sweep 800ms var(--ease) both; }
+    @keyframes sweep { to { transform: translateX(110%); } }
+    .who { margin-top: 1.125rem; font-size: .875rem; color: var(--foam-dim); }
+
+    .tide { padding-bottom: 2rem; }
+    .tide ol { list-style: none; padding: 1.25rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr) 1.6fr; border-top: 1px solid var(--rule); position: relative; }
+    .tide ol::before { content: ""; position: absolute; top: -1px; left: 0; height: 1px; width: var(--fill, 0%); background: var(--sun); transition: width 1800ms var(--ease); }
+    .tide li { position: relative; padding-right: 1rem; }
+    .tide li::before { content: ""; position: absolute; top: calc(-1.25rem - 4.5px); left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--deep); border: 1.5px solid var(--foam); }
+    .tide li.hub::before { width: 14px; height: 14px; top: calc(-1.25rem - 7.5px); background: var(--sun); border: 0; outline: 1px solid rgba(245, 207, 62, .45); outline-offset: 4px; }
+    .tide b { display: block; font-size: .9375rem; font-weight: 650; }
+    .tide time { display: block; margin-top: .25rem; font-size: .8125rem; color: var(--foam-dim); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+    .tide .hub b { font-family: "Paperlogy", sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--sun); }
+    .chips { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .5rem; }
+    .chip { font-size: .8125rem; font-weight: 650; padding: .25rem .625rem; border-radius: 999px; border: 1px solid currentColor; line-height: 1.3; }
+    .chip.run { color: var(--run); } .chip.ai { color: var(--ai); } .chip.brand { color: var(--brand); }
 
     /* 공통 구역 */
-    .section { padding-block: var(--space-section); }
-    .section-head { max-width: 44rem; }
-    .section-head h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-h2); line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
-    .section-head p { margin-top: 1.25rem; font-size: var(--step-lead); color: var(--muted); line-height: 1.7; }
-    .platform { background: var(--platform); }
-    .night { background: var(--night); color: var(--night-text); }
-    .night .section-head p { color: var(--night-muted); }
+    .section { padding: clamp(5rem, 10vw, 8.5rem) 0; border-top: 1px solid var(--rule); }
+    .section-head { max-width: 46rem; }
+    .section h2 { font-family: "Paperlogy", sans-serif; font-weight: 700; font-size: clamp(2rem, 3.8vw, 3.375rem); line-height: 1.2; letter-spacing: -0.025em; }
+    .section-head > p { margin-top: 1.25rem; font-size: 1.0625rem; line-height: 1.75; color: var(--foam-dim); max-width: 38rem; }
 
-    /* 세 노선 */
-    .lines { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 0; border-top: 1px solid var(--rule); }
-    .line-row { position: relative; display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 3rem); padding: clamp(1.75rem, 3.5vw, 2.75rem) 0; border-bottom: 1px solid var(--rule); }
-    .line-row::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 4px; background: var(--c); transform-origin: left; }
-    .line-row.run { --c: var(--line-run); }
-    .line-row.ai { --c: var(--line-ai); }
-    .line-row.brand { --c: var(--line-brand); }
-    .line-row h3, .station h3 { font-family: var(--font-display); }
-    .line-row h3 { font-size: var(--step-h3); line-height: 1.4; font-weight: 700; text-wrap: balance; }
-    .line-row .ask { margin-top: .75rem; color: var(--muted); }
-    .line-row .ask b { color: var(--ink); font-weight: 700; }
-    .line-row .past { font-size: var(--step-body); line-height: 1.7; }
-    .line-row .past strong { display: block; font-size: var(--step-small); color: var(--muted); font-weight: 700; margin-bottom: .375rem; }
-    body[data-motion="normal"] .line-row::before { transform: scaleX(0); transition: transform 900ms var(--ease); }
-    body[data-motion="normal"] .line-row.is-lit::before { transform: scaleX(1); }
+    /* 세 서핑 스팟 */
+    .spots { margin-top: clamp(3rem, 6vw, 4.5rem); display: grid; gap: 0; border-top: 1px solid var(--rule); }
+    .spot { position: relative; display: grid; grid-template-columns: minmax(10rem, 1.1fr) minmax(0, 2.4fr) minmax(0, 1.6fr); gap: clamp(1.5rem, 3vw, 3rem); padding: clamp(2rem, 4vw, 3rem) 0; border-bottom: 1px solid var(--rule); }
+    .spot-name { position: relative; font-family: "Paperlogy", sans-serif; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -0.02em; }
+    .spot.run .spot-name { color: var(--run); } .spot.ai .spot-name { color: var(--ai); } .spot.brand .spot-name { color: var(--brand); }
+    .spot .spot-lead { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; }
+    .spot .ask { margin-top: 1rem; font-size: 1rem; line-height: 1.7; color: var(--foam-dim); }
+    .spot .ask b { display: block; margin-bottom: .25rem; font-size: .8125rem; font-weight: 650; color: var(--foam); }
+    .spot .past { font-size: .9375rem; line-height: 1.7; color: var(--foam-dim); padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+    .spot .past strong { display: block; margin-bottom: .375rem; color: var(--foam); font-weight: 650; }
 
-    /* 운행 안내 */
-    .route-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-    .route-layout .section-head { position: sticky; top: calc(var(--nav-h) + 2rem); }
-    .facts-plate { margin-top: 2rem; border: 2px solid var(--ink); border-radius: 8px; background: #fff; }
-    .facts-plate div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 1rem 1.25rem; border-top: 1px solid var(--rule); font-size: .9375rem; line-height: 1.6; }
-    .facts-plate div:first-child { border-top: 0; }
-    .facts-plate dt { font-weight: 700; }
-    .stations { position: relative; list-style: none; padding: 0 0 0 3.25rem; }
-    .stations::before, .stations::after { content: ""; position: absolute; left: calc(1rem - var(--track) / 2); top: .75rem; bottom: .75rem; width: var(--track); border-radius: var(--track); background: var(--rule); }
-    .stations::after { background: var(--ink); bottom: auto; height: calc(var(--p, 1) * (100% - 1.5rem)); }
-    .station { position: relative; padding-bottom: 2.25rem; }
-    .station:last-child { padding-bottom: 0; }
-    .station::before { content: ""; position: absolute; left: calc(-3.25rem + 1rem - 11px); top: .375rem; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 5px solid var(--ink); box-sizing: border-box; }
-    .station.transfer::before { left: calc(-3.25rem + 1rem - 17px); top: .125rem; width: 34px; height: 34px; border-width: 6px; }
-    .station time, .station .when { display: block; font-weight: 700; font-variant-numeric: tabular-nums; font-size: var(--step-small); color: var(--muted); }
-    body[data-motion="normal"] .station:not(.is-passed)::before { border-color: var(--rule); }
-    body[data-motion="normal"] .station:not(.is-passed) h3 { color: var(--muted); }
-    body[data-motion="normal"] .station:not(.is-passed) .line-pill { opacity: .45; }
-    .station::before, .station h3, .station .line-pill { transition: border-color 240ms var(--ease), color 240ms var(--ease), opacity 240ms var(--ease); }
-    .station h3 { font-size: var(--step-h3); line-height: 1.4; font-weight: 700; margin-top: .125rem; }
-    .station p { margin-top: .375rem; color: var(--muted); max-width: 34em; }
-    .station .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-    .route-note { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: var(--step-small); color: var(--muted); }
+    /* 일정과 모임 방식 */
+    .route-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+    .facts { margin-top: 2.5rem; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+    .facts div { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; padding: 1.125rem 0; border-bottom: 1px solid var(--rule); }
+    .facts dt { font-size: .875rem; font-weight: 650; color: var(--sun); padding-top: .125rem; }
+    .facts dd { font-size: 1rem; line-height: 1.7; }
+    .steps { list-style: none; padding: 0; position: relative; }
+    .steps::before { content: ""; position: absolute; left: 7px; top: .5rem; bottom: .5rem; width: 1px; background: var(--rule); }
+    .steps::after { content: ""; position: absolute; left: 7px; top: .5rem; width: 1px; height: calc((100% - 1rem) * var(--p, 1)); background: var(--sun); }
+    .step { position: relative; padding: 0 0 2rem 2.75rem; }
+    .step:last-child { padding-bottom: 0; }
+    .step::before { content: ""; position: absolute; left: 2px; top: .4rem; width: 11px; height: 11px; border-radius: 50%; background: var(--deep); border: 1.5px solid var(--foam-dim); transition: border-color 300ms, background-color 300ms; }
+    .step.is-passed::before, body[data-motion="reduced"] .step::before { border-color: var(--sun); }
+    .step.hub::before { left: -1px; top: .25rem; width: 17px; height: 17px; background: var(--sun); border: 0; outline: 1px solid rgba(245, 207, 62, .45); outline-offset: 4px; }
+    .step time, .step .when { display: block; font-size: .875rem; font-weight: 600; color: var(--sun); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+    .step h3 { margin-top: .25rem; font-size: 1.125rem; font-weight: 700; }
+    .step p { margin-top: .375rem; font-size: .9375rem; line-height: 1.7; color: var(--foam-dim); }
+    .route-note { margin-top: 2rem; font-size: .875rem; line-height: 1.7; color: var(--foam-dim); }
 
-    /* 지난 노선 */
-    .history { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: var(--track) solid var(--night-rule); position: relative; }
-    .history article { position: relative; padding: 2rem clamp(1rem, 2vw, 2rem) 0 0; }
-    .history article::before { content: ""; position: absolute; top: calc(-1 * var(--track) / 2 - 11px); left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--night); border: 5px solid var(--night-text); box-sizing: border-box; }
-    .history h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; }
-    .history p { margin-top: .75rem; color: var(--night-muted); line-height: 1.7; }
-    .history .now::before { border-color: var(--line-brand); }
-    .reviews-head { margin-top: clamp(4rem, 8vw, 6rem); }
-    .review-marquee { margin-top: 2rem; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-    .review-track { display: flex; gap: 1.25rem; width: max-content; padding-block: .5rem; animation: marquee 90s linear infinite; }
-    .review-track.is-paused,
-    .review-track:hover, .review-track:focus-within, .review-track:focus { animation-play-state: paused; }
-    .review-card { width: min(78vw, 22rem); flex: none; padding: 1.5rem; border: 1px solid var(--night-rule); border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
-    .review-card blockquote { font-size: 1rem; line-height: 1.75; color: var(--night-text); }
-    .review-card footer { font-size: var(--step-small); color: var(--night-muted); font-weight: 600; }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-    .reviews-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; max-width: none; }
-    .review-pause { min-height: 44px; padding: 0 1.125rem; border: 1px solid var(--night-muted); border-radius: 6px; background: transparent; color: var(--night-text); font: inherit; font-weight: 600; font-size: .9375rem; cursor: pointer; transition: background-color 180ms var(--ease); }
-    .review-pause:hover { background: var(--night-rule); }
-    .review-note { margin-top: 1rem; font-size: var(--step-small); color: var(--night-muted); }
+    /* 지난 기수 */
+    .origin { margin-top: clamp(2.5rem, 5vw, 3.5rem); max-width: 52rem; }
+    .origin blockquote { font-size: clamp(1.1875rem, 1.9vw, 1.5rem); line-height: 1.75; font-weight: 500; }
+    .origin blockquote em { font-style: normal; color: var(--sun); }
+    .origin figcaption { margin-top: 1rem; font-size: .875rem; color: var(--foam-dim); }
+    .cohorts { margin-top: clamp(3rem, 6vw, 4.5rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); }
+    .cohorts article { padding: 1.75rem 2rem 0 0; }
+    .cohorts article + article { padding-left: 2rem; border-left: 1px solid var(--rule); }
+    .cohorts h3 { font-family: "Paperlogy", sans-serif; font-size: 1.5rem; color: var(--sun); }
+    .cohorts p { margin-top: .75rem; font-size: .9375rem; line-height: 1.7; color: var(--foam-dim); }
+    .reviews-head { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; max-width: none; }
+    .review-pause { min-height: 44px; padding: 0 1.125rem; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--foam); font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; transition: border-color 160ms; white-space: nowrap; }
+    .review-pause:hover { border-color: var(--foam-dim); }
+    .review-marquee { margin-top: 2rem; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .review-track { display: flex; gap: 1.25rem; width: max-content; padding: .5rem 0; }
+    body[data-motion="normal"] .review-track { animation: marquee 90s linear infinite; }
+    .review-track.is-paused, .review-track:hover, .review-track:focus-within { animation-play-state: paused !important; }
+    @keyframes marquee { to { transform: translateX(calc(-50% - .625rem)); } }
+    .review-card { width: min(24rem, 78vw); flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.75rem; border-radius: 18px; background: var(--deep-2); border: 1px solid var(--rule); }
+    .review-card blockquote { font-size: .9375rem; line-height: 1.75; }
+    .review-card footer { font-size: .8125rem; font-weight: 600; color: var(--foam-dim); }
+    body[data-motion="reduced"] .review-marquee { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+    body[data-motion="reduced"] .review-card[aria-hidden="true"] { display: none; }
 
-    /* 자주 묻는 질문 */
-    .faq-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+    /* 질문 */
+    .faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+    .contact { margin-top: 1.25rem; font-size: 1rem; line-height: 1.75; color: var(--foam-dim); }
+    .contact a { color: var(--foam); }
     .faq-list { border-top: 1px solid var(--rule); }
     .faq-item { border-bottom: 1px solid var(--rule); }
-    .faq-question { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.75rem; padding: 1rem 0; background: none; border: 0; text-align: left; font: inherit; font-weight: 700; font-size: 1.0625rem; color: var(--ink); cursor: pointer; }
-    .faq-icon { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 2px solid var(--ink); position: relative; transition: background-color 180ms var(--ease); }
-    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: .625rem; height: 2px; background: var(--ink); transform: translate(-50%, -50%); transition: transform 280ms var(--ease); }
-    .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
-    .faq-question[aria-expanded="true"] .faq-icon { background: var(--ink); }
-    .faq-question[aria-expanded="true"] .faq-icon::before, .faq-question[aria-expanded="true"] .faq-icon::after { background: #fff; transform: translate(-50%, -50%) rotate(0deg); }
-    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms var(--ease); }
-    .faq-answer > div { overflow: hidden; }
+    .faq-question { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 0; border: 0; background: none; color: var(--foam); font: inherit; font-size: 1.0625rem; font-weight: 650; text-align: left; cursor: pointer; }
+    .faq-icon { position: relative; width: 14px; height: 14px; flex: none; }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 2px; background: var(--sun); transition: transform 240ms var(--ease); }
+    .faq-icon::after { transform: rotate(90deg); }
+    .faq-question[aria-expanded="true"] .faq-icon::after { transform: rotate(0deg); }
+    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms var(--ease); }
     .faq-answer[aria-hidden="false"] { grid-template-rows: 1fr; }
-    .faq-answer p { padding-bottom: 1.25rem; color: var(--muted); max-width: 40em; }
-    .contact { margin-top: 2rem; font-size: .9375rem; color: var(--muted); }
-    .contact a { color: var(--ink); font-weight: 600; }
+    .faq-answer > div { overflow: hidden; }
+    .faq-answer p { padding-bottom: 1.5rem; font-size: 1rem; line-height: 1.75; color: var(--foam-dim); max-width: 40rem; }
 
-    /* 마지막 승차 */
-    .final { background: var(--ink); color: #fff; padding-block: clamp(5rem, 10vw, 8rem); position: relative; overflow: hidden; }
-    .final .shell { position: relative; }
-    .final h2 { font-family: var(--font-display); font-size: var(--step-h2); line-height: 1.3; max-width: 16em; }
-    .final p { margin-top: 1.25rem; color: var(--night-muted); font-size: var(--step-lead); max-width: 32em; }
-    .final .ticket { background: var(--ink); border-color: #fff; color: #fff; }
-    .final .ticket b { background: #fff; color: var(--ink); }
-    .final-lines { position: absolute; right: 0; top: 50%; width: min(46vw, 34rem); transform: translateY(-50%); opacity: .9; pointer-events: none; }
-    footer.site-foot { padding-block: 2rem; font-size: var(--step-small); color: var(--muted); }
-    footer.site-foot .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
+    /* 마지막 칸 */
+    .final { --art-w: 576px; --art-ar: 288 / 197; position: relative; overflow: hidden; padding: clamp(6rem, 12vw, 10rem) 0; border-top: 1px solid var(--rule); isolation: isolate; }
+    .final-art { position: absolute; z-index: -1; right: 0; top: 50%; width: min(var(--art-w), 54vw); aspect-ratio: var(--art-ar); transform: translateY(-50%); background: url("assets/surf-dither.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+    .final h2 { font-family: "Paperlogy", sans-serif; font-weight: 700; font-size: clamp(2.75rem, 6.4vw, 6rem); line-height: 1.04; letter-spacing: -0.03em; }
+    .final h2 span { display: block; }
+    .final h2 em { font-style: normal; color: var(--sun); }
+    .final p { margin-top: 1.5rem; max-width: 30rem; font-size: 1.0625rem; line-height: 1.75; color: var(--foam-dim); }
+    .site-foot { border-top: 1px solid var(--rule); padding: 2rem 0; font-size: .8125rem; color: var(--foam-dim); }
+    .site-foot .shell { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
-    @media (max-width: 960px) {
-      .line-row { grid-template-columns: 1fr; gap: .75rem; }
-      .history { grid-template-columns: 1fr; border-top: 0; border-left: var(--track) solid var(--night-rule); margin-left: 11px; }
-      .history article { padding: 0 0 2.25rem 2rem; }
-      .history article::before { top: .25rem; left: calc(-1 * var(--track) / 2 - 11px); }
-      .final-lines { display: none; }
+    @media (max-width: 1080px) {
+      .spot { grid-template-columns: minmax(8rem, 1fr) minmax(0, 2.4fr); }
+      .spot .past { grid-column: 2; }
     }
-    @media (max-width: 860px) {
-      .hero .shell, .route-layout, .faq-layout { grid-template-columns: 1fr; }
-      .route-layout .section-head { position: static; }
-      .route-map.horizontal { display: none; }
-      .route-map.vertical { display: block; max-width: 26rem; }
-      .map-note { display: block; margin-top: -.5rem; }
+    @media (max-width: 900px) {
+      .hero { min-height: 0; grid-template-rows: auto auto auto; }
+      .hero-media { position: relative; inset: auto; height: clamp(9rem, calc(100svh - 33rem), 22rem); }
+      .hero-stage { padding-top: .5rem; }
+      .tide { padding-top: 2.5rem; padding-bottom: 3rem; }
+      .tide ol { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--rule); padding: 0 0 0 1.5rem; gap: 1.125rem; margin-left: 4px; }
+      .tide ol::before { display: none; }
+      .tide li::before { top: .375rem; left: calc(-1.5rem - 4.5px); }
+      .tide li.hub::before { top: .3rem; left: calc(-1.5rem - 7.5px); }
+      .route-layout, .faq-layout { grid-template-columns: 1fr; }
+      .cohorts { grid-template-columns: 1fr; }
+      .cohorts article, .cohorts article + article { padding: 1.5rem 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+      .final { padding-top: 0; }
+      .final-art { position: relative; top: auto; right: auto; transform: none; width: 100%; margin: 0 0 1.5rem; }
     }
     @media (max-width: 760px) {
-      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--ground); border-bottom: 1px solid var(--rule); padding: .5rem var(--gutter) 1rem; }
+      .menu-toggle { display: grid; }
+      .site-nav nav { position: absolute; left: 0; right: 0; top: 100%; }
+      .nav-links { display: none; flex-direction: column; gap: 0; padding: .5rem var(--gutter) 1rem; background: var(--deep); border-bottom: 1px solid var(--rule); }
       .nav-links[data-open="true"] { display: flex; }
-      .nav-links a { min-height: 48px; font-size: 1rem; }
-      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--rule); background: #fff; border-radius: 6px; cursor: pointer; }
-      .menu-toggle svg { width: 1.25rem; height: 1.25rem; }
-      .nav-right { display: flex; gap: .5rem; align-items: center; }
+      .nav-links a { width: 100%; padding: 0; font-size: 1.0625rem; color: var(--foam); }
+      .brand-mark small { display: none; }
+      .spot { grid-template-columns: 1fr; gap: 1rem; }
+      .spot .past { grid-column: auto; margin-top: .5rem; }
+      .reviews-head { flex-direction: column; align-items: start; }
     }
-    @media (max-width: 360px) { .hero h1 span { white-space: normal; } }
     @media (max-width: 520px) {
-      .ticket { display: flex; flex-direction: column; width: 100%; }
-      .ticket b { justify-content: center; }
-      .ticket span { justify-content: center; padding: .75rem 1rem; }
-      .nav-apply { padding: 0 .875rem; }
-      .facts-plate div { grid-template-columns: 4.5rem 1fr; }
+      .site-nav .shell { min-height: 4rem; }
+      .hero { min-height: 0; }
+      .hero h1 { font-size: clamp(2.25rem, 10.5vw, 2.75rem); }
+      .lede { margin-top: 1rem; font-size: 1rem; line-height: 1.7; }
+      .ticket { margin-top: 1.5rem; display: flex; flex-direction: column; border-radius: 20px; }
+      .ticket b { justify-content: center; padding: 1rem; }
+      .ticket > span { justify-content: center; padding: .75rem; border-left: 0; border-top: 1px solid rgba(7, 11, 16, .18); }
     }
     @media (max-width: 360px) {
-      .brand-mark .badge-no { display: none; }
+      .hero h1 span { white-space: normal; }
+      .brand-mark { white-space: nowrap; font-size: .875rem; gap: .5rem; }
+      .brand-mark svg { width: 1.75rem; height: 1.75rem; }
+      .nav-apply { padding: 0 .875rem; white-space: nowrap; font-size: .875rem; }
+      .site-nav .shell { gap: .5rem; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .review-track { animation: none; overflow-x: auto; width: auto; }
-      .review-track [aria-hidden="true"] { display: none; }
-      .review-marquee { mask-image: none; }
-      *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body data-motion="normal">
@@ -250,11 +234,11 @@
 
   <header class="site-nav">
     <div class="shell">
-      <a class="brand-mark" href="#top" aria-label="위닝 펠로우십 4기 처음으로"><span class="badge-no" aria-hidden="true">4</span>위닝 펠로우십 4기</a>
+      <a class="brand-mark" href="#top" aria-label="위닝 펠로우십 4기 처음으로"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 19q5-7 10 0t10 0" fill="none" stroke="var(--sun)" stroke-width="2.2" stroke-linecap="round"/></svg><span>위닝 펠로우십 4기<small>RIDE YOUR OWN WAVES</small></span></a>
       <nav aria-label="페이지 안내">
         <ul class="nav-links" id="nav-links">
-          <li><a href="#lines">세 노선</a></li>
-          <li><a href="#route">운행 안내</a></li>
+          <li><a href="#lines">세 팀</a></li>
+          <li><a href="#route">일정</a></li>
           <li><a href="#history">지난 기수</a></li>
           <li><a href="#faq">질문</a></li>
         </ul>
@@ -271,108 +255,66 @@
   <main id="main">
     <div id="top"></div>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="shell">
-        <div>
-          <h1 id="hero-title"><span>해보고 싶던 일,</span><span>누구랑 시작할래?</span></h1>
-          <p class="lede">12월 28일 첫 모임에서 함께 출발해 <span class="keep">운동·AI·브랜딩,</span> 세 노선으로 갈라져 6개월을 달려요. 참가비는 고연승T 연구실이 전액 지원해요.</p>
-          <a class="ticket" href="https://forms.gle/R5JN2NwmLp9Yz1Kc9" target="_blank" rel="noopener">
-            <b>4기 지원하기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></b>
-            <span>12.11(금) 23:59 마감</span>
-          </a>
-          <p class="who">2008년생 및 이전 출생 · 고연승T 수업 수강 여부 무관</p>
+      <div class="hero-media"><canvas id="hero-dither" role="img" aria-label="부서지는 파도를 타고 지나가는 서퍼 영상, 노란 점으로 인쇄한 그림"></canvas></div>
+      <div class="shell hero-stage">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>해보고 싶던 일,</span><span><em>누구랑</em> 시작할래?</span></h1>
+          <p class="lede">새 친구도 만나고, 혼자라서 미뤄 둔 일도 같이 시작해요. <b class="keep">운동·AI·브랜딩,</b> 세 스팟 중 한 곳에서 6개월 동안 자신만의 파도를 <span class="keep">타 봐요.</span> 참가비는 고연승T 연구실이 <span class="keep">전액 지원해요.</span></p>
+          <a class="ticket" href="https://forms.gle/R5JN2NwmLp9Yz1Kc9" target="_blank" rel="noopener"><b>4기 지원하기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></b><span>12.11(금) 23:59 마감</span></a>
+          <p class="who">2008년생 및 이전 출생 누구나 · 고연승T <span class="keep">수업을 안 들었어도 돼요</span></p>
         </div>
-
-        <svg class="route-map horizontal" viewBox="0 0 760 500" role="img" aria-labelledby="map-title-h">
-          <title id="map-title-h">4기 노선도: 12월 11일 지원 마감, 14일 면접 대상자 안내, 16~18일 화상 면접, 21일 최종 발표, 28일 첫 모임 뒤 운동·AI·브랜딩 세 노선으로 6개월 뒤 수료</title>
-          <path class="draw" pathLength="100" d="M40 110 H420" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path class="draw d2" pathLength="100" d="M420 110 H720" stroke="var(--line-ai)" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path class="draw d3" pathLength="100" d="M420 110 C470 110 470 270 530 270 H720" stroke="var(--line-run)" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <path class="draw d4" pathLength="100" d="M420 110 C462 110 452 430 530 430 H720" stroke="var(--line-brand)" stroke-width="12" stroke-linecap="round" fill="none"/>
-          <g fill="#fff" stroke="var(--ink)" stroke-width="5">
-            <circle cx="40" cy="110" r="11"/><circle cx="125" cy="110" r="11"/><circle cx="215" cy="110" r="11"/><circle cx="305" cy="110" r="11"/>
-          </g>
-          <text class="st" x="40" y="74" text-anchor="middle">지원 마감</text><text class="sd" x="40" y="150" text-anchor="middle">12.11(금)</text>
-          <text class="st" x="125" y="74" text-anchor="middle">면접 안내</text><text class="sd" x="125" y="150" text-anchor="middle">12.14(월)</text>
-          <text class="st" x="215" y="74" text-anchor="middle">화상 면접</text><text class="sd" x="215" y="150" text-anchor="middle">12.16~18</text>
-          <text class="st" x="305" y="74" text-anchor="middle">최종 발표</text><text class="sd" x="305" y="150" text-anchor="middle">12.21(월)</text>
-          <rect x="390" y="80" width="60" height="60" rx="30" fill="#fff" stroke="var(--ink)" stroke-width="6"/>
-          <text class="big" x="420" y="56" text-anchor="middle">12.28 첫 모임</text>
-          <text class="sd" x="404" y="190" text-anchor="end">여기서 세 노선으로 환승</text>
-          <rect x="560" y="84" width="64" height="52" rx="26" fill="var(--line-ai)"/><text class="ln" x="592" y="116" text-anchor="middle">AI</text>
-          <rect x="560" y="244" width="64" height="52" rx="26" fill="var(--line-run)"/><text class="ln" x="592" y="276" text-anchor="middle">운동</text>
-          <rect x="552" y="404" width="80" height="52" rx="26" fill="var(--line-brand)"/><text class="ln dark" x="592" y="436" text-anchor="middle">브랜딩</text>
-          <g fill="#fff" stroke-width="6"><circle cx="720" cy="110" r="14" stroke="var(--line-ai)"/><circle cx="720" cy="270" r="14" stroke="var(--line-run)"/><circle cx="720" cy="430" r="14" stroke="var(--line-brand)"/></g>
-          <text class="st" x="736" y="70" text-anchor="end">6개월 뒤 수료</text>
-          <text class="sd" x="40" y="262">두 달에 1~2번 서울에서 직접 만나요(필수)</text>
-          <text class="sd" x="40" y="288">나머지는 팀별 온라인으로 달려요</text>
-        </svg>
-
-        <svg class="route-map vertical" viewBox="0 0 340 536" role="img" aria-labelledby="map-title-v">
-          <title id="map-title-v">4기 노선도: 12월 11일 지원 마감부터 28일 첫 모임까지, 그 뒤 운동·AI·브랜딩 세 노선으로 6개월</title>
-          <path class="draw" pathLength="100" d="M28 24 V236" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" fill="none"/>
-          <path class="draw d2" pathLength="100" d="M28 270 V488" stroke="var(--line-ai)" stroke-width="10" stroke-linecap="round" fill="none"/>
-          <path class="draw d3" pathLength="100" d="M28 270 C28 320 140 300 140 360 V488" stroke="var(--line-run)" stroke-width="10" stroke-linecap="round" fill="none"/>
-          <path class="draw d4" pathLength="100" d="M28 270 C28 320 252 300 252 360 V488" stroke="var(--line-brand)" stroke-width="10" stroke-linecap="round" fill="none"/>
-          <g fill="#fff" stroke="var(--ink)" stroke-width="4.5">
-            <circle cx="28" cy="24" r="10"/><circle cx="28" cy="80" r="10"/><circle cx="28" cy="136" r="10"/><circle cx="28" cy="192" r="10"/>
-          </g>
-          <text class="st" x="54" y="30">지원 마감 <tspan class="sd">12.11(금) 23:59</tspan></text>
-          <text class="st" x="54" y="86">면접 안내 <tspan class="sd">12.14(월)</tspan></text>
-          <text class="st" x="54" y="142">화상 면접 <tspan class="sd">12.16~18</tspan></text>
-          <text class="st" x="54" y="198">최종 발표 <tspan class="sd">12.21(월)</tspan></text>
-          <rect x="2" y="226" width="52" height="52" rx="26" fill="#fff" stroke="var(--ink)" stroke-width="6"/>
-          <text class="big" x="68" y="260">12.28 첫 모임</text>
-          <rect x="0" y="372" width="56" height="40" rx="20" fill="var(--line-ai)"/><text class="ln" x="28" y="398" text-anchor="middle">AI</text>
-          <rect x="110" y="372" width="60" height="40" rx="20" fill="var(--line-run)"/><text class="ln" x="140" y="398" text-anchor="middle">운동</text>
-          <rect x="216" y="372" width="72" height="40" rx="20" fill="var(--line-brand)"/><text class="ln dark" x="252" y="398" text-anchor="middle">브랜딩</text>
-          <g fill="#fff" stroke-width="5"><circle cx="28" cy="494" r="11" stroke="var(--line-ai)"/><circle cx="140" cy="494" r="11" stroke="var(--line-run)"/><circle cx="252" cy="494" r="11" stroke="var(--line-brand)"/></g>
-          <text class="sd" x="140" y="530" text-anchor="middle">6개월 뒤 수료</text>
-        </svg>
-        <p class="who map-note">두 달에 1~2번 서울에서 직접 만나요(필수). 나머지는 팀별 온라인으로 달려요.</p>
+      </div>
+      <div class="shell tide">
+        <ol aria-label="4기 일정 요약">
+          <li><b>지원 마감</b><time datetime="2026-12-11T23:59">12.11(금) 23:59</time></li>
+          <li><b>면접 안내</b><time datetime="2026-12-14">12.14(월)</time></li>
+          <li><b>화상 면접</b><time datetime="2026-12-16">12.16~12.18</time></li>
+          <li><b>최종 결과</b><time datetime="2026-12-21">12.21(월)</time></li>
+          <li class="hub"><b>12.28 첫 모임</b><div class="chips"><span class="chip run">운동</span><span class="chip ai">AI</span><span class="chip brand">브랜딩</span></div></li>
+        </ol>
       </div>
     </section>
 
     <section class="section" id="lines" aria-labelledby="lines-title">
       <div class="shell">
         <div class="section-head">
-          <h2 id="lines-title">세 노선 가운데<br><span class="keep">하나를 골라 타요</span></h2>
-          <p>지원서에서 1지망 노선을 고르고, 원하면 2지망도 적어요. 노선마다 지원서에 답할 질문이 하나씩 있어요.</p>
+          <h2 id="lines-title"><span class="keep">세 개의 서핑 스팟,</span> <span class="keep">한 곳을 골라요</span></h2>
+          <p>지원서에서 1지망 팀을 고르고, 원하면 2지망도 적어요. 팀마다 답할 질문이 하나씩 있어요.</p>
         </div>
-        <div class="lines">
-          <article class="line-row run">
-            <div><span class="line-pill run">운동</span></div>
+        <div class="spots">
+          <article class="spot run">
+            <h3 class="spot-name">운동</h3>
             <div>
-              <h3>혼자서는 이어지지 않던 운동을 같이 이어 가요</h3>
-              <p class="ask"><b>지원서 질문</b> 계획을 못 지키는 주에는 어떤 짧은 루틴으로 이어 가겠나요?</p>
+              <p class="spot-lead">운동 하나를 정해 팀과 같이 꾸준히 해요</p>
+              <p class="ask"><b>지원서 질문</b>계획을 못 지키는 주에는 어떤 짧은 루틴으로 이어 가겠나요?</p>
             </div>
-            <p class="past"><strong>지난 기수에서</strong>1·2기 펠로우들은 러닝 코스를 같이 뛰고, 겨울에는 산 정상까지 함께 올랐어요.</p>
+            <p class="past"><strong>1·2기 펠로우들의 운동 기록</strong>러닝 코스를 같이 뛰고, 겨울에는 산 정상까지 올랐어요.</p>
           </article>
-          <article class="line-row ai">
-            <div><span class="line-pill ai">AI</span></div>
+          <article class="spot ai">
+            <h3 class="spot-name">AI</h3>
             <div>
-              <h3>AI를 처음 써 봐도 괜찮아요, 실제 문제 하나를 풀어 봐요</h3>
-              <p class="ask"><b>지원서 질문</b> 어떤 실제 문제를 풀고, 결과가 나아졌는지 무엇과 비교하겠나요?</p>
+              <p class="spot-lead">AI로 내 문제 하나를 풀어 봐요. 처음 써도 돼요</p>
+              <p class="ask"><b>지원서 질문</b>어떤 실제 문제를 풀고, 결과가 나아졌는지 무엇과 비교하겠나요?</p>
             </div>
-            <p class="past"><strong>지난 기수에서</strong>AI를 잘 몰랐던 3기 펠로우가 직접 게임을 만들기도 했어요.</p>
+            <p class="past"><strong>AI를 몰랐던 3기가 게임을 만들기까지</strong>AI를 써 본 적 없던 펠로우가 3기 동안 게임을 만들었어요.</p>
           </article>
-          <article class="line-row brand">
-            <div><span class="line-pill brand">브랜딩</span></div>
+          <article class="spot brand">
+            <h3 class="spot-name">브랜딩</h3>
             <div>
-              <h3>내 콘텐츠를 만들어 올리고, 돌아온 반응으로 다음 편을 바꿔요</h3>
-              <p class="ask"><b>지원서 질문</b> 누구에게 어떤 첫 콘텐츠를 보여 주고, 어떤 반응을 보면 다음 편을 바꾸겠나요?</p>
+              <p class="spot-lead">내 콘텐츠를 올리고, 반응을 보며 다음 편을 고쳐요</p>
+              <p class="ask"><b>지원서 질문</b>누구에게 어떤 첫 콘텐츠를 보여 주고, 어떤 반응을 보면 다음 편을 바꾸겠나요?</p>
             </div>
-            <p class="past"><strong>지난 기수에서</strong>1기 펠로우들은 학과 브랜딩과 영상 제작을 직접 해 봤어요.</p>
+            <p class="past"><strong>1기 펠로우들의 브랜딩 기록</strong>학과를 알리는 콘텐츠와 영상을 만들어 올렸어요.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section platform" id="route" aria-labelledby="route-title">
+    <section class="section" id="route" aria-labelledby="route-title">
       <div class="shell route-layout">
         <div class="section-head">
-          <h2 id="route-title">언제 타고,<br><span class="keep">어떻게 달리나요?</span></h2>
-          <p>지원서를 내면 서류 검토와 화상 면접을 거쳐 12월 21일에 결과를 알려 드려요.</p>
-          <dl class="facts-plate">
+          <h2 id="route-title">일정과 <span class="keep">모임 방식</span></h2>
+          <dl class="facts">
             <div><dt>대상</dt><dd>2008년생 및 이전 출생. 고연승T 수업을 듣지 않았어도 돼요.</dd></div>
             <div><dt>기간</dt><dd>12월 28일(월) 첫 대면 모임부터 6개월</dd></div>
             <div><dt>모임</dt><dd>두 달에 1~2번 서울에서 직접 만나요(필수). 팀에 따라 더 자주 모일 수 있고, 나머지는 팀별 온라인이에요.</dd></div>
@@ -380,35 +322,42 @@
           </dl>
         </div>
         <div>
-          <ol class="stations" id="stations">
-            <li class="station"><time datetime="2026-12-11T23:59">12.11(금) 23:59</time><h3>지원 마감</h3><p>지원서에 자기소개, 지원 이유, 1지망 노선에서 해보고 싶은 일을 적어요.</p></li>
-            <li class="station"><time datetime="2026-12-14">12.14(월)</time><h3>면접 대상자 안내</h3><p>서류를 검토한 뒤 면접 대상자에게 시간을 안내해요.</p></li>
-            <li class="station"><time datetime="2026-12-16">12.16(수)~12.18(금)</time><h3>화상 면접</h3><p>지원서에서 고른 날짜 중 하루에 만나요.</p></li>
-            <li class="station"><time datetime="2026-12-21">12.21(월)</time><h3>최종 결과</h3><p>한 분씩 안내해요. 미성년자는 합격 뒤 보호자 동의를 받아요.</p></li>
-            <li class="station transfer"><time datetime="2026-12-28">12.28(월)</time><h3>첫 대면 모임 · 세 노선 출발</h3><p>서울에서 다 같이 만나 각자의 노선으로 갈라져요.</p><div class="pills"><span class="line-pill run">운동</span><span class="line-pill ai">AI</span><span class="line-pill brand">브랜딩</span></div></li>
-            <li class="station"><span class="when">6개월</span><h3>노선별로 달리기</h3><p>직접 목표를 세우고, 실제로 시도하고, 돌아온 반응을 동료와 살펴 다음 시도를 바꿔 가요.</p></li>
-            <li class="station"><span class="when">6개월 뒤</span><h3>수료식</h3><p>처음처럼 대면으로 모여 마무리해요.</p></li>
+          <ol class="steps" id="stations">
+            <li class="step"><time datetime="2026-12-11T23:59">12.11(금) 23:59</time><h3>지원 마감</h3><p>지원서에 자기소개, 지원 이유, 1지망 팀에서 해보고 싶은 일을 적어요.</p></li>
+            <li class="step"><time datetime="2026-12-14">12.14(월)</time><h3>면접 안내</h3><p>서류를 검토한 뒤 면접 대상자에게 시간을 안내해요.</p></li>
+            <li class="step"><time datetime="2026-12-16">12.16(수)~12.18(금)</time><h3>화상 면접</h3><p>지원서에서 고른 날짜 중 하루에 만나요.</p></li>
+            <li class="step"><time datetime="2026-12-21">12.21(월)</time><h3>최종 결과</h3><p>한 분씩 안내해요. 미성년자는 합격하면 보호자 동의를 받아요.</p></li>
+            <li class="step hub"><time datetime="2026-12-28">12.28(월)</time><h3>첫 대면 모임</h3><p>서울에서 다 같이 만나고, 세 팀으로 나뉘어 출발해요.</p><div class="chips"><span class="chip run">운동</span><span class="chip ai">AI</span><span class="chip brand">브랜딩</span></div></li>
+            <li class="step"><span class="when">6개월</span><h3>팀별 활동</h3><p>직접 목표를 세우고 시도한 뒤, 돌아온 반응을 동료와 살펴 다음 시도를 바꿔 가요.</p></li>
+            <li class="step"><span class="when">6개월 뒤</span><h3>수료식</h3><p>처음처럼 대면으로 모여 마무리해요.</p></li>
           </ol>
-          <p class="route-note">위 일정은 운영 상황에 따라 바뀔 수 있어요. 바뀌면 지원서에 적은 연락처로 한 분씩 안내해요.</p>
+          <p class="route-note">일정은 운영 상황에 따라 바뀔 수 있어요. 바뀌면 지원서에 적은 연락처로 한 분씩 안내해요.</p>
         </div>
       </div>
     </section>
 
-    <section class="section night" id="history" aria-labelledby="history-title">
+    <section class="section" id="history" aria-labelledby="history-title">
       <div class="shell">
         <div class="section-head">
-          <h2 id="history-title">1기부터 <span class="keep">이어 온 노선이에요</span></h2>
-          <p>위닝 펠로우십은 수능이 끝난 뒤의 시간을 혼자 흘려보내지 않고, 동료와 함께 해보고 싶던 일을 시작하자는 데서 출발했어요.</p>
+          <h2 id="history-title">1기부터 <span class="keep">이어 온 파도</span></h2>
         </div>
-        <div class="history">
+        <figure class="origin">
+          <blockquote>사람은 누구나 자신만의 파도가 있습니다. 지금까지는 ‘수능’이라는 하나의 파도를 타는 데 온 힘을 쏟아 왔지만, 정작 그 이후에 밀려오는 파도들을 잘 타도록 도와주는 곳은 없었습니다. <em>위닝 펠로우십은 그 다음 파도를, 학생이 스스로 타낼 수 있도록 곁에서 함께하려 시작했습니다.</em></blockquote>
+          <figcaption>위닝 펠로우십 초대장에서</figcaption>
+        </figure>
+        <div class="cohorts">
           <article><h3>1기</h3><p>커리어·글로벌·라이프 팀으로 나눠 학과 브랜딩, 코딩, 언어 교류, 밴드, 영상 제작, 러닝을 직접 해 봤어요.</p></article>
           <article><h3>2기</h3><p>작은 팀을 꾸려 정기적으로 만나며 브랜딩, 코딩, 영어 회화, 운동을 이어 갔어요.</p></article>
           <article><h3>3기</h3><p>각자 해보고 싶은 일을 AI와 함께 현실에서 시도했어요. AI를 잘 몰랐던 펠로우가 게임을 만들기도 했어요.</p></article>
-          <article class="now"><h3>4기</h3><p>운동·AI·브랜딩 세 노선으로 12월 28일에 출발해요. 다음 역은 여기예요.</p></article>
         </div>
 
+      </div>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="shell">
         <div class="section-head reviews-head">
-          <h2 id="reviews-title">먼저 달려 본 펠로우들의 말</h2>
+          <h2 id="reviews-title">지난 기수 <span class="keep">펠로우들의 후기</span></h2>
           <button class="review-pause" type="button" aria-pressed="false">후기 멈추기</button>
         </div>
       </div>
@@ -432,40 +381,27 @@
           <article class="review-card" aria-hidden="true"><blockquote>팀원들의 조언과 레퍼런스 공유를 통해 각자의 제작 능력을 강화하고, 함께 성장을 이루어낸 모습이 눈에 보이면서 너무나도 기특했습니다. 브랜딩이라는 낯선 주제에서 좋은 동료들과 PA로 활동한 것은 어디서도 쉽게 얻지 못할 소중한 기회였습니다.</blockquote><footer>김○○ · 루멘</footer></article>
         </div>
       </div>
-      <div class="shell"><p class="review-note">마우스를 올리거나 ‘후기 멈추기’를 누르면 멈춰요.</p></div>
     </section>
 
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="shell faq-layout">
         <div class="section-head">
-          <h2 id="faq-title">타기 전에<br><span class="keep">많이 묻는 것들</span></h2>
-          <p class="contact">더 궁금한 점은 <a href="mailto:irs8@finito.me">irs8@finito.me</a> 또는 인스타그램 DM <a href="https://www.instagram.com/winning_fellowship/" target="_blank" rel="noopener">@winning_fellowship</a>으로 보내 주세요.</p>
+          <h2 id="faq-title">더 궁금한 점</h2>
+          <p class="contact"><a href="mailto:irs8@finito.me">irs8@finito.me</a> 또는 인스타그램 DM <a href="https://www.instagram.com/winning_fellowship/" target="_blank" rel="noopener">@winning_fellowship</a>으로 보내 주세요.</p>
         </div>
         <div class="faq-list">
-          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1"><span>고연승T 수업을 안 들었어도 지원할 수 있나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a1" role="region" aria-hidden="true"><div><p>네. 2008년생 및 이전 출생이면 누구나 지원할 수 있어요. 수업을 들었는지는 선발에 반영하지 않아요.</p></div></div></div>
-          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2"><span>AI를 한 번도 안 써 봤는데 AI 노선을 골라도 되나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a2" role="region" aria-hidden="true"><div><p>네. 3기에도 AI를 잘 몰랐던 펠로우가 많았어요. 얼마나 잘 쓰는지보다, 풀고 싶은 실제 문제가 있는지를 봐요.</p></div></div></div>
-          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a3"><span>모임은 어디서, 얼마나 자주 하나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a3" role="region" aria-hidden="true"><div><p>첫 모임(12월 28일)과 수료식은 대면이에요. 그 사이에는 두 달에 1~2번 서울에서 직접 만나고(필수), 팀에 따라 더 자주 모일 수 있어요. 나머지는 팀별 온라인으로 진행해요.</p></div></div></div>
-          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a4"><span>비용이 드나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a4" role="region" aria-hidden="true"><div><p>참가비는 고연승T 연구실이 전액 지원해요.</p></div></div></div>
-          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a5"><span>미성년자도 지원할 수 있나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a5" role="region" aria-hidden="true"><div><p>2008년생이면 지원할 수 있어요. 합격하면 보호자 동의를 받아요.</p></div></div></div>
-          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a6"><span>피니토 크루 채용과 관련이 있나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a6" role="region" aria-hidden="true"><div><p>없어요. 펠로우십은 피니토 크루 채용과 별개이고, 채용 전형이나 우대 조건으로 쓰지 않아요.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1"><span>AI를 한 번도 안 써 봤는데 AI 팀을 골라도 되나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a1" role="region" aria-hidden="true"><div><p>네. 얼마나 잘 쓰는지보다, 풀고 싶은 실제 문제가 있는지를 봐요.</p></div></div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2"><span>피니토 크루 채용과 관련이 있나요?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-a2" role="region" aria-hidden="true"><div><p>없어요. 펠로우십은 피니토 크루 채용과 별개이고, 채용 전형이나 우대 조건으로 쓰지 않아요.</p></div></div></div>
         </div>
       </div>
     </section>
 
     <section class="final" id="apply" aria-labelledby="apply-title">
-      <svg class="final-lines" viewBox="0 0 540 300" aria-hidden="true">
-        <path d="M0 150 H200 C250 150 260 60 320 60 H540" stroke="var(--line-ai)" stroke-width="12" fill="none"/>
-        <path d="M0 150 H540" stroke="var(--line-run)" stroke-width="12" fill="none"/>
-        <path d="M200 150 C250 150 260 240 320 240 H540" stroke="var(--line-brand)" stroke-width="12" fill="none"/>
-        <rect x="170" y="120" width="60" height="60" rx="30" fill="var(--ink)" stroke="#fff" stroke-width="6"/>
-      </svg>
+      <div class="final-art" aria-hidden="true"></div>
       <div class="shell">
-        <h2 id="apply-title">12월 28일, <span class="keep">첫 역에서 만나요</span></h2>
-        <p>지원서는 12월 11일(금) 23:59까지 받아요. 2008년생 및 이전 출생이면 누구나 지원할 수 있어요.</p>
-        <a class="ticket" href="https://forms.gle/R5JN2NwmLp9Yz1Kc9" target="_blank" rel="noopener">
-          <b>4기 지원하기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></b>
-          <span>12.11(금) 23:59 마감</span>
-        </a>
+        <h2 id="apply-title"><span>Ride Your</span><span><em>Own Waves</em></span></h2>
+        <p>12월 28일, 첫 모임에서 만나요. 지원서는 <span class="keep">12월 11일(금) 23:59까지</span> 받아요.</p>
+        <a class="ticket" href="https://forms.gle/R5JN2NwmLp9Yz1Kc9" target="_blank" rel="noopener"><b>4기 지원하기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></b><span>12.11(금) 23:59 마감</span></a>
       </div>
     </section>
   </main>
@@ -473,7 +409,7 @@
   <footer class="site-foot">
     <div class="shell">
       <span>위닝 펠로우십 · 고연승T 연구실(피니토)</span>
-      <span>Ride Your Own Waves</span>
+      <span>파도 영상: Mixkit 무료 영상</span>
     </div>
   </footer>
 
@@ -494,6 +430,14 @@
       links.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
       window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+      const nav = document.querySelector('.site-nav');
+      const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 8);
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+      // 지원 버튼: 누르면 빛이 한 번 지나간다(폼은 바로 새 창으로 열림)
+      document.querySelectorAll('.ticket').forEach((t) => t.addEventListener('click', () => {
+        t.classList.remove('is-riding'); void t.offsetWidth; t.classList.add('is-riding');
+      }));
 
       // 자주 묻는 질문: 한 번에 하나만 열기
       const questions = [...document.querySelectorAll('.faq-question')];
@@ -517,33 +461,124 @@
         track.classList.toggle('is-paused', paused);
       });
 
-      if (reduced) return;
+      // 첫 화면 일정 띠
+      const tide = document.querySelector('.tide ol');
+      requestAnimationFrame(() => tide.style.setProperty('--fill', '76%'));
 
-      // 세 노선: 화면에 들어오면 노선 띠가 그어진다
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
-          if (entry.isIntersecting) { entry.target.classList.add('is-lit'); io.unobserve(entry.target); }
-        }), { threshold: 0.5 });
-        document.querySelectorAll('.line-row').forEach((row) => io.observe(row));
-      } else {
-        document.querySelectorAll('.line-row').forEach((row) => row.classList.add('is-lit'));
+      // 실제 서핑 영상을 노랑·검정 두 잉크 점으로 실시간 인쇄한다. 서퍼 둘레는 밝기를 따로 맞춰 늘 보이게 한다.
+      const cv = document.getElementById('hero-dither'), ctx = cv.getContext('2d');
+      const vid = document.createElement('video');
+      Object.assign(vid, { src: 'assets/surf-ride.mp4', muted: true, loop: true, playsInline: true, preload: 'auto' });
+      vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
+      const RATE = .72, PX = 2, BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map((v) => (v + .5) / 16);
+      const INK0 = [7, 11, 16], INK1 = [245, 207, 62];
+      const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+      // 영상 속 서퍼 위치(가로, 세로, 0~1). 0.5초마다 눈으로 잰 값
+      const TRACK = [[0,.48,.46],[.5,.43,.5],[1,.57,.5],[1.5,.62,.37],[2,.7,.4],[2.5,.85,.45],[3,.88,.5],[3.5,.82,.5],[4,.73,.55],[4.5,.62,.47],[4.8,.56,.47]];
+      const trackAt = (t) => { for (let i = 1; i < TRACK.length; i++) if (t <= TRACK[i][0]) { const a = TRACK[i-1], b = TRACK[i], k = ss(0, 1, (t - a[0]) / (b[0] - a[0])); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; } return [.6, .47]; };
+      let cols, rows, o, px, colG, colF, frame, mobile, tmp, born = 0, lastT = -1;
+      let still = reduced, edgeL = .43, lo = .3, hi = .95, llo = .1, lhi = .6;
+      const layout = () => {
+        const r = cv.getBoundingClientRect(); if (!r.width) return;
+        mobile = innerWidth <= 900;
+        const kb = document.querySelector('.hero-copy').getBoundingClientRect(); edgeL = Math.min(.55, Math.max(.4, (kb.left + Math.min(kb.width, document.getElementById('hero-title').scrollWidth + 24)) / r.width));
+        cols = Math.ceil(r.width / PX); rows = Math.ceil(r.height / PX); cv.width = cols; cv.height = rows;
+        const off = document.createElement('canvas'); off.width = cols; off.height = rows; o = off.getContext('2d', { willReadFrequently: true });
+        tmp = new Float32Array(cols * rows);
+        frame = ctx.createImageData(cols, rows); px = new Uint32Array(frame.data.buffer); colG = new Float32Array(cols); colF = new Float32Array(cols);
+      };
+      const rectFor = (t) => {
+        const ar = (vid.videoWidth || 1120) / (vid.videoHeight || 488);
+        if (mobile) { const h = rows * 1.05, w = h * ar, [cx] = trackAt(t); return [Math.min(0, Math.max(cols - w, cols * .5 - w * cx)), -rows * .03, w, h]; }
+        // 데스크톱: 서퍼가 제목 오른쪽에서 출발해 화면 90%까지 가로지르도록 맞춤(오른쪽 끝에 잘리지 않게)
+        const st = edgeL + .03, w2 = cols * (.90 - st) / .51, h = w2 / ar;
+        return [cols * st - .37 * w2, (rows - h) * .4, w2, h];
+      };
+      // 잉크 색을 한 번에 쓰기 위한 32비트 값, 밝기→점 농도 변환표
+      const C0 = ((255 << 24) | (INK0[2] << 16) | (INK0[1] << 8) | INK0[0]) >>> 0, C1 = ((255 << 24) | (INK1[2] << 16) | (INK1[1] << 8) | INK1[0]) >>> 0;
+      const LUTN = 1536, LG = new Float32Array(LUTN), LL = new Float32Array(LUTN);
+      const draw = (now, force) => {
+        if (!cols) return;
+        const t = vid.currentTime || 0;
+        if (!born) born = now;
+        const pin = still ? 2 : (now - born) / 900;
+        // 영상 장면이 그대로면(원본은 초당 약 17장) 다시 찍지 않는다. 처음 찍혀 나오는 동안은 매번 찍는다
+        if (!force && t === lastT && pin > 1.2) return;
+        lastT = t;
+        const [x0, y0, w, h] = rectFor(t), [cx, cy] = trackAt(t);
+        px.fill(C0);
+        const ax = Math.max(0, Math.floor(x0)), ay = Math.max(0, Math.floor(y0)), bx = Math.min(cols, Math.ceil(x0 + w)), by = Math.min(rows, Math.ceil(y0 + h));
+        if (bx <= ax || by <= ay) { ctx.putImageData(frame, 0, 0); return; }
+        const rw = bx - ax, rh = by - ay;
+        o.fillStyle = '#000'; o.fillRect(0, 0, cols, rows); o.drawImage(vid, x0, y0, w, h);
+        const d = o.getImageData(ax, ay, rw, rh).data, n = rw * rh;
+        for (let i = 0, k = 0; i < n; i++, k += 4) tmp[i] = (0.2126 * d[k] + 0.7152 * d[k+1] + 0.0722 * d[k+2]) / 255;
+        // 밝기 기준: 전체(천천히 따라감) + 서퍼 둘레(따로)
+        const sx = x0 + cx * w, sy = y0 + cy * h, rx = w * .1, ry = h * .34;
+        const H = new Uint32Array(64), L = new Uint32Array(64); let cn = 0, cl = 0;
+        for (let y = 0; y < rh; y += 3) for (let x = 0; x < rw; x += 3) {
+          const b = Math.min(63, tmp[y * rw + x] * 64 | 0); H[b]++; cn++;
+          if (Math.abs(x + ax - sx) < rx && Math.abs(y + ay - sy) < ry) { L[b]++; cl++; } }
+        const pct = (A, c, p) => { let a = 0; for (let k = 0; k < 64; k++) { a += A[k]; if (a >= c * p) return k / 64; } return 1; };
+        const k2 = born === now ? 1 : .1;
+        lo += (pct(H, cn, .08) - lo) * k2; hi += (Math.max(pct(H, cn, .995), lo + .25) - hi) * k2;
+        if (cl) { llo += (pct(L, cl, .12) - llo) * k2; lhi += (Math.max(pct(L, cl, .8), llo + .18) - lhi) * k2; }
+        for (let j = 0; j < LUTN; j++) { const v = j / 1024; LG[j] = Math.pow(ss(lo, hi, v), 1.35); LL[j] = ss(llo, lhi, v); }
+        // 점을 찍을 가로 범위: 데스크톱은 글이 끝나는 곳부터
+        const xs = mobile ? ax : Math.max(ax, Math.floor(edgeL * cols)), xl = xs - ax, xw = bx - xs;
+        if (xw <= 0) { ctx.putImageData(frame, 0, 0); return; }
+        for (let x = 0; x < xw; x++) { const gx = x + xs, u = gx / cols, dx = (gx - sx) / rx;
+          colG[x] = Math.exp(-dx * dx * 1.1);
+          colF[x] = (mobile ? 1 : ss(edgeL, edgeL + .12, u) * ss(1, .93, (gx - x0) / w)) * ss(0, .12, pin * 1.25 - u); }
+        const R = 4, W = 2 * R + 1;
+        for (let y = 0; y < rh; y++) {
+          const gy = y + ay, vy = (gy - y0) / h;
+          const fy = ss(-.02, .2, vy) * ss(1.02, .82, vy) * (mobile ? ss(0, .1, gy / rows) * ss(1, .8, gy / rows) : ss(0, .07, gy / rows) * ss(.88, .76, gy / rows));
+          if (fy <= 0) continue;
+          const dy = (gy - sy) / ry, gyw = Math.exp(-dy * dy * 1.1), row = y * rw, out = gy * cols + xs, brow = (gy & 3) * 4;
+          let acc = 0; for (let x = xl - R; x <= xl + R; x++) acc += tmp[row + Math.min(rw - 1, Math.max(0, x))];
+          for (let x = 0; x < xw; x++) {
+            const lx = x + xl, tv = tmp[row + lx], L0 = tv + 1.8 * (tv - acc / W);
+            acc += tmp[row + Math.min(rw - 1, lx + R + 1)] - tmp[row + Math.max(0, lx - R)];
+            const j = L0 <= 0 ? 0 : L0 >= 1.499 ? LUTN - 1 : (L0 * 1024) | 0;
+            const vg = LG[j], g = colG[x] * gyw;
+            const v = (vg + (LL[j] - vg) * g) * fy * colF[x];
+            if (v > BAYER[brow + ((x + xs) & 3)]) px[out + x] = C1;
+          }
+        }
+        ctx.putImageData(frame, 0, 0);
+      };
+      layout();
+      let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); draw(performance.now(), true); }, 150); });
+      // 움직임 줄이기, 또는 자동 재생이 막힌 경우(휴대폰 절전 모드 등): 서퍼가 잘 보이는 한 장면으로 멈춘다
+      const showStill = () => { still = true; vid.pause(); vid.addEventListener('seeked', () => draw(performance.now(), true), { once: true }); if (vid.readyState >= 1) vid.currentTime = 1.6; else vid.addEventListener('loadedmetadata', () => { vid.currentTime = 1.6; }, { once: true }); };
+      if (reduced) showStill();
+      else {
+        vid.playbackRate = RATE; vid.addEventListener('loadedmetadata', () => { vid.playbackRate = RATE; });
+        vid.play().catch(showStill);
+        let onScreen = true; new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (still) return; onScreen ? vid.play().catch(() => {}) : vid.pause(); }).observe(cv);
+        let last = 0; const loop = (now) => { if (!still && onScreen && vid.readyState >= 2 && !document.hidden && now - last > 33) { draw(now); last = now; } requestAnimationFrame(loop); };
+        requestAnimationFrame(loop);
+        document.addEventListener('visibilitychange', () => { if (!still) document.hidden ? vid.pause() : vid.play().catch(() => {}); });
       }
 
-      // 운행 안내: 스크롤한 만큼 노선이 채워진다
+
+      if (reduced) return;
+
+      // 일정: 스크롤한 만큼 선이 채워진다
       const stations = document.getElementById('stations');
-      const stationItems = [...stations.querySelectorAll('.station')];
+      const stationItems = [...stations.querySelectorAll('.step')];
       let ticking = false;
       const update = () => {
         ticking = false;
         const r = stations.getBoundingClientRect();
-        const reach = window.innerHeight * 0.6;
-        const p = Math.min(1, Math.max(0, (reach - r.top) / r.height));
+        const p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
         stations.style.setProperty('--p', p.toFixed(3));
         const filled = p * stations.offsetHeight;
         stationItems.forEach((item) => item.classList.toggle('is-passed', item.offsetTop <= filled + 8));
       };
       stations.style.setProperty('--p', '0');
-      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
       update();
     })();
   </script>

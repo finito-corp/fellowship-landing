@@ -66,12 +66,24 @@ class LandingBrowserBehaviorTests(unittest.TestCase):
         questions.nth(1).click()
         self.assertEqual(self.page.locator("#faq-a2").get_attribute("aria-hidden"), "true")
 
-    def test_route_map_switches_between_horizontal_and_vertical(self) -> None:
-        self.assertTrue(self.page.locator(".route-map.vertical").is_visible())
-        self.assertFalse(self.page.locator(".route-map.horizontal").is_visible())
+    def test_hero_schedule_runs_across_on_desktop_and_down_on_mobile(self) -> None:
+        columns = "getComputedStyle(document.querySelector('.tide ol')).gridTemplateColumns.split(' ').length"
+        self.assertEqual(self.page.evaluate(columns), 1)
         self.page.set_viewport_size({"width": 1280, "height": 800})
-        self.assertTrue(self.page.locator(".route-map.horizontal").is_visible())
-        self.assertFalse(self.page.locator(".route-map.vertical").is_visible())
+        self.assertEqual(self.page.evaluate(columns), 5)
+
+    def test_hero_surf_video_is_drawn_as_dots(self) -> None:
+        self.page.set_viewport_size({"width": 1280, "height": 800})
+        self.page.goto(self.url)
+        self.page.wait_for_timeout(2500)
+        lit = self.page.evaluate("""() => {
+            const c = document.getElementById('hero-dither');
+            const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+            let n = 0;
+            for (let i = 0; i < d.length; i += 4) if (d[i] > 200) n++;
+            return n / (d.length / 4);
+        }""")
+        self.assertGreater(lit, 0.02)
 
     def test_visible_links_and_buttons_meet_the_minimum_target_height(self) -> None:
         for width in (320, 390, 1280):
