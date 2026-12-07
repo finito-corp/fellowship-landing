@@ -72,13 +72,13 @@ class StaticReleaseValidationTests(unittest.TestCase):
             "12.21(월)",
             "12월 28일(월) 첫 대면 모임부터 6개월",
             "2008년생까지 누구나",
-            "고연승T 수업을 안 들었어도 지원할 수 있어요",
-            "대학생도 돼요",
-            "서울 대면 모임 있어요",
-            "두 달에 1~2번 서울에서 직접 만나요(필수)",
-            "고연승T 연구실이 전액 지원해요.",
+            "고연승T 수업을 안 들었어도 지원할 수 있습니다",
+            "대학생도 됩니다",
+            "서울 대면 모임 있습니다",
+            "두 달에 1~2번 서울에서 직접 만납니다(필수)",
+            "고연승T 연구실이 전액 지원합니다.",
             "피니토 크루 채용과 별개",
-            "합격하면 보호자 동의를 받아요.",
+            "합격하면 보호자 동의를 받습니다.",
             "irs8@finito.me",
             "@winning_fellowship",
         )
@@ -92,6 +92,40 @@ class StaticReleaseValidationTests(unittest.TestCase):
             "최소 5명", "최대 10명", "격주 90분", "8/31", "11/22",
         )
         for phrase in prohibited:
+            self.assertNotIn(phrase, index)
+
+    def test_cohort_rows_photos_and_formal_speech(self) -> None:
+        index = read("index.html")
+        # 기수 칸: 1·2·3기 세 줄, 줄마다 달라진 점과 진행 순서, 게임 칸은 3기 줄 안(hyun 2026-12-07).
+        rows = re.findall(r'<article class="cohort">(.*?)</article>', index, re.S)
+        self.assertEqual(len(rows), 3)
+        for row in rows:
+            self.assertEqual(len(re.findall(r"<h3>", row)), 1)
+            self.assertIn('class="grow"', row)
+            self.assertIn("이렇게 진행했습니다", row)
+        self.assertIn('id="works"', rows[2])
+        # 사진은 hyun이 고른 4장만 쓴다(2026-12-07). 다른 그림이 들어오면 실패.
+        images = re.findall(r'<img\b[^>]*>', index)
+        sources = sorted(re.search(r'src="([^"]+)"', tag).group(1) for tag in images)
+        self.assertEqual(sources, [
+            "assets/cohort1-graduation.webp", "assets/cohort1-mountain.webp",
+            "assets/cohort2-aisalon.webp", "assets/cohort2-marathon.webp",
+        ])
+        for tag in images:
+            self.assertRegex(tag, r'alt="[^"]{10,}"')
+            self.assertIn('loading="lazy"', tag)
+            self.assertRegex(tag, r'width="\d+" height="\d+"')
+        for source in sources:
+            data = (ROOT / source).read_bytes()
+            self.assertLess(len(data), 200_000)
+            self.assertNotIn(b"EXIF", data)
+            self.assertNotIn(b"XMP ", data)
+        # 말투는 입니다체. 후기·질문 글을 뺀 곳에 해요체 끝맺음이 없어야 한다.
+        body = re.sub(r'<article class="review-card">.*?</article>', "", index, flags=re.S)
+        body = re.sub(r'<p class="ask">.*?</p>|<button class="faq-question".*?</button>', "", body, flags=re.S)
+        self.assertEqual(re.findall(r'[가-힣]+(?:해요|어요|아요|돼요|봐요|예요|에요|세요|나요|워요)(?=[.?!<," ])', body), [])
+        # 기록과 달라 지운 표현이 돌아오면 실패.
+        for phrase in ("끝까지 만들었습니다", "두 펠로우 모두", "주차별", "정기적으로 만나", "경제 뉴스", "처음 배웠"):
             self.assertNotIn(phrase, index)
 
     def test_reviews_stay_verbatim(self) -> None:
