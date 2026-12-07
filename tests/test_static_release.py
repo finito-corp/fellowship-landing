@@ -94,17 +94,41 @@ class StaticReleaseValidationTests(unittest.TestCase):
         for phrase in prohibited:
             self.assertNotIn(phrase, index)
 
-    def test_eight_approved_reviews_stay_verbatim(self) -> None:
+    def test_reviews_stay_verbatim(self) -> None:
         index = read("index.html")
-        # 후기 한 줄(첫 화면 아래) 1개 + 후기 목록 7개 = 승인 원문 8개, 겹치지 않음
+        # 후기 한 줄(첫 화면 아래) 1개 + 후기 목록 12개(1·2기 글 7개 + 2기 수료 영상에서 옮긴 말 4개 + 3기 1개) = 13개, 겹치지 않음
         listed = re.findall(r'<article class="review-card"><blockquote>(.*?)</blockquote>', index, re.S)
         voice = re.findall(r'<section class="voice".*?<blockquote>(.*?)</blockquote>', index, re.S)
-        self.assertEqual(len(listed), 7)
+        self.assertEqual(len(listed), 12)
+        self.assertEqual(index.count("· 2기 수료 영상에서</footer>"), 4)
         self.assertEqual(len(voice), 1)
-        self.assertEqual(len(set(listed + voice)), 8)
+        self.assertEqual(len(set(listed + voice)), 13)
         self.assertIn("체력뿐 아니라 마음까지 단단해진 시간이었습니다.", listed[0])
         self.assertIn("무에서 유(팔로워 100명)를 만들어내며", index)
         self.assertNotIn('class="review-card" aria-hidden', index)
+
+    def test_cohort_3_games_link_out_with_play_videos_and_surname_only_credit(self) -> None:
+        index = read("index.html")
+        # 3기 게임 두 칸: 새 창 링크, webm 먼저(CI 브라우저는 H.264 못 틂), 자동 재생 속성 없음, 만든 사람은 성만(hyun 2026-12-07)
+        for href in ("https://obstruo.pages.dev/play", "https://pocket-keycap.pages.dev/"):
+            self.assertIn(f'<a class="work" href="{href}" target="_blank" rel="noopener" aria-label="', index)
+        videos = re.findall(r'<video class="work-video"(.*?)</video>', index, re.S)
+        self.assertEqual(len(videos), 2)
+        for video in videos:
+            self.assertIn(" muted ", video)
+            self.assertIn(" playsinline ", video)
+            self.assertNotIn("autoplay", video)
+            self.assertLess(video.index('type="video/webm"'), video.index('type="video/mp4"'))
+        # 만든 사람은 성 한 글자 + ○○ 꼴로만 적는다(실명 금지)
+        credits = re.findall(r'<span class="work-by">(.*?)</span>', index)
+        self.assertEqual(len(credits), 2)
+        for credit in credits:
+            self.assertRegex(credit, r"^[가-힣]○○ · 3기$")
+        # 게임 주소 말고 새 외부 링크가 몰래 들어오지 않게 한다
+        external = set(re.findall(r'href="(https?://[^"]+)"', index)) - {FORM_URL}
+        allowed_hosts = ("https://obstruo.pages.dev/", "https://pocket-keycap.pages.dev/", "https://www.instagram.com/", "https://instagram.com/")
+        for link in external:
+            self.assertTrue(link.startswith(allowed_hosts), link)
 
     def test_retired_cohort_3_application_routes_redirect_to_the_landing(self) -> None:
         for path, target in (("apply/index.html", "../"), ("apply/complete/index.html", "../../")):
