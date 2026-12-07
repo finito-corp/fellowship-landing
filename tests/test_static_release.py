@@ -94,14 +94,15 @@ class StaticReleaseValidationTests(unittest.TestCase):
         for phrase in prohibited:
             self.assertNotIn(phrase, index)
 
-    def test_nine_reviews_stay_verbatim(self) -> None:
+    def test_reviews_stay_verbatim(self) -> None:
         index = read("index.html")
-        # 후기 한 줄(첫 화면 아래) 1개 + 후기 목록 8개(1·2기 7개 + 3기 1개) = 원문 9개, 겹치지 않음
+        # 후기 한 줄(첫 화면 아래) 1개 + 후기 목록 12개(1·2기 글 7개 + 2기 수료 영상에서 옮긴 말 4개 + 3기 1개) = 13개, 겹치지 않음
         listed = re.findall(r'<article class="review-card"><blockquote>(.*?)</blockquote>', index, re.S)
         voice = re.findall(r'<section class="voice".*?<blockquote>(.*?)</blockquote>', index, re.S)
-        self.assertEqual(len(listed), 8)
+        self.assertEqual(len(listed), 12)
+        self.assertEqual(index.count("· 2기 수료 영상에서</footer>"), 4)
         self.assertEqual(len(voice), 1)
-        self.assertEqual(len(set(listed + voice)), 9)
+        self.assertEqual(len(set(listed + voice)), 13)
         self.assertIn("체력뿐 아니라 마음까지 단단해진 시간이었습니다.", listed[0])
         self.assertIn("무에서 유(팔로워 100명)를 만들어내며", index)
         self.assertNotIn('class="review-card" aria-hidden', index)
