@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>위닝 펠로우십 4기 | 해보고 싶던 일, 누구랑 시작할래?</title>
-  <meta name="description" content="운동·AI·브랜딩 세 팀 중 한 곳에서 6개월 동안 해보고 싶던 일을 같이 시작합니다. 2008년생까지 누구나, 대학생도 됩니다. 고연승T 수업을 안 들었어도 지원할 수 있습니다. 12월 11일(금) 23:59 마감.">
+  <meta name="description" content="운동·AI·브랜딩 세 팀 중 한 곳에서 6개월 동안 해보고 싶던 일을 같이 시작합니다. 2008년생까지 누구나 지원할 수 있고, 대학생이나 고연승T 수업을 듣지 않은 분도 지원할 수 있습니다. 마감은 12월 11일(금) 23:59입니다.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="위닝 펠로우십 4기 | 해보고 싶던 일, 누구랑 시작할래?">
   <meta property="og:description" content="운동·AI·브랜딩 세 팀 중 한 곳에서 6개월. 참가비 없음. 12월 11일(금) 23:59 마감.">
@@ -43,7 +43,7 @@
     a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
     img, svg, canvas { display: block; }
     .keep { white-space: nowrap; }
-    p, dd, blockquote, .faq-question span { text-wrap: pretty; }
+    p, dd, li, figcaption, blockquote, .faq-question span { text-wrap: pretty; }
     h1, h2, h3 { text-wrap: balance; }
     .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 var(--gutter); }
     .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 50; padding: .75rem 1rem; border-radius: 8px; background: var(--sun); color: var(--deep); font-weight: 700; }
@@ -87,7 +87,9 @@
     .ticket::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .55) 48%, transparent 66%); transform: translateX(-110%); pointer-events: none; }
     body[data-motion="normal"] .ticket.is-riding::after { animation: sweep 800ms var(--ease) both; }
     @keyframes sweep { to { transform: translateX(110%); } }
-    .who { margin-top: 1.125rem; font-size: .875rem; color: var(--foam-dim); }
+    .who { margin: 1.125rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .875rem; line-height: 1.6; color: var(--foam-dim); }
+    .who li { position: relative; padding-left: .75rem; }
+    .who li::before { content: ""; position: absolute; left: 0; top: .7em; width: 4px; height: 4px; border-radius: 50%; background: var(--sun); }
 
     .tide { padding-bottom: 2rem; }
     .tide ol { list-style: none; padding: 1.25rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr) 1.6fr; border-top: 1px solid var(--rule); position: relative; }
@@ -144,7 +146,6 @@
     .origin { margin-top: clamp(2.5rem, 5vw, 3.5rem); max-width: 52rem; }
     .origin blockquote { font-size: clamp(1.1875rem, 1.9vw, 1.5rem); line-height: 1.75; font-weight: 500; }
     .origin blockquote em { font-style: normal; color: var(--sun); }
-    .origin figcaption { margin-top: 1rem; font-size: .875rem; color: var(--foam-dim); }
     .cohorts { margin-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--rule); }
     .cohort { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); padding: clamp(2.5rem, 5vw, 4rem) 0; border-bottom: 1px solid var(--rule); }
     .cohort-text h3 { font-family: "Paperlogy", sans-serif; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.1; color: var(--sun); }
@@ -218,12 +219,12 @@
     /* 마지막 칸 */
     .final { --art-w: 576px; --art-ar: 288 / 197; position: relative; overflow: hidden; padding: clamp(6rem, 12vw, 10rem) 0; border-top: 1px solid var(--rule); isolation: isolate; }
     .final-art { position: absolute; z-index: -1; right: 0; top: 50%; width: min(var(--art-w), 54vw); aspect-ratio: var(--art-ar); transform: translateY(-50%); background: url("assets/surf-dither.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+    .final-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; transition: opacity 600ms var(--ease); }
+    .final-art.is-live canvas { opacity: 1; }
     .final h2 { font-family: "Paperlogy", sans-serif; font-weight: 700; font-size: clamp(2.75rem, 6.4vw, 6rem); line-height: 1.04; letter-spacing: -0.03em; }
     .final h2 span { display: block; }
     .final h2 em { font-style: normal; color: var(--sun); }
     .final p { margin-top: 1.5rem; max-width: 30rem; font-size: 1.0625rem; line-height: 1.75; color: var(--foam-dim); }
-    .site-foot { border-top: 1px solid var(--rule); padding: 2rem 0; font-size: .8125rem; color: var(--foam-dim); }
-    .site-foot .shell { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
     @media (max-width: 1080px) {
       .spot { grid-template-columns: minmax(8rem, 1fr) minmax(0, 2.4fr); }
@@ -310,9 +311,9 @@
       <div class="shell hero-stage">
         <div class="hero-copy">
           <h1 id="hero-title"><span>해보고 싶던 일,</span><span><em>누구랑</em> 시작할래?</span></h1>
-          <p class="lede">새 친구도 만나고, 혼자라서 미뤄 둔 일도 같이 시작합니다. <b class="keep">운동·AI·브랜딩,</b> 세 팀 중 한 곳에서 6개월 동안 자신만의 파도를 <span class="keep">타 봅니다.</span> 참가비는 없고, 팀 활동비와 AI 도구 구독료까지 <span class="keep">연구실이 지원합니다.</span></p>
+          <p class="lede">새 친구도 만나고, 혼자라서 미뤄 둔 일도 같이 시작합니다. <b class="keep">운동·AI·브랜딩,</b> 세 팀 중 <span class="keep">한 곳에서</span> 6개월 동안 자신만의 파도를 <span class="keep">타 봅니다.</span> 참가비는 없고, 팀 활동비와 AI 도구 구독료까지 <span class="keep">연구실이 지원합니다.</span></p>
           <a class="ticket" href="https://forms.gle/R5JN2NwmLp9Yz1Kc9" target="_blank" rel="noopener"><b>4기 지원하기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></b><span>12.11(금) 23:59 마감</span></a>
-          <p class="who">2008년생까지 누구나, <span class="keep">대학생도 됩니다</span> · 고연승T <span class="keep">수업을 안 들었어도 됩니다</span> · <span class="keep">서울 대면 모임 있습니다</span></p>
+          <ul class="who"><li>2008년생까지 누구나 지원할 수 있습니다.</li><li>대학생이나 고연승T 수업을 듣지 않은 분도 지원할 수 있습니다.</li><li>서울에서 직접 만나는 모임이 있습니다.</li></ul>
         </div>
       </div>
       <div class="shell tide">
@@ -346,7 +347,7 @@
           <article class="spot run">
             <h3 class="spot-name">운동</h3>
             <div>
-              <p class="spot-lead">운동 하나를 정해 팀과 같이 꾸준히 합니다</p>
+              <p class="spot-lead">운동 하나를 정해 팀과 함께 꾸준히 이어 갑니다.</p>
               <p class="ask"><b>지원서 질문</b>계획을 못 지키는 주에는 어떤 짧은 루틴으로 이어 가겠나요?</p>
             </div>
             <p class="past"><strong>1·2기 펠로우들의 운동 기록</strong>러닝 코스를 같이 뛰고, 겨울에는 산 정상까지 올랐습니다.</p>
@@ -354,7 +355,7 @@
           <article class="spot ai">
             <h3 class="spot-name">AI</h3>
             <div>
-              <p class="spot-lead">AI로 내 문제 하나를 풀어 봅니다. 처음 써도 됩니다</p>
+              <p class="spot-lead">AI로 내 문제 하나를 풀어 봅니다. AI를 처음 써 봐도 괜찮습니다.</p>
               <p class="ask"><b>지원서 질문</b>어떤 실제 문제를 풀고, 결과가 나아졌는지 무엇과 비교하겠나요?</p>
             </div>
             <p class="past"><strong>3기 펠로우들의 AI 기록</strong>코딩도 게임 제작도 처음이던 두 펠로우가 3기 동안 게임을 하나씩 만들었습니다.<a href="#works">두 게임 직접 해 보기 ↓</a></p>
@@ -362,7 +363,7 @@
           <article class="spot brand">
             <h3 class="spot-name">브랜딩</h3>
             <div>
-              <p class="spot-lead">내 콘텐츠를 올리고, 반응을 보며 다음 편을 고칩니다</p>
+              <p class="spot-lead">내 콘텐츠를 올리고, 반응을 보며 다음 편을 고쳐 갑니다.</p>
               <p class="ask"><b>지원서 질문</b>누구에게 어떤 첫 콘텐츠를 보여 주고, 어떤 반응을 보면 다음 편을 바꾸겠나요?</p>
             </div>
             <p class="past"><strong>1기 펠로우들의 브랜딩 기록</strong>학과를 알리는 콘텐츠와 영상을 만들어 올렸습니다.</p>
@@ -377,10 +378,10 @@
           <h2 id="route-title">일정과 <span class="keep">모임 방식</span></h2>
           <dl class="facts">
             <div><dt>운영</dt><dd>수능 영어 고연승T의 연구실(피니토)이 운영합니다.</dd></div>
-            <div><dt>대상</dt><dd>2008년생까지 누구나, 대학생도 됩니다. 고연승T 수업을 듣지 않았어도 됩니다.</dd></div>
-            <div><dt>기간</dt><dd>12월 28일(월) 첫 대면 모임부터 6개월</dd></div>
-            <div><dt>모임</dt><dd>두 달에 1~2번 서울에서 직접 만납니다(필수). 팀에 따라 더 자주 모일 수 있고, 나머지는 팀별 온라인입니다.</dd></div>
-            <div><dt>참가비</dt><dd>고연승T 연구실이 전액 지원합니다.</dd></div>
+            <div><dt>대상</dt><dd>2008년생까지 누구나 지원할 수 있습니다. 대학생이나 고연승T 수업을 듣지 않은 분도 지원할 수 있습니다.</dd></div>
+            <div><dt>기간</dt><dd>12월 28일(월) 첫 모임부터 6개월 동안 활동합니다.</dd></div>
+            <div><dt>모임</dt><dd>두 달에 1~2번은 서울에서 직접 만나며, 이 모임은 꼭 참석해야 합니다. 팀에 따라 더 자주 만날 수 있고, 그 밖의 활동은 팀별로 온라인에서 합니다.</dd></div>
+            <div><dt>참가비</dt><dd>없습니다. 고연승T 연구실이 전액 지원합니다.</dd></div>
             <div><dt>활동 지원</dt><dd>팀 활동비, 피니토 사무실 회의실·라운지 사용, AI 도구 구독료를 지원합니다.</dd></div>
             <div><dt>동료 리뷰</dt><dd>동료들과 서로의 결과물을 직접 보고 의견을 나눕니다.</dd></div>
           </dl>
@@ -391,9 +392,9 @@
             <li class="step"><time datetime="2026-12-14">12.14(월)</time><h3>면접 안내</h3><p>서류를 검토한 뒤 면접 대상자에게 시간을 안내합니다.</p></li>
             <li class="step"><time datetime="2026-12-16">12.16(수)~12.18(금)</time><h3>화상 면접</h3><p>지원서에서 고른 날짜 중 하루에 만납니다.</p></li>
             <li class="step"><time datetime="2026-12-21">12.21(월)</time><h3>최종 결과</h3><p>합격 여부를 따로 연락드립니다. 미성년자는 합격하면 보호자 동의를 받습니다.</p></li>
-            <li class="step hub"><time datetime="2026-12-28">12.28(월)</time><h3>첫 대면 모임</h3><p>서울에서 다 같이 만나고, 세 팀으로 나뉘어 출발합니다.</p><div class="chips"><span class="chip run">운동</span><span class="chip ai">AI</span><span class="chip brand">브랜딩</span></div></li>
-            <li class="step"><span class="when">6개월</span><h3>팀별 활동</h3><p>직접 목표를 세우고 해 본 뒤, 돌아온 반응을 동료와 살펴보고 다음엔 다르게 해 봅니다.</p></li>
-            <li class="step"><span class="when">6개월 뒤</span><h3>수료식</h3><p>처음처럼 대면으로 모여 마무리합니다.</p></li>
+            <li class="step hub"><time datetime="2026-12-28">12.28(월)</time><h3>첫 모임</h3><p>서울에서 다 같이 만난 뒤, 세 팀으로 나뉘어 활동을 시작합니다.</p><div class="chips"><span class="chip run">운동</span><span class="chip ai">AI</span><span class="chip brand">브랜딩</span></div></li>
+            <li class="step"><span class="when">6개월</span><h3>팀별 활동</h3><p>직접 세운 목표를 실제로 해 보고, 돌아온 반응을 동료와 살펴본 뒤 다음 시도를 바꿉니다.</p></li>
+            <li class="step"><span class="when">6개월 뒤</span><h3>수료식</h3><p>첫 모임처럼 서울에서 다시 만나 6개월을 마무리합니다.</p></li>
           </ol>
           <p class="route-note">일정은 운영 상황에 따라 바뀔 수 있습니다. 바뀌면 지원서에 적은 연락처로 한 분씩 안내합니다.</p>
         </div>
@@ -407,7 +408,6 @@
         </div>
         <figure class="origin">
           <blockquote>사람은 누구나 자신만의 파도가 있습니다. 지금까지는 ‘수능’이라는 하나의 파도를 타는 데 온 힘을 쏟아 왔지만, 정작 그 이후에 밀려오는 파도들을 잘 타도록 도와주는 곳은 없었습니다. <em>위닝 펠로우십은 그 다음 파도를, 학생이 스스로 타낼 수 있도록 곁에서 함께하려 시작했습니다.</em></blockquote>
-          <figcaption>위닝 펠로우십 초대장에서</figcaption>
         </figure>
         <div class="cohorts">
           <article class="cohort">
@@ -415,7 +415,7 @@
               <h3>1기</h3><p class="when">2025년 12월 ~ 2026년 2월</p>
               <p class="cohort-lead">커리어·글로벌·라이프 세 갈래로 팀을 꾸려, 팀마다 정한 일을 직접 해 봤습니다.</p>
               <div class="grow"><h4>처음 시작한 기수</h4><ul><li><b>면접 없이 시작</b>지원서만 보고 함께할 사람을 정했습니다.</li><li><b>수료식에서 발표·시상</b>2월 10일 수료식에서 팀별로 해 온 일을 발표하고 시상했습니다.</li></ul></div>
-              <p class="how"><b>이렇게 진행했습니다</b>2025년 12월 29일 발대식으로 시작했습니다. 팀마다 매주 인스타그램에 활동을 올리기로 정하고 활동했고, 2월 8일까지 활동 보고서를 냈습니다.</p>
+              <p class="how"><b>이렇게 진행했습니다</b>2025년 12월 29일 발대식으로 시작했습니다. 팀마다 매주 인스타그램에 활동을 올리기로 정했고, 2월 8일까지 활동 보고서를 냈습니다.</p>
             </div>
             <div class="cohort-proof">
               <div class="shots"><figure><img src="assets/cohort1-mountain.webp" width="1020" height="595" loading="lazy" decoding="async" alt="눈 쌓인 산 정상에서 위닝 펠로우십 현수막을 든 1기 펠로우들"><figcaption>Flow Crew, 겨울 산 정상에서</figcaption></figure><figure><img src="assets/cohort1-graduation.webp" width="1200" height="750" loading="lazy" decoding="async" alt="강의실에서 위닝 펠로우십 현수막을 들고 모인 1기 펠로우들"><figcaption>2026년 2월 10일, 1기 수료식</figcaption></figure></div>
@@ -426,7 +426,7 @@
             <div class="cohort-text">
               <h3>2기</h3><p class="when">2026년 3월 ~ 6월</p>
               <p class="cohort-lead">작은 팀을 꾸려 12주 동안 브랜딩, 영어 회화, 운동, 교육을 주제로 활동했습니다.</p>
-              <div class="grow"><h4>1기보다 달라진 점</h4><ul><li><b>더 길게</b>활동 기간을 12주로 늘렸습니다.</li><li><b>바깥에 연 행사</b>연구실이 펠로우가 아닌 대학생에게도 연 AI 살롱에서 함께 실습했고, Flow Crew는 자선 마라톤 대회에 나갔습니다.</li><li><b>기수가 섞인 모임</b>1기와 2기가 한자리에서 만났습니다.</li></ul></div>
+              <div class="grow"><h4>1기보다 달라진 점</h4><ul><li><b>더 길게</b>활동 기간을 12주로 늘렸습니다.</li><li><b>바깥과 함께한 활동</b>펠로우가 아닌 대학생도 참가한 AI 살롱에서 함께 실습했고, Flow Crew는 자선 마라톤 대회에 나갔습니다.</li><li><b>1기와 만난 자리</b>6월에는 1기와 2기가 한자리에 모였습니다.</li></ul></div>
               <p class="how"><b>이렇게 진행했습니다</b>2026년 3월 6일 발대식으로 시작해 4월 10일 AI 살롱, 4월 11일 자선 마라톤, 6월 19일 1·2기 모임으로 이어졌습니다. 수다디와 브릿지팀은 수료 영상으로 활동을 정리했습니다.</p>
             </div>
             <div class="cohort-proof">
@@ -438,7 +438,7 @@
             <div class="cohort-text">
               <h3>3기</h3><p class="when">2026년 8월 ~ 11월</p>
               <p class="cohort-lead">해 보고 싶던 일을 AI와 함께 실제로 해 봤습니다. 무엇을 만들지는 각자 정했습니다.</p>
-              <div class="grow"><h4>2기보다 달라진 점</h4><ul><li><b>팀 과제에서 내 주제로</b>팀이 함께 내는 결과물 대신, 각자 정한 주제로 자기 결과물을 만들었습니다.</li><li><b>2주마다 서로 해 보기</b>10월부터 2주마다 온라인으로 모여, 서로의 게임을 직접 해 보고 의견을 나눴습니다.</li><li><b>누구나 해 볼 수 있는 결과물</b>만든 게임을 웹에 공개했습니다.</li></ul></div>
+              <div class="grow"><h4>2기보다 달라진 점</h4><ul><li><b>팀 과제에서 내 주제로</b>팀이 함께 내는 결과물 대신, 각자 정한 주제로 자기 결과물을 만들었습니다.</li><li><b>2주마다 동료 리뷰</b>10월부터 2주마다 온라인으로 모여 서로의 게임을 직접 해 보고 의견을 나눴습니다.</li><li><b>웹에 공개한 결과물</b>만든 게임을 웹에 올려, 누구나 바로 해 볼 수 있습니다.</li></ul></div>
               <p class="how"><b>이렇게 진행했습니다</b>8월에는 AI를 각자 일상의 한 장면에 써 보고 돌아온 반응을 적어 냈고, AI 코딩 도구 쓰는 법을 영상으로 익혔습니다. 10월부터는 매주 만든 것과 막힌 점을 글로 공유했고, 11월에 결과물을 냈습니다.</p>
             </div>
             <div class="cohort-proof">
@@ -460,7 +460,7 @@
             </div>
           </article>
         </div>
-        <p class="next-wave"><b>4기는 여기서 이어집니다.</b> 기간은 6개월로 길어졌고, 운동·AI·브랜딩 세 팀이 함께 출발합니다. <a href="#route">일정과 모임 방식 보기 ↑</a></p>
+        <p class="next-wave"><b>4기는 세 팀으로 시작합니다.</b> 운동·AI·브랜딩 팀이 6개월 동안 활동합니다. <a href="#route">일정과 모임 방식 보기 ↑</a></p>
 
       </div>
     </section>
@@ -512,12 +512,6 @@
     </section>
   </main>
 
-  <footer class="site-foot">
-    <div class="shell">
-      <span>위닝 펠로우십 · 수능 영어 고연승T의 연구실(피니토)</span>
-      <span>파도 영상: Mixkit 무료 영상</span>
-    </div>
-  </footer>
 
   <script>
     (() => {
@@ -678,6 +672,57 @@
       stations.style.setProperty('--p', '0');
       addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
       update();
+    })();
+    (() => {
+      // 마지막 화면: 첫 화면과 같은 서핑 영상을 노랑·검정 점으로 찍어 움직이게 한다. 못 틀거나 움직임 줄이기 설정이면 정지 그림 그대로.
+      const art = document.querySelector('.final-art');
+      if (!art || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      const W = 288, H = 197, c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d', { willReadFrequently: true }); if (!g) return;
+      const v = document.createElement('video');
+      const mp4 = v.canPlayType('video/mp4; codecs="avc1.42E01E"');
+      Object.assign(v, { src: mp4 ? 'assets/surf-ride.mp4' : 'assets/surf-ride.webm', muted: true, loop: true, playsInline: true, preload: 'none' });
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      const B = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map((n) => (n + .5) / 16);
+      const TR = [[0,.48],[.5,.43],[1,.57],[1.5,.62],[2,.7],[2.5,.85],[3,.88],[3.5,.82],[4,.73],[4.5,.62],[4.8,.56]];
+      const cxAt = (t) => { for (let i = 1; i < TR.length; i++) if (t <= TR[i][0]) { const a = TR[i-1], b = TR[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); } return .56; };
+      let on = false, dead = false, raf = 0, last = -1, lastAt = 0, lo = .3, hi = .95; const HG = new Uint32Array(64); const LM = new Float32Array(W * H); let first = true;
+      const stop = () => { dead = true; cancelAnimationFrame(raf); v.pause(); art.classList.remove('is-live'); };
+      const paint = (now) => {
+        if (!on || dead) return;
+        raf = requestAnimationFrame(paint);
+        if (v.readyState < 2 || v.currentTime === last || now - lastAt < 33) return;
+        last = v.currentTime; lastAt = now;
+        try {
+        const vw = v.videoWidth, vh = v.videoHeight, sw = Math.min(vw, vh * W / H), sx = Math.min(vw - sw, Math.max(0, cxAt(last) * vw - sw / 2));
+        g.drawImage(v, sx, 0, sw, vh, 0, 0, W, H);
+        const im = g.getImageData(0, 0, W, H), d = im.data; HG.fill(0); let hn = 0;
+        for (let i = 0, k = 0; i < W * H; i++, k += 4) LM[i] = (0.2126 * d[k] + 0.7152 * d[k+1] + 0.0722 * d[k+2]) / 255;
+        const R = 5, N = 2 * R + 1;
+        for (let y = 0, k = 0; y < H; y++) {
+          const row = y * W; let acc = 0;
+          for (let x = -R; x <= R; x++) acc += LM[row + Math.min(W - 1, Math.max(0, x))];
+          for (let x = 0; x < W; x++, k += 4) {
+            const l = LM[row + x], sharp = l + 1.6 * (l - acc / N);
+            acc += LM[row + Math.min(W - 1, x + R + 1)] - LM[row + Math.max(0, x - R)];
+            if ((x & 3) === 0 && (y & 3) === 0) { HG[Math.min(63, Math.max(0, l * 64 | 0))]++; hn++; }
+            const t = Math.min(1, Math.max(0, (sharp - lo) / (hi - lo)));
+            const edge = Math.min(1, x / 56, (W - 1 - x) / 20, y / 44, (H - 1 - y) / 20);
+            const ink = Math.pow(t, 1.35) * edge > B[(y & 3) * 4 + (x & 3)];
+            d[k] = ink ? 245 : 7; d[k+1] = ink ? 207 : 11; d[k+2] = ink ? 62 : 16; d[k+3] = 255;
+          }
+        }
+        const pc = (p) => { let a = 0; for (let i = 0; i < 64; i++) { a += HG[i]; if (a >= hn * p) return i / 64; } return 1; }; const kk = first ? 1 : .1; first = false;
+        lo += (pc(.08) - lo) * kk; hi += (Math.max(pc(.995), lo + .25) - hi) * kk;
+        g.putImageData(im, 0, 0);
+        } catch (e) { stop(); return; }
+        if (!c.isConnected) art.appendChild(c);
+        art.classList.add('is-live');
+      };
+      v.addEventListener('error', stop);
+      const run = () => { if (dead) return; if (on && !document.hidden) { v.play().catch(() => {}); cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); } else { v.pause(); cancelAnimationFrame(raf); } };
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; run(); }, { rootMargin: '200px' }).observe(art);
+      document.addEventListener('visibilitychange', run);
     })();
     (() => {
       const vids = [...document.querySelectorAll('.work-video')];
