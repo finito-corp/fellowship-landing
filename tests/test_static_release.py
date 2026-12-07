@@ -72,7 +72,9 @@ class StaticReleaseValidationTests(unittest.TestCase):
             "12.21(월)",
             "12월 28일(월) 첫 대면 모임부터 6개월",
             "2008년생까지 누구나",
-            "고연승T 수업 수강 여부 무관",
+            "고연승T 수업을 안 들었어도 지원할 수 있어요",
+            "대학생도 돼요",
+            "서울 대면 모임 있어요",
             "두 달에 1~2번 서울에서 직접 만나요(필수)",
             "고연승T 연구실이 전액 지원해요.",
             "피니토 크루 채용과 별개",
@@ -94,12 +96,15 @@ class StaticReleaseValidationTests(unittest.TestCase):
 
     def test_eight_approved_reviews_stay_verbatim(self) -> None:
         index = read("index.html")
-        quotes = re.findall(r'<article class="review-card">\s*<blockquote>(.*?)</blockquote>', index, re.S)
-        self.assertEqual(len(quotes), 8)
-        self.assertIn("체력뿐 아니라 마음까지 단단해진 시간이었습니다.", quotes[0])
+        # 후기 한 줄(첫 화면 아래) 1개 + 후기 목록 7개 = 승인 원문 8개, 겹치지 않음
+        listed = re.findall(r'<article class="review-card"><blockquote>(.*?)</blockquote>', index, re.S)
+        voice = re.findall(r'<section class="voice".*?<blockquote>(.*?)</blockquote>', index, re.S)
+        self.assertEqual(len(listed), 7)
+        self.assertEqual(len(voice), 1)
+        self.assertEqual(len(set(listed + voice)), 8)
+        self.assertIn("체력뿐 아니라 마음까지 단단해진 시간이었습니다.", listed[0])
         self.assertIn("무에서 유(팔로워 100명)를 만들어내며", index)
-        hidden = re.findall(r'<article class="review-card" aria-hidden="true">\s*<blockquote>(.*?)</blockquote>', index, re.S)
-        self.assertEqual(hidden, quotes)
+        self.assertNotIn('class="review-card" aria-hidden', index)
 
     def test_retired_cohort_3_application_routes_redirect_to_the_landing(self) -> None:
         for path, target in (("apply/index.html", "../"), ("apply/complete/index.html", "../../")):
