@@ -100,7 +100,11 @@ class StaticReleaseValidationTests(unittest.TestCase):
         listed = re.findall(r'<article class="review-card"><blockquote>(.*?)</blockquote>', index, re.S)
         voice = re.findall(r'<section class="voice".*?<blockquote>(.*?)</blockquote>', index, re.S)
         self.assertEqual(len(listed), 12)
-        self.assertEqual(index.count("· 2기 수료 영상에서</footer>"), 4)
+        footers = re.findall(r'<article class="review-card"><blockquote>.*?</blockquote><footer>(.*?)</footer>', index, re.S)
+        self.assertEqual(len(footers), 12)
+        for footer in footers:  # 성 + ○○ · 팀 · 몇 기
+            self.assertRegex(footer, r"^[가-힣]○○ · [^·]+ · [123]기$")
+        self.assertNotIn("수료 영상에서", index)
         self.assertEqual(len(voice), 1)
         self.assertEqual(len(set(listed + voice)), 13)
         self.assertIn("체력뿐 아니라 마음까지 단단해진 시간이었습니다.", listed[0])
