@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>위닝 펠로우십 4기 | 해보고 싶던 일, 누구랑 시작할래?</title>
-  <meta name="description" content="12월 28일 첫 모임에서 함께 출발해 운동·AI·브랜딩 세 팀으로 6개월. 2008년생 및 이전 출생, 고연승T 수업 수강 여부 무관. 12월 11일(금) 23:59 마감.">
+  <meta name="description" content="12월 28일 첫 모임에서 함께 출발해 운동·AI·브랜딩 세 팀으로 6개월. 2008년생까지 누구나, 고연승T 수업 수강 여부 무관. 12월 11일(금) 23:59 마감.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="위닝 펠로우십 4기 | 해보고 싶던 일, 누구랑 시작할래?">
   <meta property="og:description" content="운동·AI·브랜딩 세 팀으로 6개월. 12월 11일(금) 23:59 마감.">
@@ -44,7 +44,7 @@
     .skip-link:focus { top: 1rem; }
 
     /* 상단 메뉴 */
-    .site-nav { position: sticky; top: 0; z-index: 20; background: rgba(7, 11, 16, .9); border-bottom: 1px solid transparent; transition: border-color 200ms; }
+    .site-nav { position: sticky; top: 0; z-index: 20; background: var(--deep); border-bottom: 1px solid transparent; transition: border-color 200ms; }
     .site-nav.is-scrolled { border-bottom-color: var(--rule); }
     .site-nav .shell { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; }
     .brand-mark { display: flex; align-items: center; gap: .75rem; min-height: 44px; text-decoration: none; font-weight: 650; font-size: .9375rem; }
@@ -97,7 +97,7 @@
     .chip.run { color: var(--run); } .chip.ai { color: var(--ai); } .chip.brand { color: var(--brand); }
 
     /* 공통 구역 */
-    .section { padding: clamp(5rem, 10vw, 8.5rem) 0; border-top: 1px solid var(--rule); }
+    .section { padding: clamp(4rem, 7vw, 6rem) 0; border-top: 1px solid var(--rule); }
     .section-head { max-width: 46rem; }
     .section h2 { font-family: "Paperlogy", sans-serif; font-weight: 700; font-size: clamp(2rem, 3.8vw, 3.375rem); line-height: 1.2; letter-spacing: -0.025em; }
     .section-head > p { margin-top: 1.25rem; font-size: 1.0625rem; line-height: 1.75; color: var(--foam-dim); max-width: 38rem; }
@@ -110,8 +110,9 @@
     .spot .spot-lead { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; }
     .spot .ask { margin-top: 1rem; font-size: 1rem; line-height: 1.7; color: var(--foam-dim); }
     .spot .ask b { display: block; margin-bottom: .25rem; font-size: .8125rem; font-weight: 650; color: var(--foam); }
-    .spot .past { font-size: .9375rem; line-height: 1.7; color: var(--foam-dim); padding-left: 1.25rem; border-left: 1px solid var(--rule); }
-    .spot .past strong { display: block; margin-bottom: .375rem; color: var(--foam); font-weight: 650; }
+    .spot .past { font-size: 1rem; line-height: 1.7; color: var(--foam); padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+    .spot .past strong { display: block; margin-bottom: .375rem; font-size: .875rem; font-weight: 650; }
+    .spot.run .past strong { color: var(--run); } .spot.ai .past strong { color: var(--ai); } .spot.brand .past strong { color: var(--brand); }
 
     /* 일정과 모임 방식 */
     .route-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(3rem, 6vw, 6rem); align-items: start; }
@@ -146,15 +147,22 @@
     .review-pause { min-height: 44px; padding: 0 1.125rem; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--foam); font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; transition: border-color 160ms; white-space: nowrap; }
     .review-pause:hover { border-color: var(--foam-dim); }
     .review-marquee { margin-top: 2rem; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-    .review-track { display: flex; gap: 1.25rem; width: max-content; padding: .5rem 0; }
+    .review-track { display: flex; align-items: flex-start; gap: 0; width: max-content; padding: .5rem 0; }
     body[data-motion="normal"] .review-track { animation: marquee 90s linear infinite; }
     .review-track.is-paused, .review-track:hover, .review-track:focus-within { animation-play-state: paused !important; }
-    @keyframes marquee { to { transform: translateX(calc(-50% - .625rem)); } }
-    .review-card { width: min(24rem, 78vw); flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.75rem; border-radius: 18px; background: var(--deep-2); border: 1px solid var(--rule); }
-    .review-card blockquote { font-size: .9375rem; line-height: 1.75; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .review-card { width: min(22rem, 78vw); flex: none; display: flex; flex-direction: column; gap: 1rem; padding: .25rem 2rem; border-left: 1px solid var(--rule); }
+    .review-card blockquote { font-size: 1rem; line-height: 1.75; }
     .review-card footer { font-size: .8125rem; font-weight: 600; color: var(--foam-dim); }
     body[data-motion="reduced"] .review-marquee { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
     body[data-motion="reduced"] .review-card[aria-hidden="true"] { display: none; }
+
+    /* 첫 화면 아래 후기 한 줄 */
+    .voice { padding: clamp(2.5rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--rule); }
+    .voice figure { display: grid; grid-template-columns: minmax(10rem, 1.1fr) minmax(0, 4fr); column-gap: clamp(1.5rem, 3vw, 3rem); row-gap: .75rem; align-items: baseline; }
+    .voice .voice-label { font-size: .875rem; font-weight: 650; color: var(--sun); }
+    .voice blockquote { max-width: 46rem; font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 700; line-height: 1.55; letter-spacing: -0.01em; }
+    .voice figcaption { grid-column: 2; font-size: .875rem; color: var(--foam-dim); }
 
     /* 질문 */
     .faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
@@ -196,6 +204,8 @@
       .tide li::before { top: .375rem; left: calc(-1.5rem - 4.5px); }
       .tide li.hub::before { top: .3rem; left: calc(-1.5rem - 7.5px); }
       .route-layout, .faq-layout { grid-template-columns: 1fr; }
+      .voice figure { grid-template-columns: 1fr; gap: .75rem; }
+      .voice figcaption { grid-column: auto; margin-top: 0; }
       .cohorts { grid-template-columns: 1fr; }
       .cohorts article, .cohorts article + article { padding: 1.5rem 0; border-left: 0; border-bottom: 1px solid var(--rule); }
       .final { padding-top: 0; }
@@ -261,9 +271,9 @@
       <div class="shell hero-stage">
         <div class="hero-copy">
           <h1 id="hero-title"><span>해보고 싶던 일,</span><span><em>누구랑</em> 시작할래?</span></h1>
-          <p class="lede">새 친구도 만나고, 혼자라서 미뤄 둔 일도 같이 시작해요. <b class="keep">운동·AI·브랜딩,</b> 세 스팟 중 한 곳에서 6개월 동안 자신만의 파도를 <span class="keep">타 봐요.</span> 참가비는 고연승T 연구실이 <span class="keep">전액 지원해요.</span></p>
+          <p class="lede">새 친구도 만나고, 혼자라서 미뤄 둔 일도 같이 시작해요. <b class="keep">운동·AI·브랜딩,</b> 세 팀 중 한 곳에서 6개월 동안 자신만의 파도를 <span class="keep">타 봐요.</span> 참가비는 없고, 팀 활동비와 AI 도구 구독료까지 <span class="keep">연구실이 지원해요.</span></p>
           <a class="ticket" href="https://forms.gle/R5JN2NwmLp9Yz1Kc9" target="_blank" rel="noopener"><b>4기 지원하기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></b><span>12.11(금) 23:59 마감</span></a>
-          <p class="who">2008년생 및 이전 출생 누구나 · 고연승T <span class="keep">수업을 안 들었어도 돼요</span></p>
+          <p class="who">2008년생까지 누구나 · 고연승T <span class="keep">수업을 안 들었어도 돼요</span></p>
         </div>
       </div>
       <div class="shell tide">
@@ -274,6 +284,16 @@
           <li><b>최종 결과</b><time datetime="2026-12-21">12.21(월)</time></li>
           <li class="hub"><b>12.28 첫 모임</b><div class="chips"><span class="chip run">운동</span><span class="chip ai">AI</span><span class="chip brand">브랜딩</span></div></li>
         </ol>
+      </div>
+    </section>
+
+    <section class="voice" aria-label="지난 기수 펠로우의 후기">
+      <div class="shell">
+        <figure>
+          <p class="voice-label">지난 기수 후기</p>
+          <blockquote>혼자 할 때는 흥미 없고 오래 하기 힘들었던 러닝을, 펠로우들과 다 같이 뛰니 힘들어도 어떻게든 뛰게 되고 시간도 빨리 가서 매우 즐거웠습니다.</blockquote>
+          <figcaption>오○○ · Flow Crew</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -298,7 +318,7 @@
               <p class="spot-lead">AI로 내 문제 하나를 풀어 봐요. 처음 써도 돼요</p>
               <p class="ask"><b>지원서 질문</b>어떤 실제 문제를 풀고, 결과가 나아졌는지 무엇과 비교하겠나요?</p>
             </div>
-            <p class="past"><strong>AI를 몰랐던 3기가 게임을 만들기까지</strong>AI를 써 본 적 없던 펠로우가 3기 동안 게임을 만들었어요.</p>
+            <p class="past"><strong>3기 펠로우의 AI 기록</strong>AI를 써 본 적 없던 펠로우가 3기 동안 게임을 만들었어요.</p>
           </article>
           <article class="spot brand">
             <h3 class="spot-name">브랜딩</h3>
@@ -317,10 +337,12 @@
         <div class="section-head">
           <h2 id="route-title">일정과 <span class="keep">모임 방식</span></h2>
           <dl class="facts">
-            <div><dt>대상</dt><dd>2008년생 및 이전 출생. 고연승T 수업을 듣지 않았어도 돼요.</dd></div>
+            <div><dt>대상</dt><dd>2008년생까지 누구나. 고연승T 수업을 듣지 않았어도 돼요.</dd></div>
             <div><dt>기간</dt><dd>12월 28일(월) 첫 대면 모임부터 6개월</dd></div>
             <div><dt>모임</dt><dd>두 달에 1~2번 서울에서 직접 만나요(필수). 팀에 따라 더 자주 모일 수 있고, 나머지는 팀별 온라인이에요.</dd></div>
             <div><dt>참가비</dt><dd>고연승T 연구실이 전액 지원해요.</dd></div>
+            <div><dt>활동 지원</dt><dd>팀 활동비, 피니토 사무실 회의실·라운지 사용, AI 도구 구독료를 지원해요.</dd></div>
+            <div><dt>서로 리뷰</dt><dd>동료들과 서로의 결과물을 직접 보고 의견을 나누며 다음 시도를 고쳐요.</dd></div>
           </dl>
         </div>
         <div>
@@ -350,7 +372,7 @@
         <div class="cohorts">
           <article><h3>1기</h3><p>커리어·글로벌·라이프 팀으로 나눠 학과 브랜딩, 코딩, 언어 교류, 밴드, 영상 제작, 러닝을 직접 해 봤어요.</p></article>
           <article><h3>2기</h3><p>작은 팀을 꾸려 정기적으로 만나며 브랜딩, 코딩, 영어 회화, 운동을 이어 갔어요.</p></article>
-          <article><h3>3기</h3><p>각자 해보고 싶은 일을 AI와 함께 현실에서 시도했어요. AI를 잘 몰랐던 펠로우가 게임을 만들기도 했어요.</p></article>
+          <article><h3>3기</h3><p>각자 해보고 싶은 일을 AI와 함께 현실에서 시도했어요.</p></article>
         </div>
 
       </div>
