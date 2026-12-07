@@ -104,13 +104,17 @@ class StaticReleaseValidationTests(unittest.TestCase):
             self.assertIn('class="grow"', row)
             self.assertIn("이렇게 진행했습니다", row)
         self.assertIn('id="works"', rows[2])
-        # 사진은 hyun이 고른 4장만 쓴다(2026-12-07). 다른 그림이 들어오면 실패.
+        # 사진은 hyun이 고른 기수 칸 4장과 인스타그램 게시물 표지 4장만 쓴다(2026-12-07). 다른 그림이 들어오면 실패.
         images = re.findall(r'<img\b[^>]*>', index)
         sources = sorted(re.search(r'src="([^"]+)"', tag).group(1) for tag in images)
         self.assertEqual(sources, [
             "assets/cohort1-graduation.webp", "assets/cohort1-mountain.webp",
             "assets/cohort2-aisalon.webp", "assets/cohort2-marathon.webp",
+            # 세 팀 칸의 인스타그램 게시물 표지 4장(hyun 2026-12-07)
+            "assets/ig-brand-discount.webp", "assets/ig-brand-kickoff2.webp",
+            "assets/ig-run-bukhansan.webp", "assets/ig-run-return2.webp",
         ])
+        self.assertEqual(len(re.findall(r'<a class="post" href="https://www\.instagram\.com/p/[\w-]+/" target="_blank" rel="noopener">', index)), 4)
         for tag in images:
             self.assertRegex(tag, r'alt="[^"]{10,}"')
             self.assertIn('loading="lazy"', tag)
