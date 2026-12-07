@@ -96,7 +96,7 @@ class StaticReleaseValidationTests(unittest.TestCase):
 
     def test_reviews_stay_verbatim(self) -> None:
         index = read("index.html")
-        # 후기 한 줄(첫 화면 아래) 1개 + 후기 목록 12개(1·2기 글 7개 + 2기 수료 영상에서 옮긴 말 4개 + 3기 1개) = 13개, 겹치지 않음
+        # 후기 한 줄(첫 화면 아래) 1개 + 후기 목록 12개(1기 글 7개 + 2기 수료 영상에서 옮긴 말 4개 + 3기 1개) = 13개, 겹치지 않음
         listed = re.findall(r'<article class="review-card"><blockquote>(.*?)</blockquote>', index, re.S)
         voice = re.findall(r'<section class="voice".*?<blockquote>(.*?)</blockquote>', index, re.S)
         self.assertEqual(len(listed), 12)
