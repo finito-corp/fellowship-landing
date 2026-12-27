@@ -144,7 +144,7 @@ components:
 - 3기 게임 영상 출처(2026-12-07): `assets/works-obstruo.{webm,mp4,webp}`는 Obstruo! 지금 만드는 판(https://obstruo.pages.dev/play, 제작자가 2026-12-07 최종 결과물로 전한 주소. 인스타 3기 활동기록 ①의 obstruo-play.pages.dev 공개판과 다른 판)을 `scripts/record_obstruo_play.py`로 자동 플레이해 직접 녹화한 것(조회 외 요청은 막아 제작자 쪽에 플레이 기록이 남지 않음). 원본 960×720에서 앞 19.4초를 `crop=960:600:0:45,setpts=PTS/1.35,scale=720:450`으로 줄였다. `assets/works-keycap.{webm,mp4,webp}`는 포켓 키캡(https://pocket-keycap.pages.dev/)을 2026-12-01 손님으로 직접 플레이해 녹화한 영상(finito-corp `fellowship3-activity-dark-20261130/assets/keycap-rec`, 서부 결투·100m·아주 멀리뛰기)을 이어 붙인 것. CI 브라우저는 H.264를 못 틀어 webm을 먼저 둔다.
 - 영상 출처: Mixkit "Tracking shot of a person surfing waves"(id 1128, Mixkit 무료 라이선스). 6.9~12.4초 구간을 잘라 1120px·소리 없음·약 1MB로 줄였다(`assets/surf-ride.mp4`). `assets/surf-dither.png`는 이 영상의 한 장면을 페이지가 찍은 점 그림이다. `assets/winning-fellowship-4-og.png`(1200×630)는 이 점 그림과 페이지 제목·마감 시각·상단 아이콘으로 만든 모집 중 링크 미리보기 그림이다(2026-12-27부터는 `-og-teams.png`를 쓴다). 탭 아이콘(favicon)도 상단 점 파도 아이콘과 같다. 페이지 맨 아래 바닥 글(운영 주체 한 줄, "파도 영상: Mixkit 무료 영상")은 hyun 2026-12-07 지시로 뺐다. Mixkit 무료 라이선스는 출처 표기를 요구하지 않으며, 출처 기록은 이 문서에만 둔다. 마지막 "Ride Your Own Waves" 화면의 그림은 같은 영상을 288×197 점 그림으로 실시간으로 찍어 움직이게 한다(hyun 2026-12-07 "맨 마지막 페이지도 애니메이션 움직이는 구조"). 영상을 못 틀거나 움직임 줄이기 설정이면 정지 그림 `surf-dither.png` 그대로다.
 - 노선도판의 회백 바탕·노선색·역명판 버튼·지하철 말장난("타기 전에", "첫 역에서")은 모두 없앴다. 질문은 6개에서 2개(AI 처음, 크루 채용)로 줄였다.
-- 범위 밖: `apply/`·`apply/complete/`는 이 랜딩으로 넘기는 짧은 안내 페이지만 남았다. `invite/`는 과거 기록이며 링크하지 않는다.
+- 범위 밖: `apply/`·`apply/complete/`는 이 랜딩으로 넘기는 짧은 안내 페이지만 남았다.
 
 ## 2026-12-27 모집이 끝난 뒤의 화면 (hyun)
 
