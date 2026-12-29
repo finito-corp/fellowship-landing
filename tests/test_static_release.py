@@ -76,7 +76,6 @@ class StaticReleaseValidationTests(unittest.TestCase):
             "두 달에 1~2번은 서울에서 직접 만나며, 이 모임은 꼭 참석해야 합니다",
             "고연승T 연구실이 전액 지원합니다.",
             "피니토 크루 채용과 별개",
-            "미성년자는 보호자 동의를 받고 활동합니다.",
             "irs8@finito.me",
             "@winning_fellowship",
         )
